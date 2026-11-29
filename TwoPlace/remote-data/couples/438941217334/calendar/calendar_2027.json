@@ -47,6 +47,54 @@
       "startTime": "",
       "endTime": "",
       "authorRole": "partner"
+    },
+    {
+      "id": "e3b92d962447dcab75c499e1ac0c3d2d",
+      "date": "2027-03-13",
+      "title": "일본예상",
+      "kind": "trip",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "",
+      "endTime": "",
+      "authorRole": "partner"
+    },
+    {
+      "id": "d7cdc12fbf06101a79425870fb4cd24e",
+      "date": "2027-03-14",
+      "title": "일본예상",
+      "kind": "trip",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "",
+      "endTime": "",
+      "authorRole": "partner"
+    },
+    {
+      "id": "571e552fee21a8c47d118f45770a89b0",
+      "date": "2027-03-15",
+      "title": "일본예상",
+      "kind": "trip",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "",
+      "endTime": "",
+      "authorRole": "partner"
+    },
+    {
+      "id": "957645caf16966fa98876cdcc51e909d",
+      "date": "2027-03-16",
+      "title": "일본예상",
+      "kind": "trip",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "",
+      "endTime": "",
+      "authorRole": "partner"
     }
   ],
   "rewards": {
@@ -54,7 +102,11 @@
       "2027-02-19": true,
       "2027-08-08": true,
       "2027-12-06": true,
-      "2027-12-15": true
+      "2027-12-15": true,
+      "2027-03-13": true,
+      "2027-03-14": true,
+      "2027-03-15": true,
+      "2027-03-16": true
     },
     "reads": {},
     "seen": [],
