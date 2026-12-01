@@ -320,6 +320,15 @@
       "character": "momo",
       "product": "bathHamper",
       "quantity": 1
+    },
+    {
+      "at": 1796137907963,
+      "amount": 10,
+      "balance": 180,
+      "kind": "earn",
+      "label": "시간 하트",
+      "role": "partner",
+      "character": "momo"
     }
   ]
 }
