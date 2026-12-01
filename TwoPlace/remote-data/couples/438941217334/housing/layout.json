@@ -564,6 +564,13 @@
       "x": 64,
       "y": 54.675,
       "rotation": 180
+    },
+    {
+      "id": "709fc6f99ba149ce90be82d09c9c1912",
+      "product": "bathHamper",
+      "space": null,
+      "x": 50,
+      "y": 65
     }
   ],
   "layoutVersion": 2,

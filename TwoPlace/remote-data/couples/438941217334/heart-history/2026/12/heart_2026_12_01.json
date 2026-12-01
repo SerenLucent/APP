@@ -265,6 +265,17 @@
       "label": "시간 하트",
       "role": "partner",
       "character": "momo"
+    },
+    {
+      "at": 1796133826067,
+      "amount": -40,
+      "balance": 350,
+      "kind": "purchase",
+      "label": "라탄 수건 바구니 1개 구매",
+      "role": "partner",
+      "character": "momo",
+      "product": "bathHamper",
+      "quantity": 1
     }
   ]
 }
