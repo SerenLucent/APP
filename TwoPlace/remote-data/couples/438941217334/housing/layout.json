@@ -583,9 +583,13 @@
     {
       "id": "88465bf8f5b4400490cddf7e2158c6fa",
       "product": "bathTowelRail",
-      "space": null,
+      "space": "shower",
       "x": 50,
-      "y": 65
+      "y": 65,
+      "wallSide": "right",
+      "wallCol": 2,
+      "wallRow": 2,
+      "rotation": 0
     }
   ],
   "layoutVersion": 2,
