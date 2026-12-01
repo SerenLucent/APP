@@ -298,6 +298,17 @@
       "character": "momo",
       "product": "bathTowelRail",
       "quantity": 1
+    },
+    {
+      "at": 1796133985420,
+      "amount": -50,
+      "balance": 210,
+      "kind": "purchase",
+      "label": "욕실 벽 선반 1개 구매",
+      "role": "partner",
+      "character": "momo",
+      "product": "bathShelf",
+      "quantity": 1
     }
   ]
 }
