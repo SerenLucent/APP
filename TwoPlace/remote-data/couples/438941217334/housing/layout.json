@@ -572,6 +572,13 @@
       "x": 16,
       "y": 84.775,
       "rotation": 0
+    },
+    {
+      "id": "af9bb8a9494b470aae12e039a80a92e0",
+      "product": "bathMirror",
+      "space": null,
+      "x": 50,
+      "y": 65
     }
   ],
   "layoutVersion": 2,

@@ -276,6 +276,17 @@
       "character": "momo",
       "product": "bathHamper",
       "quantity": 1
+    },
+    {
+      "at": 1796133881926,
+      "amount": -55,
+      "balance": 295,
+      "kind": "purchase",
+      "label": "동그란 욕실 거울 1개 구매",
+      "role": "partner",
+      "character": "momo",
+      "product": "bathMirror",
+      "quantity": 1
     }
   ]
 }
