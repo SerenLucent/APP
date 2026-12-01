@@ -602,7 +602,7 @@
       "x": 50,
       "y": 65,
       "wallSide": "left",
-      "wallCol": 1,
+      "wallCol": 2,
       "wallRow": 2,
       "rotation": 0
     }
