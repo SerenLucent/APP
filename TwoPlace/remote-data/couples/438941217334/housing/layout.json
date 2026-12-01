@@ -598,9 +598,13 @@
     {
       "id": "0479ec2e850e466d97c33d6f24edf02b",
       "product": "bathShelf",
-      "space": null,
+      "space": "shower",
       "x": 50,
-      "y": 65
+      "y": 65,
+      "wallSide": "left",
+      "wallCol": 2,
+      "wallRow": 1,
+      "rotation": 0
     }
   ],
   "layoutVersion": 2,
