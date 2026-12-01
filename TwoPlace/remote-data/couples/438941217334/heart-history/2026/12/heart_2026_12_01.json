@@ -287,6 +287,17 @@
       "character": "momo",
       "product": "bathMirror",
       "quantity": 1
+    },
+    {
+      "at": 1796133891670,
+      "amount": -35,
+      "balance": 260,
+      "kind": "purchase",
+      "label": "보송 수건 걸이 1개 구매",
+      "role": "partner",
+      "character": "momo",
+      "product": "bathTowelRail",
+      "quantity": 1
     }
   ]
 }
