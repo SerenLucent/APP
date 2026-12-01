@@ -576,9 +576,13 @@
     {
       "id": "af9bb8a9494b470aae12e039a80a92e0",
       "product": "bathMirror",
-      "space": null,
+      "space": "shower",
       "x": 50,
-      "y": 65
+      "y": 65,
+      "wallSide": "right",
+      "wallCol": 1,
+      "wallRow": 1,
+      "rotation": 0
     },
     {
       "id": "88465bf8f5b4400490cddf7e2158c6fa",
