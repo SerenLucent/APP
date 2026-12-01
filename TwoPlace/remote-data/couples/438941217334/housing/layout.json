@@ -568,9 +568,10 @@
     {
       "id": "709fc6f99ba149ce90be82d09c9c1912",
       "product": "bathHamper",
-      "space": null,
-      "x": 50,
-      "y": 65
+      "space": "toilet",
+      "x": 16,
+      "y": 84.775,
+      "rotation": 0
     }
   ],
   "layoutVersion": 2,
