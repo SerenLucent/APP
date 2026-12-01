@@ -605,6 +605,13 @@
       "wallCol": 2,
       "wallRow": 2,
       "rotation": 0
+    },
+    {
+      "id": "f32fe15e7dd24c24b5757b9f7b06bd8c",
+      "product": "bathHamper",
+      "space": null,
+      "x": 50,
+      "y": 65
     }
   ],
   "layoutVersion": 2,

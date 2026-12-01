@@ -309,6 +309,17 @@
       "character": "momo",
       "product": "bathShelf",
       "quantity": 1
+    },
+    {
+      "at": 1796134049823,
+      "amount": -40,
+      "balance": 170,
+      "kind": "purchase",
+      "label": "라탄 수건 바구니 1개 구매",
+      "role": "partner",
+      "character": "momo",
+      "product": "bathHamper",
+      "quantity": 1
     }
   ]
 }
