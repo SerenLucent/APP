@@ -40,6 +40,7 @@ function sceneDoors(houseReady=true){
  return '<button class="scene-door bedroom-exit-door" data-pet-space="'+parent+'" aria-label="문을 열고 '+label+' 나가기"></button>'+exit(parent,label);
 }
 const petIds = ['mochi','kuki'];
+export const currentPetSpace=()=>ui.space;
 const ui = {space:'yard',panel:'care',pet:'mochi',selectedPet:null,placing:null,rotation:0,draft:null,furniture:null,feeding:null,status:false,placeSaving:false,focusPlacement:false,inventoryTab:'all',shopTab:'all',preview:null};
 const facings={mochi:{pose:'front',flip:1},kuki:{pose:'front',flip:1}};
 const walkTokens={mochi:0,kuki:0};

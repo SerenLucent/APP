@@ -11,17 +11,20 @@
     "preview": "vite preview --host 0.0.0.0",
     "android:sync": "npm run build && cap sync android",
     "android:open": "cap open android",
-    "build:gas": "node scripts/build-gas.mjs"
+    "build:gas": "node scripts/build-gas.mjs",
+    "build:pet-assets": "node scripts/build-pet-assets.mjs"
   },
   "engines": {
     "node": ">=22.13.0"
   },
   "dependencies": {
-    "@capacitor/core": "^8.0.0",
-    "@capacitor/android": "^8.0.0"
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.0.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "sharp": "^0.35.6",
     "vite": "^7.0.0"
   }
 }

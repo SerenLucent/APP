@@ -7,7 +7,7 @@ import './style.css';
 import './room.css';
 import './calendar.css';
 import { eventLabel, eventsOn, categoryNames, eventKinds, readRewardAvailable, dateReadRewardAvailable, registrationRewardAvailable } from './calendar-model.js';
-import { petPage, mountPets, stopPets } from './pet-view.js';
+import { petPage, mountPets, stopPets, currentPetSpace } from './pet-view.js';
 import { dateKey, togetherDays } from './model.js';
 import { loadSession, storeSession, clearSession, request, pendingRequest, finishRequest, pollInterval, demoMode, resetDemo } from './room-client.js';
 
@@ -51,10 +51,10 @@ async function loadViewContent(){
  const target=view,sequence=++contentSequence;
  contentBusy=target==='pets'?'방을 로딩 중입니다.':target==='calendar'?'이전 캘린더 데이터를 읽고 있습니다.':'메모를 읽고 있습니다.';contentError='';render();
  try{
-  const [data]=await Promise.all([request('/room/content',{token:session.token,method:'POST',body:{section:target==='pets'?'housing':target,years:target==='calendar'?[String(month.getFullYear())]:[]}}),target==='pets'?warmPetCharacters():Promise.resolve()]);
+  const [data]=await Promise.all([request('/room/content',{token:session.token,method:'POST',body:{section:target==='pets'?'housing':target,years:target==='calendar'?[String(month.getFullYear())]:[]}}),target==='pets'?warmPetCharacters({essentialOnly:true}):Promise.resolve()]);
   if(sequence!==contentSequence||view!==target)return;
   applyRoom(data);
-  if(target==='pets')await warmPetAssets(petHome,{catalog:petCatalog,isCurrent:()=>sequence===contentSequence&&view===target,onProgress:(label,done,total)=>{if(sequence!==contentSequence||view!==target)return;const message=document.querySelector('.content-loading p');if(message)message.textContent=label+' ('+done+'/'+total+')';}});
+  if(target==='pets')await warmPetAssets(petHome,{catalog:petCatalog,initialSpace:currentPetSpace(),isCurrent:()=>sequence===contentSequence&&view===target,onProgress:(label,done,total)=>{if(sequence!==contentSequence||view!==target)return;const message=document.querySelector('.content-loading p');if(message)message.textContent=label+' ('+done+'/'+total+')';}});
  }catch(error){if(sequence===contentSequence)contentError=error.message;}
  finally{if(sequence===contentSequence){contentBusy='';render();}}
 }
