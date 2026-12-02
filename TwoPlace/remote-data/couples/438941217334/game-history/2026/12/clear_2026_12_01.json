@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "clear",
+  "timezone": "Asia/Seoul",
+  "entries": [
+    {
+      "runId": "d3595407d481462cb4e397282929b153",
+      "mineNo": 24,
+      "at": 1796216286435,
+      "startedAt": 1796216092613,
+      "durationMs": 180000,
+      "role": "owner",
+      "character": "momo",
+      "mode": "mine",
+      "obstacles": 27,
+      "reward": {
+        "id": "mine-stardust",
+        "label": "광산 채굴",
+        "stardust": 126,
+        "hearts": 0
+      }
+    }
+  ]
+}
