@@ -33,52 +33,17 @@
   },
   "runs": {
     "owner": {
-      "id": "cfc2f431cacf49aeb676c2e8752dca4c",
-      "seed": 3485660209,
+      "id": "d3595407d481462cb4e397282929b153",
+      "seed": 3545846791,
       "mode": "mine",
       "fieldVersion": 1,
-      "level": 8,
-      "recommendedLevel": 8,
-      "requestId": "21d86638-cd61-45fa-88d6-d8d7e6269717",
-      "startedAt": 1795430665212,
+      "level": 9,
+      "recommendedLevel": 9,
+      "requestId": "49a15945-e9c2-4adb-8019-dac1e8426ddc",
+      "startedAt": 1796216092613,
       "enemyCount": 0,
-      "finishedAt": 1795430857378,
-      "reward": {
-        "id": "mine-stardust",
-        "label": "광산 채굴",
-        "stardust": 137,
-        "hearts": 0
-      },
-      "cleared": [
-        "ore-0-3",
-        "ore-0-4",
-        "ore-0-5",
-        "ore-0-6",
-        "ore-0-7",
-        "ore-0-8",
-        "ore-0-9",
-        "ore-0-10",
-        "ore-0-11",
-        "ore-0-12",
-        "ore-2-1",
-        "ore-2-2",
-        "ore-2-3",
-        "ore-2-4",
-        "ore-2-5",
-        "ore-2-6",
-        "ore-2-7",
-        "ore-2-8",
-        "ore-2-10",
-        "ore-2-11",
-        "ore-2-12",
-        "ore-3-1",
-        "ore-3-2",
-        "ore-3-3",
-        "ore-3-4",
-        "ore-3-5",
-        "ore-3-10",
-        "ore-3-11"
-      ]
+      "finishedAt": null,
+      "reward": null
     },
     "partner": {
       "id": "b9392d38206d4b7c8b8d44169727c8b0",
@@ -124,7 +89,6 @@
     }
   },
   "operations": [
-    "f425fa69-c0b6-47f1-8c51-7a66be75c337",
     "a4e4370c-8e2c-4ac8-891b-dda1536777cd",
     "3a4eda84-ec17-4f56-9b14-241669504a0e",
     "8de679c8-b69d-4aef-9c42-1ecb1605ff1e",
@@ -251,7 +215,8 @@
     "21d86638-cd61-45fa-88d6-d8d7e6269717",
     "7f4f8df2-457e-4747-a826-e265ee18d8c7",
     "b58d7082-cde0-447f-99ce-ecc65766b9cd",
-    "613c9d4a-d902-4e34-985a-8b734797efd3"
+    "613c9d4a-d902-4e34-985a-8b734797efd3",
+    "49a15945-e9c2-4adb-8019-dac1e8426ddc"
   ],
   "bestDurationMs": 30385,
   "totalMines": 23,
