@@ -355,6 +355,17 @@
       "label": "휴식 보너스",
       "role": "partner",
       "character": "momo"
+    },
+    {
+      "at": 1796401042771,
+      "amount": -95,
+      "balance": 313,
+      "kind": "purchase",
+      "label": "드럼 세탁기 1개 구매",
+      "role": "partner",
+      "character": "momo",
+      "product": "washingMachine",
+      "quantity": 1
     }
   ]
 }

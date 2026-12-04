@@ -613,6 +613,13 @@
       "x": 16,
       "y": 48.225,
       "rotation": 0
+    },
+    {
+      "id": "3256d7395aee48af9c635fba92d909ff",
+      "product": "washingMachine",
+      "space": null,
+      "x": 50,
+      "y": 65
     }
   ],
   "layoutVersion": 2,
