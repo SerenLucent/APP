@@ -366,6 +366,17 @@
       "character": "momo",
       "product": "washingMachine",
       "quantity": 1
+    },
+    {
+      "at": 1796401051778,
+      "amount": -60,
+      "balance": 253,
+      "kind": "purchase",
+      "label": "수건 정리장 1개 구매",
+      "role": "partner",
+      "character": "momo",
+      "product": "towelCabinet",
+      "quantity": 1
     }
   ]
 }

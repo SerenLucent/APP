@@ -620,6 +620,13 @@
       "space": null,
       "x": 50,
       "y": 65
+    },
+    {
+      "id": "ece84dfd7d8f4ad6bb2c436fb56fb0d2",
+      "product": "towelCabinet",
+      "space": null,
+      "x": 50,
+      "y": 65
     }
   ],
   "layoutVersion": 2,
