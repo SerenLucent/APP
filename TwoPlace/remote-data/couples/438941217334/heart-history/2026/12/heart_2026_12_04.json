@@ -377,6 +377,15 @@
       "character": "momo",
       "product": "towelCabinet",
       "quantity": 1
+    },
+    {
+      "at": 1796403018431,
+      "amount": 10,
+      "balance": 263,
+      "kind": "earn",
+      "label": "시간 하트",
+      "role": "partner",
+      "character": "momo"
     }
   ]
 }
