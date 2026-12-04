@@ -1,8 +1,8 @@
 {
-  "version": 2500,
-  "hearts": 336,
+  "version": 2501,
+  "hearts": 346,
   "snacks": 20,
-  "lastClaim": 1796364972089,
+  "lastClaim": 1796380127427,
   "pets": {
     "mochi": {
       "hunger": 100,
