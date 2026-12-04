@@ -625,9 +625,10 @@
     {
       "id": "ece84dfd7d8f4ad6bb2c436fb56fb0d2",
       "product": "towelCabinet",
-      "space": null,
-      "x": 50,
-      "y": 65
+      "space": "upperFloor",
+      "x": 12,
+      "y": 50.375,
+      "rotation": 270
     }
   ],
   "layoutVersion": 2,
