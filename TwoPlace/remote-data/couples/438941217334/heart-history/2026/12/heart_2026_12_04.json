@@ -247,6 +247,15 @@
       "label": "시간 하트",
       "role": "partner",
       "character": "momo"
+    },
+    {
+      "at": 1796395725986,
+      "amount": 15,
+      "balance": 375,
+      "kind": "earn",
+      "label": "일정 등록 보너스",
+      "role": "partner",
+      "character": "momo"
     }
   ]
 }

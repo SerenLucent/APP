@@ -683,6 +683,45 @@
       "endTime": "",
       "authorRole": "partner",
       "workType": "shift"
+    },
+    {
+      "id": "889dbb9e7474e7566304dbb12ef809db",
+      "date": "2026-12-08",
+      "title": "근무",
+      "kind": "work",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "09:00",
+      "endTime": "",
+      "authorRole": "partner",
+      "workType": "shift"
+    },
+    {
+      "id": "11a6e38f02ec7121043c7c30e4666349",
+      "date": "2026-12-09",
+      "title": "근무",
+      "kind": "work",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "09:00",
+      "endTime": "",
+      "authorRole": "partner",
+      "workType": "shift"
+    },
+    {
+      "id": "4341f93ebd117144103c625fe942baaa",
+      "date": "2026-12-10",
+      "title": "근무",
+      "kind": "work",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "09:00",
+      "endTime": "",
+      "authorRole": "partner",
+      "workType": "shift"
     }
   ],
   "rewards": {
@@ -733,7 +772,10 @@
       "2026-12-01": true,
       "2026-12-02": true,
       "2026-12-03": true,
-      "2026-12-04": true
+      "2026-12-04": true,
+      "2026-12-08": true,
+      "2026-12-09": true,
+      "2026-12-10": true
     },
     "reads": {
       "2026-10-24": true,
