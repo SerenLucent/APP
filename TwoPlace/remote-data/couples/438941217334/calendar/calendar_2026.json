@@ -761,6 +761,18 @@
       "endTime": "22:30",
       "authorRole": "partner",
       "workType": "shift"
+    },
+    {
+      "id": "9f6676e6dd5f13f1c23713fd9af44cdc",
+      "date": "2026-12-20",
+      "title": "경식이송년회",
+      "kind": "general",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "",
+      "endTime": "",
+      "authorRole": "partner"
     }
   ],
   "rewards": {
@@ -817,7 +829,8 @@
       "2026-12-10": true,
       "2026-12-11": true,
       "2026-12-12": true,
-      "2026-12-13": true
+      "2026-12-13": true,
+      "2026-12-20": true
     },
     "reads": {
       "2026-10-24": true,
