@@ -469,6 +469,17 @@
       "label": "시간 하트",
       "role": "partner",
       "character": "momo"
+    },
+    {
+      "at": 1796962158854,
+      "amount": -55,
+      "balance": 303,
+      "kind": "purchase",
+      "label": "정원 물 받침 1개 구매",
+      "role": "partner",
+      "character": "momo",
+      "product": "birdbath",
+      "quantity": 1
     }
   ]
 }
