@@ -643,6 +643,13 @@
       "space": null,
       "x": 50,
       "y": 65
+    },
+    {
+      "id": "77355d8f769d40fa94e2cf08e10a78a7",
+      "product": "flowerbed",
+      "space": null,
+      "x": 50,
+      "y": 65
     }
   ],
   "layoutVersion": 2,
