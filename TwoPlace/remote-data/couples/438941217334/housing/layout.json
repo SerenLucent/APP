@@ -654,9 +654,10 @@
     {
       "id": "20bbdbce28f74f898671ba8b2f482b9a",
       "product": "flowerbed",
-      "space": null,
-      "x": 50,
-      "y": 65
+      "space": "yard",
+      "x": 84,
+      "y": 84.775,
+      "rotation": 90
     }
   ],
   "layoutVersion": 2,
