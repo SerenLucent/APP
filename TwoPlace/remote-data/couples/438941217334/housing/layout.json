@@ -629,6 +629,13 @@
       "x": 12,
       "y": 50.375,
       "rotation": 270
+    },
+    {
+      "id": "13552739eb64417ab5860026ec209121",
+      "product": "flowerbed",
+      "space": null,
+      "x": 50,
+      "y": 65
     }
   ],
   "layoutVersion": 2,
