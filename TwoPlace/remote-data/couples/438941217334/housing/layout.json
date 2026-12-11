@@ -665,9 +665,10 @@
     {
       "id": "5164d08370ed477c915ac30fea73f7ea",
       "product": "birdbath",
-      "space": null,
-      "x": 50,
-      "y": 65
+      "space": "yard",
+      "x": 32,
+      "y": 80.475,
+      "rotation": 0
     }
   ],
   "layoutVersion": 2,
