@@ -427,6 +427,17 @@
       "character": "momo",
       "product": "flowerbed",
       "quantity": 1
+    },
+    {
+      "at": 1796961955598,
+      "amount": -45,
+      "balance": 438,
+      "kind": "purchase",
+      "label": "작은 꽃밭 1개 구매",
+      "role": "partner",
+      "character": "momo",
+      "product": "flowerbed",
+      "quantity": 1
     }
   ]
 }
