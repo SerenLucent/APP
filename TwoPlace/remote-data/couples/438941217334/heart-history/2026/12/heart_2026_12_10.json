@@ -460,6 +460,15 @@
       "character": "momo",
       "product": "flowerbed",
       "quantity": 1
+    },
+    {
+      "at": 1796962151325,
+      "amount": 10,
+      "balance": 358,
+      "kind": "earn",
+      "label": "시간 하트",
+      "role": "partner",
+      "character": "momo"
     }
   ]
 }
