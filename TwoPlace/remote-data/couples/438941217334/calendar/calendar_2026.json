@@ -775,21 +775,21 @@
       "authorRole": "partner"
     },
     {
-      "id": "5b5af1570f6db2e482128be5554ae0d8",
-      "date": "2026-12-14",
+      "id": "0a796203560dd9069939b09414be5748",
+      "date": "2026-12-16",
       "title": "근무",
       "kind": "work",
       "time": "",
       "place": "",
       "details": "",
-      "startTime": "09:00",
+      "startTime": "11:30",
       "endTime": "",
       "authorRole": "partner",
       "workType": "shift"
     },
     {
-      "id": "0a796203560dd9069939b09414be5748",
-      "date": "2026-12-16",
+      "id": "5b5af1570f6db2e482128be5554ae0d8",
+      "date": "2026-12-14",
       "title": "근무",
       "kind": "work",
       "time": "",
