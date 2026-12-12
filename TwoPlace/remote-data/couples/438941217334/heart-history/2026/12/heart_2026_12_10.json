@@ -678,6 +678,15 @@
       "label": "휴식 보너스",
       "role": "partner",
       "character": "momo"
+    },
+    {
+      "at": 1797079766641,
+      "amount": 5,
+      "balance": 384,
+      "kind": "earn",
+      "label": "일정 등록 보너스",
+      "role": "partner",
+      "character": "momo"
     }
   ]
 }
