@@ -812,6 +812,18 @@
       "endTime": "",
       "authorRole": "partner",
       "workType": "shift"
+    },
+    {
+      "id": "fab649e766e4b07091184f84d92bb561",
+      "date": "2026-12-18",
+      "title": "영화데이뚜",
+      "kind": "date",
+      "time": "",
+      "place": "일산cgv",
+      "details": "",
+      "startTime": "",
+      "endTime": "",
+      "authorRole": "partner"
     }
   ],
   "rewards": {
@@ -872,7 +884,8 @@
       "2026-12-20": true,
       "2026-12-14": true,
       "2026-12-16": true,
-      "2026-12-17": true
+      "2026-12-17": true,
+      "2026-12-18": true
     },
     "reads": {
       "2026-10-24": true,
