@@ -58,6 +58,15 @@
       "character": "momo",
       "product": "snack",
       "quantity": 40
+    },
+    {
+      "at": 1797092278301,
+      "amount": 1,
+      "balance": 263,
+      "kind": "earn",
+      "label": "일정 확인 보너스",
+      "role": "owner",
+      "character": "kuki"
     }
   ]
 }
