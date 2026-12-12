@@ -948,7 +948,8 @@
       "2026-11-30": true,
       "2026-12-19": true,
       "2026-12-20": true,
-      "2026-12-18": true
+      "2026-12-18": true,
+      "2026-12-17": true
     },
     "seen": [
       "owner:2026-10-24:a87c5469eaa8cd2cf6e81b2df43036d5",
@@ -984,7 +985,8 @@
       "partner:2026-11-30:238d8f1e4e3065b8e26b0c3e55351e26",
       "owner:2026-12-19:daf76b95fcfa2bda7b61a8c80bd5f18c",
       "owner:2026-12-20:9f6676e6dd5f13f1c23713fd9af44cdc",
-      "owner:2026-12-18:fab649e766e4b07091184f84d92bb561"
+      "owner:2026-12-18:fab649e766e4b07091184f84d92bb561",
+      "owner:2026-12-17:16482bfdf0d80be7192256735a2e4b55"
     ],
     "backfilled": true
   }
