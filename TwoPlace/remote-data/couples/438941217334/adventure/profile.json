@@ -1,5 +1,5 @@
 {
-  "stardust": 186,
+  "stardust": 231,
   "skillPoints": 0,
   "skills": {
     "momo": {
@@ -14,7 +14,7 @@
   "hpPotions": 4,
   "staminaPotions": 7,
   "points": 0,
-  "totalClears": 136,
+  "totalClears": 137,
   "stats": {
     "momo": {
       "strength": 15,
@@ -42,8 +42,37 @@
       "requestId": "0d603c47-fa3d-48d2-9ab8-27a7a9ebb8c4",
       "startedAt": 1797153547627,
       "enemyCount": 0,
-      "finishedAt": null,
-      "reward": null
+      "finishedAt": 1797153703850,
+      "reward": {
+        "id": "heart3",
+        "label": "하트 3개",
+        "hearts": 3,
+        "index": 8,
+        "segments": [
+          "heart3",
+          "heart4",
+          "heart5",
+          "heart6",
+          "heart3",
+          "heart4",
+          "heart5",
+          "heart6",
+          "heart3",
+          "heart4",
+          "heart5",
+          "heart6"
+        ],
+        "tier": {
+          "id": "B",
+          "label": "B",
+          "stardust": 45
+        },
+        "stardust": 45
+      },
+      "clearNo": 137,
+      "cleared": [
+        "outpost-house"
+      ]
     },
     "partner": {
       "id": "b9392d38206d4b7c8b8d44169727c8b0",
@@ -89,7 +118,6 @@
     }
   },
   "operations": [
-    "492991f2-4617-43d3-b018-cc23d5b3f7ae",
     "9fdafd1d-e53e-491b-ad17-823a1b255ed2",
     "ad11b594-67e5-4eb5-a1fe-85012db181ec",
     "7bed21a0-0c6c-41a3-b587-43684f1a7b12",
@@ -216,7 +244,8 @@
     "4dc1109f-0f14-439e-8741-50c732079206",
     "093b9f84-dbe3-4839-93c3-99dcac6f6308",
     "fd5c49cb-cb9c-4ba6-afa5-0e305a04ce95",
-    "0d603c47-fa3d-48d2-9ab8-27a7a9ebb8c4"
+    "0d603c47-fa3d-48d2-9ab8-27a7a9ebb8c4",
+    "a407562a-092a-4412-b076-cded97214c17"
   ],
   "bestDurationMs": 30385,
   "totalMines": 24,

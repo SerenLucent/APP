@@ -28,6 +28,28 @@
         },
         "stardust": 50
       }
+    },
+    {
+      "runId": "daa52c55387e430b8db424aa8113e60a",
+      "clearNo": 137,
+      "at": 1797153703850,
+      "startedAt": 1797153547627,
+      "durationMs": 144180,
+      "role": "owner",
+      "character": "kuki",
+      "enemyCount": 0,
+      "mode": "offense",
+      "obstacles": 0,
+      "houses": 1,
+      "reward": {
+        "id": "heart3",
+        "label": "하트 3개",
+        "hearts": 3,
+        "tier": {
+          "id": "B"
+        },
+        "stardust": 45
+      }
     }
   ]
 }
