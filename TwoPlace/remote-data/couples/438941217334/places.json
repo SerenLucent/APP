@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 24,
-  "updatedAt": 1797264474186,
+  "revision": 25,
+  "updatedAt": 1797264511191,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -90,6 +90,18 @@
       "wanted": false,
       "lat": 37.6686611,
       "lng": 126.6986436,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "42e60cdb-21b3-4335-8938-d58b97b12770",
+      "canonicalId": "naver_0e7e6da671f9187e3c5bc70964c688549a84b5900381ce5823a7603a32087aed",
+      "owner": "partner",
+      "name": "닉센",
+      "address": "경기도 남양주시 불암산로59번길 16-15 1층 2층 3층 4층",
+      "category": "카페",
+      "wanted": false,
+      "lat": 37.650007,
+      "lng": 127.1051026,
       "checked": "2026-12-15"
     }
   ],
@@ -234,6 +246,15 @@
     },
     {
       "place": "naver_e58717894f1786b8e9a46188d2d7c18f34dd2fae7efd567deeff2d8bf9fa958c",
+      "user": "partner",
+      "visited": true,
+      "rating": 4,
+      "custom": [],
+      "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_0e7e6da671f9187e3c5bc70964c688549a84b5900381ce5823a7603a32087aed",
       "user": "partner",
       "visited": true,
       "rating": 4,
