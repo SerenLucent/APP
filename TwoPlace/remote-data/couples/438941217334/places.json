@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 23,
-  "updatedAt": 1797264342709,
+  "revision": 24,
+  "updatedAt": 1797264474186,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -78,6 +78,18 @@
       "wanted": false,
       "lat": 37.7885228,
       "lng": 126.6872501,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "46399305-9cfd-46dc-b555-28fd6c162530",
+      "canonicalId": "naver_e58717894f1786b8e9a46188d2d7c18f34dd2fae7efd567deeff2d8bf9fa958c",
+      "owner": "partner",
+      "name": "88더블에잇",
+      "address": "경기도 고양시 일산서구 이산포길 284 1층",
+      "category": "카페",
+      "wanted": false,
+      "lat": 37.6686611,
+      "lng": 126.6986436,
       "checked": "2026-12-15"
     }
   ],
@@ -216,6 +228,15 @@
       "user": "partner",
       "visited": true,
       "rating": 5,
+      "custom": [],
+      "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_e58717894f1786b8e9a46188d2d7c18f34dd2fae7efd567deeff2d8bf9fa958c",
+      "user": "partner",
+      "visited": true,
+      "rating": 4,
       "custom": [],
       "comment": "",
       "visitedAt": null
