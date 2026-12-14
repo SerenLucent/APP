@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 41,
-  "updatedAt": 1797265516696,
+  "revision": 42,
+  "updatedAt": 1797265561179,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -294,6 +294,18 @@
       "wanted": false,
       "lat": 37.4932605,
       "lng": 126.7264385,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "d924e91b-7a83-4fa7-9428-bacc808f9f7a",
+      "canonicalId": "naver_e3ecf295e1d8e21fae90285b40ca15dd55ac0eea5f15fe501b186575c149a4cc",
+      "owner": "partner",
+      "name": "아방궁",
+      "address": "서울특별시 강남구 역삼로1길 18 2층",
+      "category": "맛집",
+      "wanted": false,
+      "lat": 37.4944692,
+      "lng": 127.0305983,
       "checked": "2026-12-15"
     }
   ],
@@ -594,6 +606,15 @@
       "user": "partner",
       "visited": true,
       "rating": 4,
+      "custom": [],
+      "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_e3ecf295e1d8e21fae90285b40ca15dd55ac0eea5f15fe501b186575c149a4cc",
+      "user": "partner",
+      "visited": true,
+      "rating": 3,
       "custom": [],
       "comment": "",
       "visitedAt": null
