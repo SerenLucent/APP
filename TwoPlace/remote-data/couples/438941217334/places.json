@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 38,
-  "updatedAt": 1797265346304,
+  "revision": 39,
+  "updatedAt": 1797265425726,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -258,6 +258,18 @@
       "wanted": false,
       "lat": 37.5474679,
       "lng": 126.9226481,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "d30fcdba-478d-4bce-914b-5ba07714a358",
+      "canonicalId": "naver_b6773040f6d874d9773426f4daccec565b5999ad712d27efd25b46b38dbbccc2",
+      "owner": "partner",
+      "name": "한상가득왕솥뚜껑",
+      "address": "서울특별시 마포구 월드컵북로42나길 20 **이디야 커피숍 상암한생점 옆에 **",
+      "category": "맛집",
+      "wanted": false,
+      "lat": 37.5757222,
+      "lng": 126.8975333,
       "checked": "2026-12-15"
     }
   ],
@@ -533,6 +545,15 @@
       "rating": 4,
       "custom": [],
       "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_b6773040f6d874d9773426f4daccec565b5999ad712d27efd25b46b38dbbccc2",
+      "user": "partner",
+      "visited": true,
+      "rating": 4,
+      "custom": [],
+      "comment": "야무진곳",
       "visitedAt": null
     }
   ]
