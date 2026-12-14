@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 40,
-  "updatedAt": 1797265460658,
+  "revision": 41,
+  "updatedAt": 1797265516696,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -283,6 +283,18 @@
       "lat": 37.5769106,
       "lng": 126.8949094,
       "checked": null
+    },
+    {
+      "id": "cf8e6426-2003-43aa-b3ac-7e79f8c44783",
+      "canonicalId": "naver_29840949a63ac4f9a8a404158287cb6e2a17ab7c5902d7f00624b2eb39e02b89",
+      "owner": "partner",
+      "name": "피플즈",
+      "address": "인천광역시 부평구 시장로30번길 11 2층",
+      "category": "맛집",
+      "wanted": false,
+      "lat": 37.4932605,
+      "lng": 126.7264385,
+      "checked": "2026-12-15"
     }
   ],
   "reviews": [
@@ -570,6 +582,15 @@
     },
     {
       "place": "naver_94c38683739863a815f3c526f122909a7a159963c1b295e9e6d6555241c05ddc",
+      "user": "partner",
+      "visited": true,
+      "rating": 4,
+      "custom": [],
+      "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_29840949a63ac4f9a8a404158287cb6e2a17ab7c5902d7f00624b2eb39e02b89",
       "user": "partner",
       "visited": true,
       "rating": 4,
