@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 35,
-  "updatedAt": 1797265150523,
+  "revision": 36,
+  "updatedAt": 1797265183147,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -222,6 +222,18 @@
       "wanted": false,
       "lat": 35.8198432,
       "lng": 127.1534531,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "fea1b033-7933-4e50-9713-cf36169b7f31",
+      "canonicalId": "naver_d8ddf55c08118f0ae9eb29e43996618576dc968f6c94cf7a359aebb8fe427418",
+      "owner": "partner",
+      "name": "전주비빔소리",
+      "address": "전북특별자치도 전주시 완산구 경기전길 126 1층",
+      "category": "맛집",
+      "wanted": false,
+      "lat": 35.813809,
+      "lng": 127.1511341,
       "checked": "2026-12-15"
     }
   ],
@@ -470,6 +482,15 @@
       "rating": 4,
       "custom": [],
       "comment": "갱식이볶음밥저격",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_d8ddf55c08118f0ae9eb29e43996618576dc968f6c94cf7a359aebb8fe427418",
+      "user": "partner",
+      "visited": true,
+      "rating": 4,
+      "custom": [],
+      "comment": "비빔아저씨만남",
       "visitedAt": null
     }
   ]
