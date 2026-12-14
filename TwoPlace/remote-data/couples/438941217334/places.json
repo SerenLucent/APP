@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 22,
-  "updatedAt": 1797264289835,
+  "revision": 23,
+  "updatedAt": 1797264342709,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -66,6 +66,18 @@
       "wanted": false,
       "lat": 37.6576051,
       "lng": 126.772687,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "5e03e671-1c60-4219-9d32-7fcbdfadfc34",
+      "canonicalId": "naver_4568f44f0a9bd18f60ed7af09894e6844d058e078af059b347b0d52f17753623",
+      "owner": "partner",
+      "name": "류재은베이커리 본점",
+      "address": "경기도 파주시 탄현면 요풍길 265",
+      "category": "카페",
+      "wanted": false,
+      "lat": 37.7885228,
+      "lng": 126.6872501,
       "checked": "2026-12-15"
     }
   ],
@@ -195,6 +207,15 @@
       "user": "partner",
       "visited": true,
       "rating": 4,
+      "custom": [],
+      "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_4568f44f0a9bd18f60ed7af09894e6844d058e078af059b347b0d52f17753623",
+      "user": "partner",
+      "visited": true,
+      "rating": 5,
       "custom": [],
       "comment": "",
       "visitedAt": null
