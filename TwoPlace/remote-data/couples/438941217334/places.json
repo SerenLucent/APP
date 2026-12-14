@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 37,
-  "updatedAt": 1797265297350,
+  "revision": 38,
+  "updatedAt": 1797265346304,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -246,6 +246,18 @@
       "wanted": false,
       "lat": 37.7942834,
       "lng": 126.6859934,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "00e11f47-3bba-4177-a88e-029487eb33cd",
+      "canonicalId": "naver_f5886ea51baf2a6926224a034c7ecb048e6d0f5eefe4cabba43439520450d6b8",
+      "owner": "partner",
+      "name": "라멘트럭 상수본점",
+      "address": "서울특별시 마포구 독막로14길 31 1층 라멘트럭",
+      "category": "맛집",
+      "wanted": false,
+      "lat": 37.5474679,
+      "lng": 126.9226481,
       "checked": "2026-12-15"
     }
   ],
@@ -507,6 +519,15 @@
     },
     {
       "place": "naver_bdc3a3376d13d4fbdbd6133efdc18309d15fa304cc01cbd506fd2e71e8bf843d",
+      "user": "partner",
+      "visited": true,
+      "rating": 4,
+      "custom": [],
+      "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_f5886ea51baf2a6926224a034c7ecb048e6d0f5eefe4cabba43439520450d6b8",
       "user": "partner",
       "visited": true,
       "rating": 4,
