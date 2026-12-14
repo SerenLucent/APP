@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 34,
-  "updatedAt": 1797265109058,
+  "revision": 35,
+  "updatedAt": 1797265150523,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -210,6 +210,18 @@
       "wanted": false,
       "lat": 35.8136584,
       "lng": 127.1440542,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "fe3ba0d0-b7f9-46df-884e-0744a15f39bd",
+      "canonicalId": "naver_03e13c2eb53d8fcea7552b3a99e8f0a5b34e957110f57e27058d7a70ce988b90",
+      "owner": "partner",
+      "name": "자매갈비전골",
+      "address": "전북특별자치도 전주시 완산구 기린대로 121 자매갈비전골",
+      "category": "맛집",
+      "wanted": false,
+      "lat": 35.8198432,
+      "lng": 127.1534531,
       "checked": "2026-12-15"
     }
   ],
@@ -449,6 +461,15 @@
       "rating": 4,
       "custom": [],
       "comment": "볶움밥 야무진 선착순",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_03e13c2eb53d8fcea7552b3a99e8f0a5b34e957110f57e27058d7a70ce988b90",
+      "user": "partner",
+      "visited": true,
+      "rating": 4,
+      "custom": [],
+      "comment": "갱식이볶음밥저격",
       "visitedAt": null
     }
   ]
