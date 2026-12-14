@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 26,
-  "updatedAt": 1797264542802,
+  "revision": 27,
+  "updatedAt": 1797264641248,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -114,6 +114,18 @@
       "wanted": false,
       "lat": 35.2720948,
       "lng": 129.0922708,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "f1d51bf9-e640-45cb-9c0a-6ab2209b0c92",
+      "canonicalId": "naver_e42957cad4229bd34902d430bb5300e60fe48f732e2bb331cf0fb58252e87d52",
+      "owner": "partner",
+      "name": "카페 이즈바",
+      "address": "경기도 파주시 광탄면 보광로 535 1층",
+      "category": "카페",
+      "wanted": false,
+      "lat": 37.7548609,
+      "lng": 126.9082244,
       "checked": "2026-12-15"
     }
   ],
@@ -281,6 +293,15 @@
       "rating": 5,
       "custom": [],
       "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_e42957cad4229bd34902d430bb5300e60fe48f732e2bb331cf0fb58252e87d52",
+      "user": "partner",
+      "visited": true,
+      "rating": 5,
+      "custom": [],
+      "comment": "도박명소",
       "visitedAt": null
     }
   ]
