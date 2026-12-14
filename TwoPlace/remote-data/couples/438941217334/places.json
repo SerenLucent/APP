@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 25,
-  "updatedAt": 1797264511191,
+  "revision": 26,
+  "updatedAt": 1797264542802,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -102,6 +102,18 @@
       "wanted": false,
       "lat": 37.650007,
       "lng": 127.1051026,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "637b6f09-a582-452c-8c73-e3abb0ffbfd9",
+      "canonicalId": "naver_d1dc813e64c1893f634928d6bf20a9d6165350d6f1e0476947428f3424950cab",
+      "owner": "partner",
+      "name": "범어사소문난떡볶이",
+      "address": "부산광역시 금정구 중앙대로 2103",
+      "category": "기타",
+      "wanted": false,
+      "lat": 35.2720948,
+      "lng": 129.0922708,
       "checked": "2026-12-15"
     }
   ],
@@ -258,6 +270,15 @@
       "user": "partner",
       "visited": true,
       "rating": 4,
+      "custom": [],
+      "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_d1dc813e64c1893f634928d6bf20a9d6165350d6f1e0476947428f3424950cab",
+      "user": "partner",
+      "visited": true,
+      "rating": 5,
       "custom": [],
       "comment": "",
       "visitedAt": null
