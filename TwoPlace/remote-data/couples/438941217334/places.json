@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 31,
-  "updatedAt": 1797264980763,
+  "revision": 32,
+  "updatedAt": 1797265009082,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -174,6 +174,18 @@
       "wanted": false,
       "lat": 37.6711862,
       "lng": 126.7472751,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "3de068f0-c7f3-490c-9215-54ae457e11a7",
+      "canonicalId": "naver_00bc77c8b93046930c05b1def65b8001cccd52d4699e6870a3c075bb9a3e8d2d",
+      "owner": "partner",
+      "name": "콩애가 일산본점",
+      "address": "경기도 고양시 일산동구 호수로 606 코오롱 레이크폴리스 1차 A동",
+      "category": "맛집",
+      "wanted": false,
+      "lat": 37.6565569,
+      "lng": 126.7688286,
       "checked": "2026-12-15"
     }
   ],
@@ -386,6 +398,15 @@
       "rating": 3,
       "custom": [],
       "comment": "굴의 어려움",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_00bc77c8b93046930c05b1def65b8001cccd52d4699e6870a3c075bb9a3e8d2d",
+      "user": "partner",
+      "visited": true,
+      "rating": 4,
+      "custom": [],
+      "comment": "두부의 어려움",
       "visitedAt": null
     }
   ]
