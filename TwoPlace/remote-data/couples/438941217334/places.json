@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 33,
-  "updatedAt": 1797265069235,
+  "revision": 34,
+  "updatedAt": 1797265109058,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -198,6 +198,18 @@
       "wanted": false,
       "lat": 35.8183241,
       "lng": 127.1491498,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "b5c0ecc5-7307-4c74-8f74-05b6ecac8f81",
+      "canonicalId": "naver_853704830a208fb7d285dd6d20a4220db7289a2308dc73f594465ce77c95d140",
+      "owner": "partner",
+      "name": "노벨반점",
+      "address": "전북특별자치도 전주시 완산구 풍남문2길 99",
+      "category": "맛집",
+      "wanted": false,
+      "lat": 35.8136584,
+      "lng": 127.1440542,
       "checked": "2026-12-15"
     }
   ],
@@ -428,6 +440,15 @@
       "rating": 5,
       "custom": [],
       "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_853704830a208fb7d285dd6d20a4220db7289a2308dc73f594465ce77c95d140",
+      "user": "partner",
+      "visited": true,
+      "rating": 4,
+      "custom": [],
+      "comment": "볶움밥 야무진 선착순",
       "visitedAt": null
     }
   ]
