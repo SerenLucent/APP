@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 36,
-  "updatedAt": 1797265183147,
+  "revision": 37,
+  "updatedAt": 1797265297350,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -234,6 +234,18 @@
       "wanted": false,
       "lat": 35.813809,
       "lng": 127.1511341,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "b4cbbc49-5a73-4e74-b077-b2a0f033fcc4",
+      "canonicalId": "naver_bdc3a3376d13d4fbdbd6133efdc18309d15fa304cc01cbd506fd2e71e8bf843d",
+      "owner": "partner",
+      "name": "옛날시골밥상",
+      "address": "경기도 파주시 탄현면 새오리로 110 옛날시골밥상",
+      "category": "맛집",
+      "wanted": false,
+      "lat": 37.7942834,
+      "lng": 126.6859934,
       "checked": "2026-12-15"
     }
   ],
@@ -491,6 +503,15 @@
       "rating": 4,
       "custom": [],
       "comment": "비빔아저씨만남",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_bdc3a3376d13d4fbdbd6133efdc18309d15fa304cc01cbd506fd2e71e8bf843d",
+      "user": "partner",
+      "visited": true,
+      "rating": 4,
+      "custom": [],
+      "comment": "",
       "visitedAt": null
     }
   ]
