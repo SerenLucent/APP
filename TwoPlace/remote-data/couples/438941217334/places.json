@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 17,
-  "updatedAt": 1793197674635,
+  "revision": 18,
+  "updatedAt": 1797264243755,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -55,6 +55,18 @@
       "lat": 37.7859059,
       "lng": 127.227072,
       "checked": "2026-10-23"
+    },
+    {
+      "id": "e77272fc-64d8-4136-a040-6968e4c9d4b9",
+      "canonicalId": "naver_62129294cda5a6c09aa76e655ce64de661e02f5417c2efa027aeb95234a38458",
+      "owner": "partner",
+      "name": "큐슈울트라아멘 일산본점",
+      "address": "경기도 고양시 일산동구 정발산로 43-7 메리트 윈",
+      "category": "맛집",
+      "wanted": false,
+      "lat": 37.6576051,
+      "lng": 126.772687,
+      "checked": "2026-12-15"
     }
   ],
   "reviews": [
@@ -167,6 +179,15 @@
       "rating": 5,
       "custom": [],
       "comment": "야경이 너무 이쁜 카페",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_62129294cda5a6c09aa76e655ce64de661e02f5417c2efa027aeb95234a38458",
+      "user": "partner",
+      "visited": true,
+      "rating": 5,
+      "custom": [],
+      "comment": "",
       "visitedAt": null
     }
   ]
