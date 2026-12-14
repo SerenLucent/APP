@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 28,
-  "updatedAt": 1797264696836,
+  "revision": 29,
+  "updatedAt": 1797264745906,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -138,6 +138,18 @@
       "wanted": false,
       "lat": 37.7477373,
       "lng": 126.7195189,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "a85454c0-a0b3-4b1a-be67-03a7ae27ba3b",
+      "canonicalId": "naver_b3a49104dd07c4a1ef1621678f31cfed5fa3742670f3966853b14a582447aef1",
+      "owner": "partner",
+      "name": "르돌치1946",
+      "address": "경기도 고양시 일산동구 성석로 109 1층",
+      "category": "카페",
+      "wanted": false,
+      "lat": 37.6886618,
+      "lng": 126.7952942,
       "checked": "2026-12-15"
     }
   ],
@@ -318,6 +330,15 @@
     },
     {
       "place": "naver_0405f9dbf7a44f61072fd2bdcc61e60a890915e8c0be801dfa6ef260f6de1e61",
+      "user": "partner",
+      "visited": true,
+      "rating": 5,
+      "custom": [],
+      "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_b3a49104dd07c4a1ef1621678f31cfed5fa3742670f3966853b14a582447aef1",
       "user": "partner",
       "visited": true,
       "rating": 5,
