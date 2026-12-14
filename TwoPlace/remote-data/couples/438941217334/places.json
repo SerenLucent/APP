@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 29,
-  "updatedAt": 1797264745906,
+  "revision": 30,
+  "updatedAt": 1797264819351,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -150,6 +150,18 @@
       "wanted": false,
       "lat": 37.6886618,
       "lng": 126.7952942,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "7e279df2-00a8-4744-83cd-06c1751d6d7b",
+      "canonicalId": "naver_df931887c7e35d05478a0c2939b6b3514a3b13dec26840a25466c323ac95a013",
+      "owner": "partner",
+      "name": "자잠157",
+      "address": "경기도 가평군 설악면 자잠로 157 자잠157",
+      "category": "카페",
+      "wanted": false,
+      "lat": 37.6901366,
+      "lng": 127.4908087,
       "checked": "2026-12-15"
     }
   ],
@@ -339,6 +351,15 @@
     },
     {
       "place": "naver_b3a49104dd07c4a1ef1621678f31cfed5fa3742670f3966853b14a582447aef1",
+      "user": "partner",
+      "visited": true,
+      "rating": 5,
+      "custom": [],
+      "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_df931887c7e35d05478a0c2939b6b3514a3b13dec26840a25466c323ac95a013",
       "user": "partner",
       "visited": true,
       "rating": 5,
