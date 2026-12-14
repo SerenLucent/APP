@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 30,
-  "updatedAt": 1797264819351,
+  "revision": 31,
+  "updatedAt": 1797264980763,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -162,6 +162,18 @@
       "wanted": false,
       "lat": 37.6901366,
       "lng": 127.4908087,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "5b02bc70-2147-4131-910b-4119b1ec1437",
+      "canonicalId": "naver_75414271e0fbbdb159107472be163ace1afa5c7b2207a70c39d232771d779470",
+      "owner": "partner",
+      "name": "굴토리",
+      "address": "경기도 고양시 일산서구 호수로856번길 7-13 1층",
+      "category": "맛집",
+      "wanted": false,
+      "lat": 37.6711862,
+      "lng": 126.7472751,
       "checked": "2026-12-15"
     }
   ],
@@ -365,6 +377,15 @@
       "rating": 5,
       "custom": [],
       "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_75414271e0fbbdb159107472be163ace1afa5c7b2207a70c39d232771d779470",
+      "user": "partner",
+      "visited": true,
+      "rating": 3,
+      "custom": [],
+      "comment": "굴의 어려움",
       "visitedAt": null
     }
   ]
