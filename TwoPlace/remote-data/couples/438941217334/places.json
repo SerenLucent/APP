@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 32,
-  "updatedAt": 1797265009082,
+  "revision": 33,
+  "updatedAt": 1797265069235,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -186,6 +186,18 @@
       "wanted": false,
       "lat": 37.6565569,
       "lng": 126.7688286,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "015ae887-4e24-482e-a893-65c290f2cbda",
+      "canonicalId": "naver_934ba58b67c6d49fa01b913b41b79402a98b77281d519df0d33327028a7eba5f",
+      "owner": "partner",
+      "name": "전주왱이콩나물국밥전문점",
+      "address": "전북특별자치도 전주시 완산구 동문길 88",
+      "category": "맛집",
+      "wanted": false,
+      "lat": 35.8183241,
+      "lng": 127.1491498,
       "checked": "2026-12-15"
     }
   ],
@@ -407,6 +419,15 @@
       "rating": 4,
       "custom": [],
       "comment": "두부의 어려움",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_934ba58b67c6d49fa01b913b41b79402a98b77281d519df0d33327028a7eba5f",
+      "user": "partner",
+      "visited": true,
+      "rating": 5,
+      "custom": [],
+      "comment": "",
       "visitedAt": null
     }
   ]
