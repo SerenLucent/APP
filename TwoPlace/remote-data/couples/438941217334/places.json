@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 19,
-  "updatedAt": 1797264260105,
+  "revision": 20,
+  "updatedAt": 1797264266271,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -186,15 +186,6 @@
       "user": "partner",
       "visited": true,
       "rating": 5,
-      "custom": [],
-      "comment": "",
-      "visitedAt": null
-    },
-    {
-      "place": "naver_192b7f75baa9e2a6990db2c8e81d011a92a98a8db297f9622bf2d5354cc776f8",
-      "user": "partner",
-      "visited": true,
-      "rating": 0,
       "custom": [],
       "comment": "",
       "visitedAt": null
