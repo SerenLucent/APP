@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 42,
-  "updatedAt": 1797265561179,
+  "revision": 43,
+  "updatedAt": 1797344887770,
   "profiles": {
     "owner": {
       "nickname": "방을 만든 사람"
@@ -306,6 +306,18 @@
       "wanted": false,
       "lat": 37.4944692,
       "lng": 127.0305983,
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "1e6133b7-46de-42a1-b5d5-c9a6a6793bb1",
+      "canonicalId": "naver_ef0d1d729b4e8c15a59e3035fc6fafee8f534ddf77e620d723b22c82e5c48f16",
+      "owner": "partner",
+      "name": "니케분식",
+      "address": "경기도 파주시 파주읍 우계로 361-1",
+      "category": "기타",
+      "wanted": false,
+      "lat": 37.8530238,
+      "lng": 126.8023242,
       "checked": "2026-12-15"
     }
   ],
@@ -617,6 +629,15 @@
       "rating": 3,
       "custom": [],
       "comment": "",
+      "visitedAt": null
+    },
+    {
+      "place": "naver_ef0d1d729b4e8c15a59e3035fc6fafee8f534ddf77e620d723b22c82e5c48f16",
+      "user": "partner",
+      "visited": true,
+      "rating": 3,
+      "custom": [],
+      "comment": "노포레전드으",
       "visitedAt": null
     }
   ]
