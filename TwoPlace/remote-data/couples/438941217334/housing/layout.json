@@ -151,9 +151,9 @@
     {
       "id": "b4cff03099fb46f5835de1d0bc840ff4",
       "product": "bench",
-      "space": null,
-      "x": 16,
-      "y": 46.075,
+      "space": "yard",
+      "x": 24,
+      "y": 50.375,
       "rotation": 0
     },
     {
