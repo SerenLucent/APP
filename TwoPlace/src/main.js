@@ -1,4 +1,3 @@
-import {readLastPlace,saveLastPlace} from './last-place.js';
 import {installAppTouchPolicy} from './app-touch.js';
 installAppTouchPolicy();
 import {openHeartHistory} from './heart-history-view.js';
@@ -63,7 +62,6 @@ let view = demoMode ? (['home','pets'].includes(new URLSearchParams(location.sea
 function navigateView(next,replace=false){
  contentSequence++;contentBusy='';contentError='';
  view=next;
- if(room)saveLastPlace((demoMode?'demo:':'')+room.code+':'+room.role,{view:next});
  const entry={...history.state,twoPlaceView:next};
  if(replace)history.replaceState(entry,'');else history.pushState(entry,'');
  if(room&&['calendar','notes','pets'].includes(next))void loadViewContent();else render();
@@ -75,7 +73,7 @@ window.twoPlaceBack=()=>{
  if(view!=='home'){navigateView('home',true);return true;}
  return false;
 };
-window.addEventListener('popstate',()=>{const dialog=document.querySelector('dialog[open]');if(dialog)dialog.close();contentSequence++;contentBusy='';contentError='';view=history.state?.twoPlaceView||'home';if(room)saveLastPlace((demoMode?'demo:':'')+room.code+':'+room.role,{view});if(room&&['calendar','notes','pets'].includes(view))void loadViewContent();else render();window.scrollTo(0,0);});
+window.addEventListener('popstate',()=>{const dialog=document.querySelector('dialog[open]');if(dialog)dialog.close();contentSequence++;contentBusy='';contentError='';view=history.state?.twoPlaceView||'home';if(room&&['calendar','notes','pets'].includes(view))void loadViewContent();else render();window.scrollTo(0,0);});
 history.replaceState({...history.state,twoPlaceView:'home'},'');
 if(view!=='home')history.pushState({...history.state,twoPlaceView:view},'');
 let month = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
@@ -142,7 +140,7 @@ async function save(next) {
 async function restoreRoom() {
   if (!session) return;
   booting = true; bootError = '';window.dispatchEvent(new Event('twoplace:room-loading')); render();
-  try { applyRoom(await request('/room',{token:session.token}));if(!demoMode){view=readLastPlace(room.code+':'+room.role).view;history.replaceState({...history.state,twoPlaceView:view},'');} }
+  try { applyRoom(await request('/room',{token:session.token}));if(!demoMode){view='home';history.replaceState({...history.state,twoPlaceView:view},'');} }
   catch(error) {
     if (error.status === 401) { clearSession(); session = null; }
     else bootError = error.message;
