@@ -681,9 +681,10 @@
     {
       "id": "7a3395569e59492e8c90baba68a930b4",
       "product": "gardenSwing",
-      "space": null,
-      "x": 50,
-      "y": 65
+      "space": "garden",
+      "x": 20,
+      "y": 65.425,
+      "rotation": 270
     }
   ],
   "layoutVersion": 2,
