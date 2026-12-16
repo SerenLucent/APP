@@ -17,3 +17,12 @@ test('yard uses approved illustration and retains purchasable outdoor floor fini
  assert.ok(fs.statSync('public/pet-backgrounds/yard-illustrated-v1.webp').size<1000000);
  assert.match(isoScenery('garden'),/garden-landscape/);
 });
+test('prebuilt yard contains the actual opaque illustration rather than an empty raster',async()=>{
+ const {PET_BACKGROUND_FILES}=await import('../src/pet-background-manifest.js');
+ const {backgroundHash}=await import('../src/pet-background-store.js');
+ const {default:sharp}=await import('sharp');
+ const file=PET_BACKGROUND_FILES[await backgroundHash(isoScenery('yard'))];assert.ok(file);
+ const stats=await sharp('public/'+file).stats();
+ assert.equal(stats.channels[3].max,255);assert.ok(stats.channels[3].mean>50);
+ assert.ok(stats.channels[0].max>200);
+});
