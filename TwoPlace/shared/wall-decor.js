@@ -8,10 +8,10 @@ export const WALL_PRODUCTS=[
 {id:'wallpaperRose',name:'로즈 밀크 벽지',price:40,color:'#f2d9df',pattern:'stripe'},
 {id:'wallpaperLilac',name:'라벤더 벽지',price:40,color:'#e3ddf1',pattern:'stripe'},
 {id:'wallpaperMint',name:'민트 리넨 벽지',price:40,color:'#dce9df',pattern:'linen'},
-{id:'wallFrame',name:'빈 원목 액자',price:30,art:'frame'},
+{id:'wallFrame',name:'빈 원목 액자',price:25,art:'frame'},
 {id:'wallClock',name:'동그란 벽시계',price:55,art:'clock'},
-{id:'wallShelf',name:'작은 벽걸이 선반',price:65,art:'shelf'},
-{id:'wallStar',name:'별빛 벽걸이',price:45,art:'star'}
+{id:'wallShelf',name:'작은 벽걸이 선반',price:50,art:'shelf'},
+{id:'wallStar',name:'별빛 벽걸이',price:30,art:'star'}
 ].map(p=>({...p,type:'wall',surface:p.color?'wallpaper':'wall',spaces:p.spaces||['home','upperFloor','momoRoom','kukiRoom'],description:p.color?'좌우 벽면에 따로 적용하는 벽지':'벽 전용 칸에 거는 물건 · 바닥에 놓지 않아요'}));
 export function wallProduct(id){return WALL_PRODUCTS.find(p=>p.id===id);}
 export function isWallProduct(id){return !!wallProduct(id);}

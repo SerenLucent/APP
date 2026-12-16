@@ -83,7 +83,7 @@ test('rooms and membership survive a server restart',async () => {
     await s.close(); s = await setup(join(dir,'rooms.sqlite'));
     const restored = await s.call('/room','GET',null,owner.data.token);
     assert.equal(restored.status,200); assert.equal(restored.data.code,owner.data.code);
-    assert.equal(restored.data.petHome.hearts,90); assert.equal(restored.data.petHome.items[0].product,'cushion');
+    assert.equal(restored.data.petHome.hearts,95); assert.equal(restored.data.petHome.items[0].product,'cushion');
   } finally { if (s) await s.close(); rmSync(dir,{recursive:true,force:true}); }
 });
 test('retrying a timed-out create or join does not consume another member slot',async () => {

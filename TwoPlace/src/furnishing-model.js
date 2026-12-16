@@ -1,3 +1,4 @@
+import {drawExpansionFurniture} from './expansion-furniture-model.js';
 import {footprint} from '../shared/pet-space.js';
 // All vertices are in floor-cell units; screen axes match pet-space exactly.
 const palette={wood:'#c99665',cream:'#f4e5c9',pink:'#e7a7bb',mint:'#a3c5b4',blue:'#a1c6d6',leaf:'#7f9e70',water:'#85bfcb',soil:'#725e49',brass:'#c9a15e'};
@@ -195,7 +196,7 @@ export function furnishingModel(product,rotation=0,state='idle'){
   if(product==='teaSet')for(const x of [-.15,.15]){ball(x,0,.13,.11,.11,.1,palette.cream);ball(x,0,.215,.08,.08,.012,'#a67d56');}
   if(product==='soupBowl'){ball(0,0,.12,.22,.22,.12,palette.cream);ball(0,0,.22,.18,.18,.016,'#d5b477');for(const x of [-.07,.07])ball(x,0,.24,.03,.035,.01,palette.leaf);}
   break;}
- default:return null;
+ default:if(!drawExpansionFurniture(product,{box,ball,quad,legs,cushion,palette,state}))return null;break;
  }
  const floorZ=Math.min(...modelVertices.map(p=>p[2]));
  if(Math.abs(floorZ)>1e-9)for(const face of faces)for(const p of face.vertices){p.y+=floorZ*20;p.depth-=floorZ;}

@@ -13,7 +13,7 @@ test('expanded furniture catalog is space-specific and fences cannot be purchase
   const bought=changePetHome(home,{type:'buy',product:'bed',version:0},0,()=> 'bed');
   assert.throws(()=>changePetHome(bought,{type:'place',item:'bed',space:'yard',...cellCenter(5,5),version:1},0));
   const placed=changePetHome(bought,{type:'place',item:'bed',space:'momoRoom',...cellCenter(5,5),version:1},0);
-  assert.equal(placed.items[0].space,'momoRoom');assert.equal(placed.hearts,410);
+  assert.equal(placed.items[0].space,'momoRoom');assert.equal(placed.hearts,320);
 });
 
 test('claims pay only ten hearts after any wait and restart a full hour without duplicates',()=>{
@@ -79,4 +79,5 @@ test('bedrooms save separate furniture layouts and retain them when visiting ano
   assert.throws(()=>changePetHome(home,{type:'place',version:4,item:'kuki-plant',space:'home',...cellCenter(18,0)},0));
   assert.equal(home.items[1].space,'kukiRoom');
 });
+
 

@@ -1,3 +1,4 @@
+import {readLastPlace,saveLastPlace} from './last-place.js';
 import {shopPreview} from './shop-preview.js';
 import {purchaseStock} from '../shared/purchase-limits.js';
 import {floorProduct,isFloorProduct} from '../shared/floor-designs.js';
@@ -40,6 +41,8 @@ function sceneDoors(houseReady=true){
  return '<button class="scene-door bedroom-exit-door" data-pet-space="'+parent+'" aria-label="문을 열고 '+label+' 나가기"></button>'+exit(parent,label);
 }
 const petIds = ['mochi','kuki'];
+let locationScope='';
+export function setPetLocationContext(scope){if(scope===locationScope)return;locationScope=scope;ui.space=readLastPlace(scope).space;ui.placing=null;ui.draft=null;ui.furniture=null;ui.preview=null;}
 export const currentPetSpace=()=>ui.space;
 const ui = {space:'yard',panel:'care',pet:'mochi',selectedPet:null,placing:null,rotation:0,draft:null,furniture:null,feeding:null,status:false,placeSaving:false,focusPlacement:false,inventoryTab:'all',shopTab:'all',preview:null};
 const facings={mochi:{pose:'front',flip:1},kuki:{pose:'front',flip:1}};
@@ -123,7 +126,7 @@ function placedFurniture(item,catalog,items=[]){
   const parent=items.find(i=>i.id===item.parentId),surface=parent?tableSlot(parent,item.slot):null,rotation=surface?((parent.rotation||0)+(item.rotation||0))%360:(item.rotation||0);
   const point=surface?.screen||project(item),layout=furnitureLayout(item),frame=furnitureSprites[item.product]?.frames[layout.rotation/90];
  const model=furnishingModel(item.product,rotation),width=model?model.width*44*(1000/12)/100/20:layout.widthPercent*GRID_SIZE*(1000/12)/100,ratio=model?model.width/model.height:frame?frame.w/frame.h:1;
- return `<button class="placed-furniture" data-product="${item.product}" data-furniture-turn="${rotation/90}" data-use-furniture="${item.id}" aria-label="${esc(catalog.find(p=>p.id===item.product)?.name||'가구')} 사용하기" style="left:${point.x}%;top:${point.y}%;z-index:${item.product==='rug'?1:surface?Math.round(project(parent).y*10)+10:Math.round(point.y*10)+9};--item-size:${width}px;--sprite-height:${width/ratio}px;--ground-depth:${width/4}px;--anchor-x:${(model?.anchorX??.5)*100}%;--anchor-y:${(model?.anchorY??.75)*100}%">${furnitureArt(item.product,rotation)}</button>${furnitureForeground(item.product,rotation)?`<span class="placed-furniture furniture-foreground" aria-hidden="true" style="left:${point.x}%;top:${point.y}%;z-index:${Math.round(point.y*10)+12};--item-size:${width}px;--sprite-height:${width/ratio}px;--anchor-x:${(model?.anchorX??.5)*100}%;--anchor-y:${(model?.anchorY??.75)*100}%">${furnitureForeground(item.product,rotation)}</span>`:''}`;
+ return `<button class="placed-furniture" data-product="${item.product}" data-furniture-turn="${rotation/90}" data-use-furniture="${item.id}" aria-label="${esc(catalog.find(p=>p.id===item.product)?.name||'가구')} 사용하기" style="left:${point.x}%;top:${point.y}%;z-index:${item.product==='rug'?1:surface?Math.round(project(parent).y*10)+10:Math.round(point.y*10)+9};--item-size:${width}px;--sprite-height:${width/ratio}px;--ground-depth:${width/4}px;--anchor-x:${(model?.anchorX??.5)*100}%;--anchor-y:${(model?.anchorY??.75)*100}%">${furnitureArt(item.product,rotation,item.product==='firePit'&&litFurniture.has(item.id)?'on':'idle')}</button>${furnitureForeground(item.product,rotation)?`<span class="placed-furniture furniture-foreground" aria-hidden="true" style="left:${point.x}%;top:${point.y}%;z-index:${Math.round(point.y*10)+12};--item-size:${width}px;--sprite-height:${width/ratio}px;--anchor-x:${(model?.anchorX??.5)*100}%;--anchor-y:${(model?.anchorY??.75)*100}%">${furnitureForeground(item.product,rotation)}</span>`:''}`;
 }
 function placementGrid(home){
  const item=home.items.find(item=>item.id===ui.placing);if(!item)return '';
@@ -296,6 +299,7 @@ function useFurniture(itemId){
   if(action==='light'){
     if(litFurniture.has(itemId))litFurniture.delete(itemId);else litFurniture.add(itemId);
     document.querySelector(`[data-use-furniture="${itemId}"]`)?.classList.toggle('is-lit',litFurniture.has(itemId));
+    if(item.product==='firePit'){const button=document.querySelector(`[data-use-furniture="${itemId}"]`);if(button)button.innerHTML=furnitureArt(item.product,item.rotation,litFurniture.has(itemId)?'on':'idle');}
     hooks.toast(litFurniture.has(itemId)?'따뜻한 불빛을 켰어요':'불을 껐어요');return;
   }
   if(!action){hooks.toast('위치를 바꾸려면 보관함에서 가구를 골라 주세요.');return;}
@@ -325,7 +329,7 @@ function useFurniture(itemId){
     for(const declaration of useSpriteStyle(id,pose).split(';')){const [name,value]=declaration.split(':');if(name&&value)actor.style.setProperty(name,value);}
     actor.style.left=pose.screen.x+'%';actor.style.top=pose.screen.y+'%';actor.style.zIndex=String(pose.depth);
     animateAppliance(id);
-    const messages={cinema:'영화 보는 중 ♡',refrigerate:'시원한 간식 꺼내기 ♡',laundry:'빨래가 빙글빙글!',sleep:'z z z…',rest:'폭신폭신 ♡',read:'한 장 더…',study:'끄적끄적 ✎',tea:'따뜻한 차 한 잔',play:'통통! 재밌어',drink:'꿀꺽꿀꺽',water:'쑥쑥 자라라',watch:item.product==='pond'?'물고기다!':'재밌다 ♡',dress:'오늘도 단정하게 ♡',tidy:'차곡차곡'};
+    const messages={music:'딩동댕 ♫',cinema:'영화 보는 중 ♡',refrigerate:'시원한 간식 꺼내기 ♡',laundry:'빨래가 빙글빙글!',sleep:'z z z…',rest:'폭신폭신 ♡',read:'한 장 더…',study:'끄적끄적 ✎',tea:'따뜻한 차 한 잔',play:'통통! 재밌어',drink:'꿀꺽꿀꺽',water:'쑥쑥 자라라',watch:['pond','aquarium'].includes(item.product)?'물고기다!':'재밌다 ♡',dress:'오늘도 단정하게 ♡',tidy:'차곡차곡'};
     furnitureUses[id].message=messages[action]||'♡';actor.querySelector('.pet-speech').textContent=furnitureUses[id].message;
     hooks.toast(`${names[id]} · ${messages[action]||'가구를 사용해요'}`);
     const usage=furnitureUses[id];later(()=>{if(furnitureUses[id]===usage)releaseFurniture(id);},action==='sleep'?16000:9000);
@@ -403,7 +407,7 @@ export function mountPets(options) {
     if(button.hasAttribute('data-clear-preview')){ui.preview=null;hooks.render();return;}
     if(button.dataset.shopPreview){ui.preview=ui.preview===button.dataset.shopPreview?null:button.dataset.shopPreview;ui.placing=null;ui.furniture=null;setSelection(null);hooks.render();if(ui.preview)requestAnimationFrame(()=>document.querySelector('.pet-map-shell')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}));return;}
     if(button.hasAttribute('data-wall-room')){setSelection(null);wallCollection({home:hooks.home,space:ui.space,action:hooks.action,shop:()=>{ui.panel='shop';ui.shopTab=['toilet','shower'].includes(ui.space)?'wall':'wallpaper';hooks.render();}});return;}
-    if(button.dataset.petSpace){for(const id of petIds){releaseFurniture(id);delete furnitureReservations[id];}ui.preview=null;ui.space=button.dataset.petSpace;ui.placing=null;ui.draft=null;ui.furniture=null;setSelection(null);for(const id of petIds)walkTokens[id]++; hooks.render(); return;}
+    if(button.dataset.petSpace){for(const id of petIds){releaseFurniture(id);delete furnitureReservations[id];}ui.preview=null;ui.space=button.dataset.petSpace;saveLastPlace(locationScope,{view:'pets',space:ui.space});ui.placing=null;ui.draft=null;ui.furniture=null;setSelection(null);for(const id of petIds)walkTokens[id]++; hooks.render(); return;}
     if(button.dataset.shopTab){ui.shopTab=button.dataset.shopTab;hooks.render();return;}
     if(button.dataset.inventoryTab){ui.inventoryTab=button.dataset.inventoryTab;hooks.render();return;}
     if(button.dataset.petPanel){ui.preview=null;ui.panel=button.dataset.petPanel; ui.placing=null; hooks.render();return;}
