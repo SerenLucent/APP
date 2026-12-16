@@ -1,5 +1,6 @@
 package com.twoplace.app;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -46,6 +47,17 @@ public class MainActivity extends BridgeActivity {
                 });
             }
         });
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        // Capacitor calls this for both cold starts and singleTask launcher re-entry.
+        // External links and file-picker callbacks must keep their current screen.
+        if (intent != null && LauncherNavigationPolicy.opensHome(intent.getAction(),
+                intent.hasCategory(Intent.CATEGORY_LAUNCHER)) && bridge != null && bridge.getWebView() != null) {
+            bridge.getWebView().loadUrl(LauncherNavigationPolicy.freshHomeUrl(HOME_URL, System.currentTimeMillis()));
+        }
     }
 
     private String readBackScript() {

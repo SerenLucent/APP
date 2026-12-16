@@ -19,7 +19,7 @@ test('garden entrance stays free while open lawn remains furnishable',()=>{
   assert.equal(placementAllowed([],{product:'bench'},space,cellCenter(5,18)),false);
   assert.equal(placementAllowed([],{product:'gardenSwing'},space,cellCenter(10,10)),true);
  }
- const scenery=isoScenery('garden');assert.match(scenery,/garden-landscape/);assert.match(scenery,/garden-stepping-stones/);assert.doesNotMatch(scenery,/iso-cottage/);
+ const scenery=isoScenery('garden');assert.match(scenery,/garden-landscape/);assert.match(scenery,/garden-illustrated-v1.webp/);assert.doesNotMatch(scenery,/iso-cottage/);
  const values=new Map(),storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
  saveLastPlace('a',{view:'pets',space:'garden'},storage);assert.equal(readLastPlace('a',storage).space,'garden');
 });

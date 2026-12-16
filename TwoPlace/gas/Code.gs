@@ -463,8 +463,7 @@ function outdoorPlacementBlocked(space,u,v,w,h,projectFloor){
  if(!['yard','garden'].includes(space))return false;
  const hw=w/40,hh=h/40;
  if(u+hw>3/20&&u-hw<7/20&&v+hh>17/20)return true;
- if(space!=='yard')return false;
- // The new fence has actual thickness: leave its rear boundary row free.
+ // The fence and hedge have actual thickness: keep their rear boundary row free.
  if(u-hw<.025-1e-7||v-hh<.025-1e-7)return true;
  const corners=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([du,dv])=>{const p=projectFloor(u+du,v+dv);return [p.x,p.y];});
  return overlap(corners,YARD_GATE_OCCLUSION);

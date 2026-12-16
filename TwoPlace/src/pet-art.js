@@ -1,3 +1,4 @@
+import {gardenIllustration} from './garden-illustration.js';
 import {yardIllustration} from './yard-illustration.js';
 import {yardFenceArt} from './yard-fence-art.js';
 import {gardenScenery,gardenGateArt} from './garden-art.js';
@@ -114,6 +115,7 @@ function walls(space,items=[],legacyHouse=false){
   return `<path d="M5 37 50 14 95 37 94 39 50 17 6 39Z" fill="#fdf4e7"/><path d="M6 38 50 16V42L6 64Z" fill="${left}" stroke="#d6c1a7" stroke-width=".35"/>${true ? `<path d="M50 16 94 38V64L50 42Z" fill="${right}" stroke="#decbb2" stroke-width=".35"/>` : `<path d="M50 32 94 54v10L50 42Z" fill="#f3e8d5" opacity=".22"/><path d="M50 42V32M55.5 44.75v-10M61 47.5v-10M66.5 50.25v-10M72 53v-10M77.5 55.75v-10M83 58.5v-10M88.5 61.25v-10M94 64V38" fill="none" stroke="#eee0c7" stroke-width="1.3"/><path d="M50 32 94 54M50 40 94 62" fill="none" stroke="#fcf4e1" stroke-width="1.5"/>`}<path d="M6 61 50 39 94 61v3L50 42 6 64Z" fill="#cbb18d"/>${['left','right'].filter(side=>finish(side)).map(side=>'<g transform="'+(side==='left'?'matrix(1 -.5 0 1 6 38)':'matrix(1 .5 0 1 50 16)')+'" opacity=".19">'+Array.from({length:22},(_,n)=>'<path d="M'+(n*2+1)+' 0v25" stroke="#fff" stroke-width=".35"/>').join('')+'</g>').join('')}${windowArt()}${bedroomExit()}${true ? '<path d="M9 59 43 43 56 49 22 66Z" fill="#fff0ca" opacity=".3"/>' : '<path d="M49 13 96 36v5L49 18Z" fill="#d6aa92"/><path d="M50 14 94 36v2L50 16Z" fill="#f5ddbc"/><g transform="matrix(1 .5 0 1 72 34)"><rect width="13" height="10" rx="1" fill="#d1bda1"/><path d="M6 8V0M6 4C0 4 1-2 6 2M6 2c5-5 8 1 0 3" stroke="#94aa7b" stroke-width="1.4" fill="none"/></g>'}`;
 }
 export function isoScenery(space,items=[],options={}){
+ if(space==='garden')return gardenIllustration();
  if(space==='toilet'||space==='shower')return wetRoomScenery(space).replace('</svg>',wetExitArt()+'</svg>');
  const finish=floorProduct(items.find(i=>i.space===space&&floorProduct(i.product))?.product);
  if(space==='yard')return yardIllustration(finish?tiles(space,finish):'',finish?floorPattern(finish.id,'custom-'+finish.id):'');
