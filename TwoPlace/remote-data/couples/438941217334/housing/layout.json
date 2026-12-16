@@ -283,9 +283,9 @@
     {
       "id": "908d51fe758048bf9b16473f5d942d2a",
       "product": "pottedTree",
-      "space": null,
-      "x": 76,
-      "y": 48.225,
+      "space": "yard",
+      "x": 56,
+      "y": 50.375,
       "rotation": 0
     },
     {
