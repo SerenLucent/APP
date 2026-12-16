@@ -1,0 +1,689 @@
+{
+  "kind": "yard-recall",
+  "at": 1797392316162,
+  "sourceCommit": "86a0a94f0c584f720ba66f34413326beb663f261",
+  "count": 14,
+  "before": {
+    "layout": {
+      "items": [
+        {
+          "id": "fdc98c8be36949b7a7a2c2844ee40cca",
+          "product": "cushion",
+          "space": "momoRoom",
+          "x": 20,
+          "y": 58.975,
+          "rotation": 0
+        },
+        {
+          "id": "6cdab61da13449f2b09d5232d1571bbc",
+          "product": "table",
+          "space": "home",
+          "x": 32,
+          "y": 84.775,
+          "rotation": 0
+        },
+        {
+          "id": "13f9c27ee9364622ad44ea6c8a7cdd31",
+          "product": "plant",
+          "space": "momoRoom",
+          "x": 56,
+          "y": 86.925,
+          "rotation": 0
+        },
+        {
+          "id": "def92f0fde6f4ba2a88c62bfde223551",
+          "product": "rug",
+          "space": "home",
+          "x": 16,
+          "y": 58.975,
+          "rotation": 90
+        },
+        {
+          "id": "06ccfb9f31864f41a0c4f188d9624c0c",
+          "product": "table",
+          "space": "home",
+          "x": 80,
+          "y": 84.775,
+          "rotation": 90
+        },
+        {
+          "id": "a46958196e67471c9fd6aeaebee1ac32",
+          "product": "lamp",
+          "space": "momoRoom",
+          "x": 12,
+          "y": 80.475,
+          "rotation": 0
+        },
+        {
+          "id": "272c5fab68674f29b77ffd9d83d3c3da",
+          "product": "mealPlate",
+          "space": "home",
+          "x": 78.08,
+          "y": 84.775,
+          "parentId": "06ccfb9f31864f41a0c4f188d9624c0c",
+          "slot": 2,
+          "rotation": 90
+        },
+        {
+          "id": "13b0671999614706848d8ee89fa9fde3",
+          "product": "bed",
+          "space": "momoRoom",
+          "x": 16,
+          "y": 84.775,
+          "rotation": 270
+        },
+        {
+          "id": "8cf34c07f48c4d2a8e148d4c72cc1cb0",
+          "product": "diningchair",
+          "space": "home",
+          "x": 88,
+          "y": 84.775,
+          "rotation": 90
+        },
+        {
+          "id": "ec7cc726ee284d58b8dd07b3556c2861",
+          "product": "teaSet",
+          "space": "home",
+          "x": 81.92,
+          "y": 84.775,
+          "rotation": 0,
+          "parentId": "06ccfb9f31864f41a0c4f188d9624c0c",
+          "slot": 0
+        },
+        {
+          "id": "91747b5ef9e3441f97c58c8ac39bfe7a",
+          "product": "diningchair",
+          "space": "home",
+          "x": 72,
+          "y": 84.775,
+          "rotation": 270
+        },
+        {
+          "id": "b7b5feacf52345bbab251b20519eb73b",
+          "product": "vanity",
+          "space": "momoRoom",
+          "x": 12,
+          "y": 58.975,
+          "rotation": 270
+        },
+        {
+          "id": "f63647536a404c4f930e6934a9657dff",
+          "product": "mirrorStand",
+          "space": "momoRoom",
+          "x": 48,
+          "y": 86.925,
+          "rotation": 180
+        },
+        {
+          "id": "15cef30e89e24ca4b4781187407e9e7c",
+          "product": "wardrobe",
+          "space": "momoRoom",
+          "x": 24,
+          "y": 78.325,
+          "rotation": 0
+        },
+        {
+          "id": "d49216d63a89495895518bca20413fb2",
+          "product": "bookshelf",
+          "space": "momoRoom",
+          "x": 16,
+          "y": 78.325,
+          "rotation": 0
+        },
+        {
+          "id": "eeb2c8554ff64c3e8277c451ecee88df",
+          "product": "coatRack",
+          "space": "momoRoom",
+          "x": 40,
+          "y": 46.075,
+          "rotation": 0
+        },
+        {
+          "id": "c6c735c1ec6240f19e68a0c8d4c84dc3",
+          "product": "picnicTable",
+          "space": "yard",
+          "x": 80,
+          "y": 82.625,
+          "rotation": 90
+        },
+        {
+          "id": "c6f07fd3ec0946dd9d8260a96e11e155",
+          "product": "barbecue",
+          "space": "yard",
+          "x": 80,
+          "y": 76.175,
+          "rotation": 180
+        },
+        {
+          "id": "b4cff03099fb46f5835de1d0bc840ff4",
+          "product": "bench",
+          "space": "yard",
+          "x": 16,
+          "y": 46.075,
+          "rotation": 0
+        },
+        {
+          "id": "858dde421b4b43fe97b932e9a7d5dfa8",
+          "product": "lantern",
+          "space": "yard",
+          "x": 40,
+          "y": 46.075,
+          "rotation": 0
+        },
+        {
+          "id": "dce83244c3bb44759a887ab5c9680f21",
+          "product": "wallpaperRose",
+          "space": "home",
+          "x": 50,
+          "y": 65,
+          "rotation": 0,
+          "wallSide": "right",
+          "wallCol": 2,
+          "wallRow": 0
+        },
+        {
+          "id": "3c58f02062fa42b7b528ae2f97755b02",
+          "product": "wallpaperRose",
+          "space": "momoRoom",
+          "x": 50,
+          "y": 65,
+          "wallSide": "left",
+          "wallCol": 2,
+          "wallRow": 0,
+          "rotation": 0
+        },
+        {
+          "id": "17f90dafc6994de28e10390fdb4f62ca",
+          "product": "wallShelf",
+          "space": "momoRoom",
+          "x": 50,
+          "y": 65,
+          "wallSide": "right",
+          "wallCol": 2,
+          "wallRow": 1,
+          "rotation": 0
+        },
+        {
+          "id": "fbdaba8a6d2549dd81466b205084b7f4",
+          "product": "laundryBasket",
+          "space": "momoRoom",
+          "x": 12,
+          "y": 63.275,
+          "rotation": 90
+        },
+        {
+          "id": "d60d3e6742724d2986e73c1caf973382",
+          "product": "armchair",
+          "space": "upperFloor",
+          "x": 16,
+          "y": 74.025,
+          "rotation": 270
+        },
+        {
+          "id": "29f06b23d3c041fea9dd4e94507d152e",
+          "product": "sofa",
+          "space": "home",
+          "x": 56,
+          "y": 48.225,
+          "rotation": 0
+        },
+        {
+          "id": "5bbb80286c8c4dc7be09efa433befc89",
+          "product": "coffeeTable",
+          "space": "home",
+          "x": 56,
+          "y": 52.525,
+          "rotation": 180
+        },
+        {
+          "id": "79f594ead64b4b60aa8fcd250d9660cc",
+          "product": "pantry",
+          "space": "home",
+          "x": 12,
+          "y": 84.775,
+          "rotation": 270
+        },
+        {
+          "id": "88bc1a67ff1a42498796a2ad3ef357b8",
+          "product": "pond",
+          "space": "yard",
+          "x": 24,
+          "y": 82.625,
+          "rotation": 0
+        },
+        {
+          "id": "ae7dec8d3b814b4b9689fc13eafb36ca",
+          "product": "floorMeadow",
+          "space": "yard",
+          "x": 50,
+          "y": 65,
+          "rotation": 0
+        },
+        {
+          "id": "6aed4c8c799a41f3853bff0d123057a4",
+          "product": "floorRosewood",
+          "space": "momoRoom",
+          "x": 50,
+          "y": 65,
+          "rotation": 0
+        },
+        {
+          "id": "1b6829d48d4f4832abf7f63bef4edf13",
+          "product": "wallpaperLilac",
+          "space": "momoRoom",
+          "x": 50,
+          "y": 65,
+          "wallSide": "right",
+          "wallCol": 2,
+          "wallRow": 0,
+          "rotation": 0
+        },
+        {
+          "id": "4ab6b4d90a554c47be677adbebf582bf",
+          "product": "bookshelf",
+          "space": "home",
+          "x": 28,
+          "y": 46.075,
+          "rotation": 0
+        },
+        {
+          "id": "908d51fe758048bf9b16473f5d942d2a",
+          "product": "pottedTree",
+          "space": "yard",
+          "x": 76,
+          "y": 48.225,
+          "rotation": 0
+        },
+        {
+          "id": "efc296cd1e5c4acf9e48e8022d8a63ba",
+          "product": "floorRosewood",
+          "space": "home",
+          "x": 50,
+          "y": 65,
+          "rotation": 0
+        },
+        {
+          "id": "f70613d366b24644b99be9684f753e8b",
+          "product": "wallpaperMint",
+          "space": "home",
+          "x": 50,
+          "y": 65,
+          "rotation": 0,
+          "wallSide": "left",
+          "wallCol": 2,
+          "wallRow": 0
+        },
+        {
+          "id": "24f68a46281a47ef8e66fc7e6b2e159a",
+          "product": "shoeCabinet",
+          "space": "home",
+          "x": 16,
+          "y": 46.075,
+          "rotation": 0
+        },
+        {
+          "id": "3e45da3e1ba447a78cd3d1d3efd45504",
+          "product": "greenhouse",
+          "space": "yard",
+          "x": 60,
+          "y": 48.225,
+          "rotation": 0
+        },
+        {
+          "id": "032d17d53ed6446799dfab6486464dc7",
+          "product": "flowerCart",
+          "space": "yard",
+          "x": 48,
+          "y": 48.225,
+          "rotation": 0
+        },
+        {
+          "id": "e600b51c4b4b4b5ea860b20bc04f65ff",
+          "product": "bathToilet",
+          "space": "toilet",
+          "x": 76,
+          "y": 48.225,
+          "rotation": 0
+        },
+        {
+          "id": "a78f12bed5b64a44a736d552d59de46d",
+          "product": "bathBasin",
+          "space": "toilet",
+          "x": 16,
+          "y": 78.325,
+          "rotation": 270
+        },
+        {
+          "id": "3d47b7ace1b74d40a29a30d3dc0cb962",
+          "product": "bathMirror",
+          "space": "toilet",
+          "x": 50,
+          "y": 65,
+          "wallSide": "left",
+          "wallCol": 0.6,
+          "wallRow": 1,
+          "rotation": 0
+        },
+        {
+          "id": "b4c3860581f248be829b7810d0b11a40",
+          "product": "bathShelf",
+          "space": "toilet",
+          "x": 50,
+          "y": 65,
+          "wallSide": "left",
+          "wallCol": 1.6,
+          "wallRow": 1,
+          "rotation": 0
+        },
+        {
+          "id": "07c4e893a2c649798721609802fc4416",
+          "product": "bathTowelRail",
+          "space": "toilet",
+          "x": 50,
+          "y": 65,
+          "wallSide": "left",
+          "wallCol": 2.6,
+          "wallRow": 1,
+          "rotation": 0
+        },
+        {
+          "id": "1c733a2ec00946ccb94c8c0feff1c294",
+          "product": "bathShower",
+          "space": "shower",
+          "x": 50,
+          "y": 65,
+          "wallSide": "left",
+          "wallCol": 1,
+          "wallRow": 1,
+          "rotation": 0
+        },
+        {
+          "id": "5b7e8793a5f9476db73855d699776d35",
+          "product": "kitchencounter",
+          "space": "home",
+          "x": 12,
+          "y": 80.475,
+          "rotation": 270
+        },
+        {
+          "id": "fd3dc0e907ed44f3b6a744b7251c0beb",
+          "product": "sinkunit",
+          "space": "home",
+          "x": 12,
+          "y": 76.175,
+          "rotation": 270
+        },
+        {
+          "id": "c9513e8b32ef4ebba7e7672df0379469",
+          "product": "fridge",
+          "space": "home",
+          "x": 16,
+          "y": 67.575,
+          "rotation": 270
+        },
+        {
+          "id": "1ef72deed6df48e8a25b1586bfcae8a3",
+          "product": "stove",
+          "space": "home",
+          "x": 16,
+          "y": 71.875,
+          "rotation": 270
+        },
+        {
+          "id": "a1deb1a6b5e14675aaebdf59851900fc",
+          "product": "coffeestation",
+          "space": "home",
+          "x": 76,
+          "y": 78.325,
+          "rotation": 0
+        },
+        {
+          "id": "96a52eed350d455fa3798af11a5a9d71",
+          "product": "television",
+          "space": "home",
+          "x": 60,
+          "y": 58.975,
+          "rotation": 180
+        },
+        {
+          "id": "9e788e7f49fa471a9c83eec005f29c47",
+          "product": "bathBasin",
+          "space": "shower",
+          "x": 44,
+          "y": 48.225,
+          "rotation": 0
+        },
+        {
+          "id": "ab47747eee2142ec82aa573cc0bd3a39",
+          "product": "bathStool",
+          "space": "shower",
+          "x": 16,
+          "y": 69.725,
+          "rotation": 90
+        },
+        {
+          "id": "64424b5881f14fb6953d7f9ce986fd27",
+          "product": "armchair",
+          "space": "upperFloor",
+          "x": 16,
+          "y": 84.775,
+          "rotation": 270
+        },
+        {
+          "id": "56a490492d6548a29e066f730d4f082e",
+          "product": "bookCart",
+          "space": "upperFloor",
+          "x": 12,
+          "y": 69.725,
+          "rotation": 0
+        },
+        {
+          "id": "95af9477caed4a1280c64f521d076e7c",
+          "product": "recordplayer",
+          "space": "upperFloor",
+          "x": 12,
+          "y": 78.325,
+          "rotation": 270
+        },
+        {
+          "id": "c6eca7bedea0432fb60eabdfce7ceb17",
+          "product": "bookshelf",
+          "space": "upperFloor",
+          "x": 12,
+          "y": 65.425,
+          "rotation": 270
+        },
+        {
+          "id": "4c7016bf0b0c4c88bbc5855b2b1da668",
+          "product": "ottoman",
+          "space": "upperFloor",
+          "x": 24,
+          "y": 84.775,
+          "rotation": 0
+        },
+        {
+          "id": "b787ee0c8d514ef8a6c8629dceecc775",
+          "product": "ottoman",
+          "space": "upperFloor",
+          "x": 24,
+          "y": 74.025,
+          "rotation": 0
+        },
+        {
+          "id": "22e82c2366cf49e39d11814cc9cfef9b",
+          "product": "coatRack",
+          "space": "upperFloor",
+          "x": 12,
+          "y": 46.075,
+          "rotation": 0
+        },
+        {
+          "id": "501ca2b15cae4864a68166c471ae7e27",
+          "product": "sofa",
+          "space": "upperFloor",
+          "x": 64,
+          "y": 48.225,
+          "rotation": 0
+        },
+        {
+          "id": "0351b7f73ce24ed5a92db3bbb0c7e82f",
+          "product": "coffeestation",
+          "space": "upperFloor",
+          "x": 52,
+          "y": 46.075,
+          "rotation": 0
+        },
+        {
+          "id": "2250fa046eea454296a5049dc3214d5a",
+          "product": "floorRosewood",
+          "space": "upperFloor",
+          "x": 50,
+          "y": 65,
+          "rotation": 0
+        },
+        {
+          "id": "4f08a6b590c54c24998521bccb02bedf",
+          "product": "wallpaperRose",
+          "space": "upperFloor",
+          "x": 50,
+          "y": 65,
+          "wallSide": "left",
+          "wallCol": 2,
+          "wallRow": 0,
+          "rotation": 0
+        },
+        {
+          "id": "39dda27a7b0d41279e538c0832c16fc4",
+          "product": "wallpaperLilac",
+          "space": "upperFloor",
+          "x": 50,
+          "y": 65,
+          "wallSide": "right",
+          "wallCol": 2,
+          "wallRow": 0,
+          "rotation": 0
+        },
+        {
+          "id": "070765f3bce247e29d40b36a4a402182",
+          "product": "tvstand",
+          "space": "upperFloor",
+          "x": 64,
+          "y": 54.675,
+          "rotation": 180
+        },
+        {
+          "id": "709fc6f99ba149ce90be82d09c9c1912",
+          "product": "bathHamper",
+          "space": "toilet",
+          "x": 16,
+          "y": 84.775,
+          "rotation": 0
+        },
+        {
+          "id": "af9bb8a9494b470aae12e039a80a92e0",
+          "product": "bathMirror",
+          "space": "shower",
+          "x": 50,
+          "y": 65,
+          "wallSide": "right",
+          "wallCol": 1,
+          "wallRow": 2,
+          "rotation": 0
+        },
+        {
+          "id": "88465bf8f5b4400490cddf7e2158c6fa",
+          "product": "bathTowelRail",
+          "space": "shower",
+          "x": 50,
+          "y": 65,
+          "wallSide": "right",
+          "wallCol": 2,
+          "wallRow": 2,
+          "rotation": 0
+        },
+        {
+          "id": "0479ec2e850e466d97c33d6f24edf02b",
+          "product": "bathShelf",
+          "space": "shower",
+          "x": 50,
+          "y": 65,
+          "wallSide": "left",
+          "wallCol": 2,
+          "wallRow": 2,
+          "rotation": 0
+        },
+        {
+          "id": "f32fe15e7dd24c24b5757b9f7b06bd8c",
+          "product": "bathHamper",
+          "space": "shower",
+          "x": 16,
+          "y": 48.225,
+          "rotation": 0
+        },
+        {
+          "id": "3256d7395aee48af9c635fba92d909ff",
+          "product": "washingMachine",
+          "space": "home",
+          "x": 16,
+          "y": 54.675,
+          "rotation": 270
+        },
+        {
+          "id": "ece84dfd7d8f4ad6bb2c436fb56fb0d2",
+          "product": "towelCabinet",
+          "space": "upperFloor",
+          "x": 12,
+          "y": 50.375,
+          "rotation": 270
+        },
+        {
+          "id": "13552739eb64417ab5860026ec209121",
+          "product": "flowerbed",
+          "space": "yard",
+          "x": 40,
+          "y": 84.775,
+          "rotation": 0
+        },
+        {
+          "id": "9b5391cf0276468abcd574d09a4d4a71",
+          "product": "flowerbed",
+          "space": "yard",
+          "x": 16,
+          "y": 76.175,
+          "rotation": 0
+        },
+        {
+          "id": "77355d8f769d40fa94e2cf08e10a78a7",
+          "product": "flowerbed",
+          "space": "yard",
+          "x": 40,
+          "y": 80.475,
+          "rotation": 0
+        },
+        {
+          "id": "20bbdbce28f74f898671ba8b2f482b9a",
+          "product": "flowerbed",
+          "space": "yard",
+          "x": 24,
+          "y": 76.175,
+          "rotation": 90
+        },
+        {
+          "id": "5164d08370ed477c915ac30fea73f7ea",
+          "product": "birdbath",
+          "space": "yard",
+          "x": 16,
+          "y": 84.775,
+          "rotation": 0
+        }
+      ],
+      "layoutVersion": 2,
+      "remodel": {
+        "version": 2,
+        "stored": 0
+      }
+    },
+    "walletVersion": 2925,
+    "roomUpdatedAt": 1797392201817
+  }
+}

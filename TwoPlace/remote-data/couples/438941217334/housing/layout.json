@@ -135,7 +135,7 @@
     {
       "id": "c6c735c1ec6240f19e68a0c8d4c84dc3",
       "product": "picnicTable",
-      "space": "yard",
+      "space": null,
       "x": 80,
       "y": 82.625,
       "rotation": 90
@@ -143,7 +143,7 @@
     {
       "id": "c6f07fd3ec0946dd9d8260a96e11e155",
       "product": "barbecue",
-      "space": "yard",
+      "space": null,
       "x": 80,
       "y": 76.175,
       "rotation": 180
@@ -151,7 +151,7 @@
     {
       "id": "b4cff03099fb46f5835de1d0bc840ff4",
       "product": "bench",
-      "space": "yard",
+      "space": null,
       "x": 16,
       "y": 46.075,
       "rotation": 0
@@ -159,7 +159,7 @@
     {
       "id": "858dde421b4b43fe97b932e9a7d5dfa8",
       "product": "lantern",
-      "space": "yard",
+      "space": null,
       "x": 40,
       "y": 46.075,
       "rotation": 0
@@ -240,7 +240,7 @@
     {
       "id": "88bc1a67ff1a42498796a2ad3ef357b8",
       "product": "pond",
-      "space": "yard",
+      "space": null,
       "x": 24,
       "y": 82.625,
       "rotation": 0
@@ -248,7 +248,7 @@
     {
       "id": "ae7dec8d3b814b4b9689fc13eafb36ca",
       "product": "floorMeadow",
-      "space": "yard",
+      "space": null,
       "x": 50,
       "y": 65,
       "rotation": 0
@@ -283,7 +283,7 @@
     {
       "id": "908d51fe758048bf9b16473f5d942d2a",
       "product": "pottedTree",
-      "space": "yard",
+      "space": null,
       "x": 76,
       "y": 48.225,
       "rotation": 0
@@ -318,7 +318,7 @@
     {
       "id": "3e45da3e1ba447a78cd3d1d3efd45504",
       "product": "greenhouse",
-      "space": "yard",
+      "space": null,
       "x": 60,
       "y": 48.225,
       "rotation": 0
@@ -326,7 +326,7 @@
     {
       "id": "032d17d53ed6446799dfab6486464dc7",
       "product": "flowerCart",
-      "space": "yard",
+      "space": null,
       "x": 48,
       "y": 48.225,
       "rotation": 0
@@ -633,7 +633,7 @@
     {
       "id": "13552739eb64417ab5860026ec209121",
       "product": "flowerbed",
-      "space": "yard",
+      "space": null,
       "x": 40,
       "y": 84.775,
       "rotation": 0
@@ -641,7 +641,7 @@
     {
       "id": "9b5391cf0276468abcd574d09a4d4a71",
       "product": "flowerbed",
-      "space": "yard",
+      "space": null,
       "x": 16,
       "y": 76.175,
       "rotation": 0
@@ -649,7 +649,7 @@
     {
       "id": "77355d8f769d40fa94e2cf08e10a78a7",
       "product": "flowerbed",
-      "space": "yard",
+      "space": null,
       "x": 40,
       "y": 80.475,
       "rotation": 0
@@ -657,7 +657,7 @@
     {
       "id": "20bbdbce28f74f898671ba8b2f482b9a",
       "product": "flowerbed",
-      "space": "yard",
+      "space": null,
       "x": 24,
       "y": 76.175,
       "rotation": 90
@@ -665,7 +665,7 @@
     {
       "id": "5164d08370ed477c915ac30fea73f7ea",
       "product": "birdbath",
-      "space": "yard",
+      "space": null,
       "x": 16,
       "y": 84.775,
       "rotation": 0
