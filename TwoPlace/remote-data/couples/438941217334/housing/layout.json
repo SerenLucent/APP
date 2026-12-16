@@ -326,8 +326,8 @@
     {
       "id": "032d17d53ed6446799dfab6486464dc7",
       "product": "flowerCart",
-      "space": null,
-      "x": 48,
+      "space": "garden",
+      "x": 44,
       "y": 48.225,
       "rotation": 0
     },
