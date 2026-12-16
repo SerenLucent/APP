@@ -1,5 +1,5 @@
 {
-  "version": 2967,
+  "version": 2968,
   "hearts": 104,
   "snacks": 14,
   "lastClaim": 1797461736438,
@@ -15,7 +15,7 @@
     "kuki": {
       "hunger": 100,
       "updatedAt": 1797440530212,
-      "affinityAt": 1797461769674,
+      "affinityAt": 1797461798573,
       "energyAt": 1797461780634,
       "affinity": 100,
       "energy": 100
