@@ -249,6 +249,15 @@
       "character": "momo",
       "product": "gardenSwing",
       "quantity": 1
+    },
+    {
+      "at": 1797403435972,
+      "amount": 10,
+      "balance": 52,
+      "kind": "earn",
+      "label": "시간 하트",
+      "role": "owner",
+      "character": "kuki"
     }
   ]
 }
