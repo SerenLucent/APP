@@ -159,9 +159,9 @@
     {
       "id": "858dde421b4b43fe97b932e9a7d5dfa8",
       "product": "lantern",
-      "space": null,
-      "x": 40,
-      "y": 46.075,
+      "space": "yard",
+      "x": 48,
+      "y": 50.375,
       "rotation": 0
     },
     {
