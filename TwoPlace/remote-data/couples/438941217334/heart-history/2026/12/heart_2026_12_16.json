@@ -227,6 +227,17 @@
       "label": "시간 하트",
       "role": "owner",
       "character": "kuki"
+    },
+    {
+      "at": 1797398864223,
+      "amount": -280,
+      "balance": 282,
+      "kind": "purchase",
+      "label": "크림 업라이트 피아노 1개 구매",
+      "role": "partner",
+      "character": "momo",
+      "product": "piano",
+      "quantity": 1
     }
   ]
 }
