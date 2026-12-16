@@ -673,9 +673,10 @@
     {
       "id": "e7b1525105174eed97789ce4c80e8d72",
       "product": "piano",
-      "space": null,
-      "x": 50,
-      "y": 65
+      "space": "upperFloor",
+      "x": 76,
+      "y": 84.775,
+      "rotation": 270
     }
   ],
   "layoutVersion": 2,
