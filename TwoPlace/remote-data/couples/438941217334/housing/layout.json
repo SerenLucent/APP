@@ -240,8 +240,8 @@
     {
       "id": "88bc1a67ff1a42498796a2ad3ef357b8",
       "product": "pond",
-      "space": null,
-      "x": 24,
+      "space": "yard",
+      "x": 72,
       "y": 82.625,
       "rotation": 0
     },
