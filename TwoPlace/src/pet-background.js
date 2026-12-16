@@ -1,10 +1,11 @@
+import {backgroundHasPixels} from './pet-background-validation.js';
 import {PET_BACKGROUND_FILES} from './pet-background-manifest.js';
 import {backgroundHash,createBackgroundStore} from './pet-background-store.js';
 import {createRenderCache} from './pet-render-cache.js';
 const textures=new Map(),store=createBackgroundStore();
 function dataURL(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});}
 function texture(url){if(!textures.has(url))textures.set(url,fetch(url,{signal:AbortSignal.timeout(20000)}).then(r=>{if(!r.ok)throw Error('바닥 이미지를 불러오지 못했어요.');return r.blob();}).then(dataURL).catch(e=>{textures.delete(url);throw e;}));return textures.get(url);}
-async function decodedImage(url){const image=new Image();image.src=url;await image.decode();return image;}
+async function decodedImage(url){const image=new Image();image.src=url;await image.decode();if(!backgroundHasPixels(image))throw Error('배경 이미지가 비어 있어요.');return image;}
 const backgrounds=createRenderCache({limit:8,dispose:entry=>{if(entry.persistent!==false)URL.revokeObjectURL(entry.url);},build:async markup=>{
  const base=import.meta.env?.BASE_URL||'/',hash=await backgroundHash(markup,base),prebuilt=PET_BACKGROUND_FILES[hash];
  if(prebuilt){try{const url=base+prebuilt;return {url,image:await decodedImage(url),persistent:false};}catch{/* Render normally if an asset is unavailable. */}}
