@@ -677,6 +677,13 @@
       "x": 76,
       "y": 84.775,
       "rotation": 270
+    },
+    {
+      "id": "7a3395569e59492e8c90baba68a930b4",
+      "product": "gardenSwing",
+      "space": null,
+      "x": 50,
+      "y": 65
     }
   ],
   "layoutVersion": 2,

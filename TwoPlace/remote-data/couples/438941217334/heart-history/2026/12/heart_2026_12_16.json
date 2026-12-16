@@ -238,6 +238,17 @@
       "character": "momo",
       "product": "piano",
       "quantity": 1
+    },
+    {
+      "at": 1797399176276,
+      "amount": -240,
+      "balance": 42,
+      "kind": "purchase",
+      "label": "살랑 정원 그네 1개 구매",
+      "role": "partner",
+      "character": "momo",
+      "product": "gardenSwing",
+      "quantity": 1
     }
   ]
 }
