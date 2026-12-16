@@ -135,9 +135,9 @@
     {
       "id": "c6c735c1ec6240f19e68a0c8d4c84dc3",
       "product": "picnicTable",
-      "space": null,
-      "x": 80,
-      "y": 82.625,
+      "space": "garden",
+      "x": 76,
+      "y": 54.675,
       "rotation": 90
     },
     {
