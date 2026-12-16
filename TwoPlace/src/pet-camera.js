@@ -4,7 +4,8 @@ export function mountPetCamera(viewport,space,signal){
  const world=viewport.querySelector('.pet-world'),points=new Map(),width=GRID_SIZE*(1000/12),height=width;
  world.style.width=width+'px';world.style.height=height+'px';
  let base=viewport.clientWidth/width*2.2;
- let camera=cameras.get(space)||{level:1,x:0,y:-height*.14*base},gesture=null,suppressUntil=0,frame=0;
+ const outdoor=['yard','garden'].includes(space),initialCamera=()=>({level:outdoor?.5:1,x:0,y:-height*(space==='yard'?.03:.14)*base*(outdoor?.5:1)});
+ let camera=cameras.get(space)||initialCamera(),gesture=null,suppressUntil=0,frame=0;
  function paint(){frame=0;base=viewport.clientWidth/width*2.2;camera.level=Math.max(.5,Math.min(2,camera.level));const zoom=base*camera.level;
  const mx=Math.max(0,(width*zoom-viewport.clientWidth)/2)+70,my=Math.max(0,(height*zoom-viewport.clientHeight)/2)+70;
  camera.x=Math.max(-mx,Math.min(mx,camera.x));camera.y=Math.max(-my,Math.min(my,camera.y));
@@ -17,7 +18,7 @@ export function mountPetCamera(viewport,space,signal){
  function end(e){if(gesture?.moved)suppressUntil=performance.now()+350;points.delete(e.pointerId);if(points.size)start();else gesture=null;}
  for(const name of ['pointerup','pointercancel'])viewport.addEventListener(name,end,{signal});
  viewport.addEventListener('click',e=>{if(performance.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation();}},{capture:true,signal});
- viewport.parentElement.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',e=>{e.stopPropagation();if(button.dataset.camera==='reset')camera={level:1,x:0,y:-height*.14*base};else camera.level=Math.round((camera.level+(button.dataset.camera==='in'?.1:-.1))*100)/100;paint();},{signal}));
+ viewport.parentElement.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',e=>{e.stopPropagation();if(button.dataset.camera==='reset')camera=initialCamera();else camera.level=Math.round((camera.level+(button.dataset.camera==='in'?.1:-.1))*100)/100;paint();},{signal}));
  const resize=new ResizeObserver(schedule);resize.observe(viewport);signal.addEventListener('abort',()=>{cancelAnimationFrame(frame);resize.disconnect();},{once:true});paint();
  return {focus(point){const zoom=base*camera.level;camera.x=(.5-point.x/100)*width*zoom;camera.y=(.5-point.y/100)*height*zoom;paint();}};
 }

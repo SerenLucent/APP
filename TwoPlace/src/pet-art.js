@@ -1,3 +1,6 @@
+import {yardIllustration} from './yard-illustration.js';
+import {yardFenceArt} from './yard-fence-art.js';
+import {gardenScenery,gardenGateArt} from './garden-art.js';
 import {floorProduct} from '../shared/floor-designs.js';
 import {houseWalls,wetExitArt} from './house-art.js';
 import {wetRoomScenery} from './wet-room-art.js';
@@ -12,8 +15,8 @@ function floorPoint(u,v){const p=project(fromWorld(u,v));return `${p.x},${p.y}`;
 function tiles(space,finish){
   let result='';
   for(let u=0;u<GRID_SIZE;u++)for(let v=0;v<GRID_SIZE;v++){
-    const fill=finish?'url(#custom-'+finish.id+')':space==='yard' ? ((u+v)%2?'#d7dfb9':'#dce4c1') : space==='terrace' ? ((u+v)%2?'#dec8a5':'#e5d2b4') : 'url(#oak-floor)';
-    result+=`<polygon points="${floorPoint(u/GRID_SIZE,v/GRID_SIZE)} ${floorPoint((u+1)/GRID_SIZE,v/GRID_SIZE)} ${floorPoint((u+1)/GRID_SIZE,(v+1)/GRID_SIZE)} ${floorPoint(u/GRID_SIZE,(v+1)/GRID_SIZE)}" fill="${fill}" stroke="${finish?finish.accent:space==='yard'?'#bfc99c':'#cbb38f'}" stroke-width="${finish?.055:.11}" stroke-opacity="${finish?.28:1}"/>`;
+    const fill=finish?'url(#custom-'+finish.id+')':(space==='yard'||space==='garden') ? ((u+v)%2?'#d7dfb9':'#dce4c1') : space==='terrace' ? ((u+v)%2?'#dec8a5':'#e5d2b4') : 'url(#oak-floor)';
+    result+=`<polygon points="${floorPoint(u/GRID_SIZE,v/GRID_SIZE)} ${floorPoint((u+1)/GRID_SIZE,v/GRID_SIZE)} ${floorPoint((u+1)/GRID_SIZE,(v+1)/GRID_SIZE)} ${floorPoint(u/GRID_SIZE,(v+1)/GRID_SIZE)}" fill="${fill}" stroke="${finish?finish.accent:(space==='yard'||space==='garden')?'#bfc99c':'#cbb38f'}" stroke-width="${finish?.055:.11}" stroke-opacity="${finish?.28:1}"/>`;
   }
   return result;
 }
@@ -72,15 +75,10 @@ function livingRoom(){
 function walls(space,items=[],legacyHouse=false){
   if(legacyHouse&&space==='home')return livingRoom();
   if(space==='home'||space==='upperFloor')return houseWalls(space,Object.fromEntries(['left','right'].map(side=>[side,wallProduct(items.find(i=>i.space===space&&i.wallSide===side&&wallProduct(i.product)?.surface==='wallpaper')?.product)?.color])));
+  if(space==='garden')return gardenScenery();
   if(space==='yard'){
     // The house stands outside the floor (v < 0), with its doorway on v = 0.
-    let fence='';
-    for(let i=0;i<=8;i++){
-      const posts=[project(fromWorld(0,i/8))];
-      if(i>4)posts.push(project(fromWorld(i/8,0)));
-      for(const p of posts)fence+=`<path d="M${p.x-1},${p.y}v-6l1-1 1 1v6Z" fill="#f5edda" stroke="#d2c3a3" stroke-width=".2"/>`;
-    }
-    return `<g>${fence}<path d="M6 60 50 38M6 62 50 40M77.5 51.75 94 60M77.5 53.75 94 62" fill="none" stroke="#f8efd9" stroke-width=".8"/></g>
+    return `${yardFenceArt()}${gardenGateArt('정원으로')}
       <g class="iso-cottage">
         <path d="M50 42 72 53 91.8 43.1 69.8 32.1Z" fill="#ae9877"/>
         <g transform="matrix(1 -.5 0 1 72 36)">
@@ -118,7 +116,8 @@ function walls(space,items=[],legacyHouse=false){
 export function isoScenery(space,items=[],options={}){
  if(space==='toilet'||space==='shower')return wetRoomScenery(space).replace('</svg>',wetExitArt()+'</svg>');
  const finish=floorProduct(items.find(i=>i.space===space&&floorProduct(i.product))?.product);
-  return `<svg class="iso-scenery" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>${finish?floorPattern(finish.id,'custom-'+finish.id):''}<pattern id="oak-floor" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .5 -1 .5 50 42)"><image href="${(import.meta.env?.BASE_URL||'/')}furniture/oak-floor-v1.png" width="12" height="12"/></pattern><filter id="iso-shadow"><feGaussianBlur stdDeviation="1.4"/></filter></defs><ellipse cx="50" cy="85" rx="42" ry="6" fill="#92795f" opacity=".13" filter="url(#iso-shadow)"/><path d="M6 64 50 86 94 64v5L50 91 6 69Z" fill="${space==='yard'?'#adba8f':'#bca17c'}"/><path d="M50 86 94 64v5L50 91Z" fill="${space==='yard'?'#99a97f':'#aa8c68'}"/>${tiles(space,finish)}${walls(space,items,options.legacyHouse)}</svg>`;
+ if(space==='yard')return yardIllustration(finish?tiles(space,finish):'',finish?floorPattern(finish.id,'custom-'+finish.id):'');
+  return `<svg class="iso-scenery" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>${finish?floorPattern(finish.id,'custom-'+finish.id):''}<pattern id="oak-floor" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .5 -1 .5 50 42)"><image href="${(import.meta.env?.BASE_URL||'/')}furniture/oak-floor-v1.png" width="12" height="12"/></pattern><filter id="iso-shadow"><feGaussianBlur stdDeviation="1.4"/></filter></defs><ellipse cx="50" cy="85" rx="42" ry="6" fill="#92795f" opacity=".13" filter="url(#iso-shadow)"/><path d="M6 64 50 86 94 64v5L50 91 6 69Z" fill="${(space==='yard'||space==='garden')?'#adba8f':'#bca17c'}"/><path d="M50 86 94 64v5L50 91Z" fill="${(space==='yard'||space==='garden')?'#99a97f':'#aa8c68'}"/>${tiles(space,finish)}${walls(space,items,options.legacyHouse)}</svg>`;
 }
 const shadows='<ellipse cx="51" cy="85" rx="31" ry="8" fill="#80694c" opacity=".13"/>';
 const shapes={

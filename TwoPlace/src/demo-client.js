@@ -5,6 +5,11 @@ import {initialPlaces,changePlaces} from '../shared/places.js';
 const KEY='twoplace:demo:v3';
 function demoPetHome(now){
   return {...initialPetHome(now),hearts:450,lastClaim:now-3600000,items:[
+    {id:'demo-garden-swing',product:'gardenSwing',space:'garden',x:28,y:54.675,rotation:0},
+    {id:'demo-garden-fountain',product:'gardenFountain',space:'garden',x:52,y:67.575,rotation:0},
+    {id:'demo-garden-bench',product:'bench',space:'garden',x:72,y:54.675,rotation:0},
+    {id:'demo-garden-flowers',product:'flowerbed',space:'garden',x:60,y:52.525,rotation:0},
+    {id:'demo-garden-tree',product:'pottedTree',space:'garden',x:80,y:61.125,rotation:0},
     {id:'demo-bed',product:'bed',space:'momoRoom',x:53,y:68,rotation:0},
     {id:'demo-books',product:'bookshelf',space:'momoRoom',x:78,y:57,rotation:0},
     {id:'demo-lamp',product:'lamp',space:'momoRoom',x:72,y:76,rotation:0},

@@ -22,7 +22,7 @@ export function warmPetCharacters({essentialOnly=false}={}){
 export async function warmPetAssets(home,{catalog=[],initialSpace='yard',isCurrent=()=>true,onProgress=()=>{}}={}){
  const base=import.meta.env?.BASE_URL||'/';
  const assets=warmPetCharacters({essentialOnly:true});
- const houseReady=catalog.some(p=>p.id==='bathStool'),spaces=houseReady?['yard','home','upperFloor','momoRoom','kukiRoom','toilet','shower']:['yard','home','momoRoom','kukiRoom'];
+ const houseReady=catalog.some(p=>p.id==='bathStool'),spaces=houseReady?['yard','garden','home','upperFloor','momoRoom','kukiRoom','toilet','shower']:['yard','garden','home','momoRoom','kukiRoom'];
  const options={backgroundConcurrency:1,isCurrent,onProgress,yieldControl:()=>new Promise(resolve=>setTimeout(resolve,0)),
   async prepareFurniture({product,rotation}){
    const model=furnishingModel(product,rotation);if(!model){const sprite=furnitureSprites[product];if(sprite?.url)await decodeAsset(base+sprite.url);return;}

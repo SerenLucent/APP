@@ -29,7 +29,8 @@ test('furniture stays inside floor, avoids occupied cells and allows rugs undern
   assert.equal(placementAllowed([],fence,'momoRoom',edge,0),false);
   assert.equal(placementAllowed([],fence,'momoRoom',edge,90),true);
   assert.equal(walkable([],'yard',0,0),true);
-  assert.equal(placementAllowed([],{id:'plant',product:'plant'},'yard',cellCenter(0,0)),true);
+  // The thicker fixed yard fence reserves the rear corner for visibility.
+  assert.equal(placementAllowed([],{id:'plant',product:'plant'},'yard',cellCenter(0,0)),false);
 });
 test('pets find a route around furniture and never step into blocked cells',()=>{
   const items=[{id:'table',product:'table',space:'home',...cellCenter(3,3)}];

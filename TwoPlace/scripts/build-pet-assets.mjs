@@ -8,7 +8,7 @@ import {isoScenery} from '../src/pet-art.js';
 import {PET_POSES,petImage} from '../src/pet-sprites.js';
 const directory='public/pet-backgrounds';await fs.mkdir(directory,{recursive:true});
 const entries={};
-for(const space of ['yard','home','upperFloor','momoRoom','kukiRoom','toilet','shower']){
+for(const space of ['yard','garden','home','upperFloor','momoRoom','kukiRoom','toilet','shower']){
  const markup=isoScenery(space,[],{legacyHouse:false}),hash=crypto.createHash('sha256').update(markup).digest('hex');
  const svg=markup.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" ').replace(/href="\/([^\"]+)"/g,(_,file)=>'href="data:image/png;base64,'+requireImage(file)+'"');
  const file=space+'-'+hash.slice(0,12)+'.webp';await sharp(new Resvg(svg,{font:{loadSystemFonts:true}}).render().asPng()).webp({lossless:true}).toFile(path.join(directory,file));entries[hash]='pet-backgrounds/'+file;

@@ -398,10 +398,10 @@ function hourlyHeartAmount(home,now=Date.now()){return now-home.lastClaim>=36000
 // Dimensions are floor cells, before 90-degree rotation. No render-time guesses.
 const householdIndoor=['home','upperFloor','momoRoom','kukiRoom'],householdBedrooms=['upperFloor','momoRoom','kukiRoom'];
 const householdEntries=[
- ['gardenSwing','살랑 정원 그네',240,[4,3],['yard'],'rest'],
- ['gardenFountain','물방울 정원 분수',260,[3,3],['yard'],'watch'],
- ['campTent','별밤 캠핑 텐트',220,[3,3],['yard'],'rest'],
- ['firePit','도란도란 모닥불 화로',140,[2,2],['yard'],'light'],
+ ['gardenSwing','살랑 정원 그네',240,[4,3],['yard','garden'],'rest'],
+ ['gardenFountain','물방울 정원 분수',260,[3,3],['yard','garden'],'watch'],
+ ['campTent','별밤 캠핑 텐트',220,[3,3],['yard','garden'],'rest'],
+ ['firePit','도란도란 모닥불 화로',140,[2,2],['yard','garden'],'light'],
  ['piano','크림 업라이트 피아노',280,[3,2],householdIndoor,'music'],
  ['aquarium','반짝 물고기 수조장',180,[3,1],householdIndoor,'watch'],
  ['bathStool','동글 목욕 의자',25,[2,2],['shower'],'rest'],
@@ -424,29 +424,51 @@ const householdEntries=[
  ['washingMachine','드럼 세탁기',95,[2,2],['home','upperFloor'],'watch'],['towelCabinet','수건 정리장',75,[2,1],householdIndoor,'tidy'],
  ['vanity','거울 화장대',120,[2,1],householdBedrooms,'dress'],['mirrorStand','둥근 전신 거울',55,[1,1],householdBedrooms,'dress'],
  ['bookCart','책과 머그 트롤리',55,[1,1],householdIndoor,'read'],['sewingDesk','재봉 작업대',120,[2,2],householdBedrooms,'study'],
- ['catTower','친구들의 놀이 타워',110,[2,2],householdIndoor,'play'],['wateringCan','물뿌리개와 화분',30,[1,1],['yard'],'water'],
- ['birdbath','정원 물 받침',55,[1,1],['yard'],'watch'],['greenhouse','작은 온실 선반',150,[3,2],['yard'],'water'],
- ['barbecue','바비큐 그릴',110,[2,2],['yard'],'watch'],['picnicTable','정원 피크닉 테이블',140,[3,3],['yard'],'tea'],
- ['pottedTree','레몬 나무 화분',90,[2,2],['yard','home','upperFloor'],'water'],['flowerCart','꽃 수레',110,[2,2],['yard'],'water']
+ ['catTower','친구들의 놀이 타워',110,[2,2],householdIndoor,'play'],['wateringCan','물뿌리개와 화분',30,[1,1],['yard','garden'],'water'],
+ ['birdbath','정원 물 받침',55,[1,1],['yard','garden'],'watch'],['greenhouse','작은 온실 선반',150,[3,2],['yard','garden'],'water'],
+ ['barbecue','바비큐 그릴',110,[2,2],['yard','garden'],'watch'],['picnicTable','정원 피크닉 테이블',140,[3,3],['yard','garden'],'tea'],
+ ['pottedTree','레몬 나무 화분',90,[2,2],['yard','garden','home','upperFloor'],'water'],['flowerCart','꽃 수레',110,[2,2],['yard','garden'],'water']
 ];
 const premiumDescriptions={gardenSwing:'꽃무늬 지붕과 두 개의 방석이 있는 정원 그네 · 앉아 쉬기',gardenFountain:'두 단의 물받이와 물방울이 반짝이는 정원 분수',campTent:'별 장식과 포근한 입구가 있는 캠핑 텐트 · 앞에서 쉬기',firePit:'둥근 돌과 장작을 모은 화로 · 누르면 불 켜기/끄기',piano:'원목 몸체와 흑백 건반이 있는 업라이트 피아노 · 건반 연주',aquarium:'작은 물고기와 수초, 수납장을 함께 둔 수조 · 물고기 구경',premiumTV:'600 하트 · 화면을 켜고 함께 영화 보는 대형 TV',premiumFridge:'500 하트 · 문을 열어 시원한 간식을 꺼내요',premiumWasher:'400 하트 · 빨래를 넣으면 드럼이 돌아가요'};
 const HOUSEHOLD_PRODUCTS=householdEntries.map(([id,name,price,footprint,spaces,action])=>({id,name,price,footprint,spaces,action,type:'furniture',symbol:'⌂',description:premiumDescriptions[id]||'네 방향으로 배치하는 우리 집 세간살이'}));
 const TABLETOP_PRODUCTS=[
  ['mealPlate','따뜻한 한 끼',20],['toastPlate','토스트 브런치',15],['fruitPlate','과일 접시',15],['cakePlate','딸기 케이크',25],['teaSet','둘의 찻잔',20],['soupBowl','따뜻한 수프',15]
-].map(([id,name,price])=>({id,name,price,type:'furniture',symbol:'◡',surface:'dining',footprint:[.65,.65],spaces:['home','upperFloor','yard'],description:'식탁 상판에만 올리는 음식 장식'}));
+].map(([id,name,price])=>({id,name,price,type:'furniture',symbol:'◡',surface:'dining',footprint:[.65,.65],spaces:['home','upperFloor','yard','garden'],description:'식탁 상판에만 올리는 음식 장식'}));
 function isTabletop(product){return TABLETOP_PRODUCTS.some(p=>p.id===product);}
 
 const indoor=['home','upperFloor','momoRoom','kukiRoom'];
 const bedrooms=['upperFloor','momoRoom','kukiRoom'];
 const PRODUCT_SPACES={
-  snack:['yard',...indoor],cushion:indoor,plant:['yard','terrace',...indoor],table:['home','upperFloor'],rug:indoor,lamp:indoor,
+  snack:['yard','garden',...indoor],cushion:indoor,plant:['yard','garden','terrace',...indoor],table:['home','upperFloor'],rug:indoor,lamp:indoor,
   bed:bedrooms,nightstand:bedrooms,wardrobe:bedrooms,desk:bedrooms,bookshelf:indoor,sofa:['home','upperFloor'],toybox:indoor,
-  bowl:['yard',...indoor],bench:['yard'],flowerbed:['yard'],pond:['yard'],lantern:['yard'],fence:['yard','terrace']
+  bowl:['yard','garden',...indoor],bench:['yard','garden'],flowerbed:['yard','garden'],pond:['yard','garden'],lantern:['yard','garden'],fence:['yard','garden','terrace']
 };
 const PRODUCT_ACTIONS={bed:'sleep',cushion:'rest',sofa:'rest',bench:'rest',bookshelf:'read',desk:'study',table:'tea',toybox:'play',bowl:'drink',flowerbed:'water',pond:'watch',lamp:'light',lantern:'light',wardrobe:'dress',nightstand:'tidy',plant:'water'};
 function usableInSpace(product,space){return !!PRODUCT_SPACES[product]?.includes(space);}
 
 for(const item of [...HOUSEHOLD_PRODUCTS,...TABLETOP_PRODUCTS,...WALL_PRODUCTS,...FLOOR_PRODUCTS]){PRODUCT_SPACES[item.id]=item.spaces;PRODUCT_ACTIONS[item.id]=item.action;}
+
+// Screen-space silhouette of the illustrated gate and its immediate approach.
+// Reserve cells hidden by its posts, sign and open leaves without blocking walking.
+const YARD_GATE_OCCLUSION=[[10,59],[24.5,65.5],[24.5,75],[8,67]];
+function overlap(a,b){
+ for(const polygon of [a,b])for(let i=0;i<polygon.length;i++){
+  const p=polygon[i],q=polygon[(i+1)%polygon.length],axis=[p[1]-q[1],q[0]-p[0]];
+  const range=points=>{const values=points.map(v=>v[0]*axis[0]+v[1]*axis[1]);return [Math.min(...values),Math.max(...values)];};
+  const [amin,amax]=range(a),[bmin,bmax]=range(b);if(amax<=bmin+1e-7||bmax<=amin+1e-7)return false;
+ }
+ return true;
+}
+function outdoorPlacementBlocked(space,u,v,w,h,projectFloor){
+ if(!['yard','garden'].includes(space))return false;
+ const hw=w/40,hh=h/40;
+ if(u+hw>3/20&&u-hw<7/20&&v+hh>17/20)return true;
+ if(space!=='yard')return false;
+ // The new fence has actual thickness: leave its rear boundary row free.
+ if(u-hw<.025-1e-7||v-hh<.025-1e-7)return true;
+ const corners=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([du,dv])=>{const p=projectFloor(u+du,v+dv);return [p.x,p.y];});
+ return overlap(corners,YARD_GATE_OCCLUSION);
+}
 
 const GRID_SIZE=20;
 const FLOOR={cx:50,top:42,halfWidth:44,halfHeight:22};
@@ -475,6 +497,7 @@ function placementAllowed(items,item,space,point,rotation=item.rotation || 0){
   const margin=1e-6;
   if(u-w/(GRID_SIZE*2) < -margin || u+w/(GRID_SIZE*2)>1+margin || v-h/(GRID_SIZE*2) < -margin || v+h/(GRID_SIZE*2)>1+margin) return false;
   if(builtInOverlap(space,u,v,w,h,1))return false;
+  if(outdoorPlacementBlocked(space,u,v,w,h,(u,v)=>project(fromWorld(u,v))))return false;
   if(item.product==='rug')return true;
   return !items.some(other=>{
     if(other.id===item.id || other.space!==space || other.product==='rug'||isTabletop(other.product)||isWallProduct(other.product)||isFloorProduct(other.product))return false;
@@ -628,7 +651,7 @@ function changePlaces(current,body,role,now){
 
 const HOUR = 3600000;
 const HEARTS_PER_HOUR = 10;
-const SPACES = ['yard','terrace','home','upperFloor','momoRoom','kukiRoom','toilet','shower'];
+const SPACES = ['yard','garden','terrace','home','upperFloor','momoRoom','kukiRoom','toilet','shower'];
 const CATALOG = [
   {id:'snack',name:'별사탕 먹이',price:4,type:'food',symbol:'✦',description:'한 마리의 배고픔을 25 채워 줘요'},
   {id:'cushion',name:'구름 방석',price:25,type:'furniture',symbol:'☁',description:'낮잠이 솔솔 오는 포근한 자리'},

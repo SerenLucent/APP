@@ -1,4 +1,4 @@
-const SPACES=new Set(['yard','home','upperFloor','momoRoom','kukiRoom','toilet','shower']);
+const SPACES=new Set(['yard','garden','home','upperFloor','momoRoom','kukiRoom','toilet','shower']);
 const VIEWS=new Set(['home','pets','calendar','notes','places']);
 const key=scope=>'twoplace:last-place:v1:'+scope;
 function storage(){try{return globalThis.localStorage;}catch{return null;}}

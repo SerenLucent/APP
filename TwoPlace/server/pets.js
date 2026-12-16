@@ -11,7 +11,7 @@ import {purchaseStock} from '../shared/purchase-limits.js';
 
 export const HOUR = 3600000;
 export const HEARTS_PER_HOUR = 10;
-export const SPACES = ['yard','terrace','home','upperFloor','momoRoom','kukiRoom','toilet','shower'];
+export const SPACES = ['yard','garden','terrace','home','upperFloor','momoRoom','kukiRoom','toilet','shower'];
 export const CATALOG = [
   {id:'snack',name:'별사탕 먹이',price:4,type:'food',symbol:'✦',description:'한 마리의 배고픔을 25 채워 줘요'},
   {id:'cushion',name:'구름 방석',price:25,type:'furniture',symbol:'☁',description:'낮잠이 솔솔 오는 포근한 자리'},

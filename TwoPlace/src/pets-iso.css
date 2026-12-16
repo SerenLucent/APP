@@ -113,3 +113,6 @@
 
 /* Keep exits outside the transformed world and camera gesture surface. */
 .pet-space-navigation{position:absolute;top:12px;right:12px;z-index:5001;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 155px)}.pet-space-navigation button{border:1px solid #ddcbb4;border-radius:9px;padding:10px 12px;background:#fff8ecf5;color:#826b52;font-size:11px;white-space:nowrap;box-shadow:0 2px 6px #93775c15}@media(max-width:480px){.pet-space-navigation{top:10px;right:8px;gap:4px;max-width:calc(100% - 142px)}.pet-space-navigation button{padding:9px 8px;font-size:10px}}
+.iso-scene .garden-gate{left:13%;top:61%;width:8%;height:10%;z-index:120;background:transparent;border:0;border-radius:10px;overflow:visible}.garden-gate span{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;color:#8b7159;background:#fff6e5ed;border:1px solid #ddc8a7;border-radius:14px;padding:5px 9px}.garden-gate:hover{box-shadow:0 0 0 3px #d5c19866}.space-tabs{max-width:390px}.scene-garden .scene-location{color:#80936d}
+
+.pet-space-navigation{top:4px;left:0;right:auto;justify-content:flex-start;max-width:calc(100% - 155px)}@media(max-width:480px){.pet-space-navigation{top:4px;left:0;right:auto;max-width:calc(100% - 142px)}}

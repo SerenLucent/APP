@@ -1,3 +1,4 @@
+import {outdoorPlacementBlocked} from './outdoor-placement.js';
 import {isFloorProduct} from './floor-designs.js';
 import {isWallProduct} from './wall-decor.js';
 import {HOUSEHOLD_PRODUCTS,TABLETOP_PRODUCTS,isTabletop} from './household-catalog.js';
@@ -28,6 +29,7 @@ export function placementAllowed(items,item,space,point,rotation=item.rotation |
   const margin=1e-6;
   if(u-w/(GRID_SIZE*2) < -margin || u+w/(GRID_SIZE*2)>1+margin || v-h/(GRID_SIZE*2) < -margin || v+h/(GRID_SIZE*2)>1+margin) return false;
   if(builtInOverlap(space,u,v,w,h,1))return false;
+  if(outdoorPlacementBlocked(space,u,v,w,h,(u,v)=>project(fromWorld(u,v))))return false;
   if(item.product==='rug')return true;
   return !items.some(other=>{
     if(other.id===item.id || other.space!==space || other.product==='rug'||isTabletop(other.product)||isWallProduct(other.product)||isFloorProduct(other.product))return false;
