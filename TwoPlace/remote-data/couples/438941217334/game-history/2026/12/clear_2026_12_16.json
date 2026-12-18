@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kind": "clear",
+  "timezone": "Asia/Seoul",
+  "entries": [
+    {
+      "runId": "85ac5ac67fc5475fae7edb4b7514ada4",
+      "clearNo": 138,
+      "at": 1797582459936,
+      "startedAt": 1797582358407,
+      "durationMs": 92850,
+      "role": "owner",
+      "character": "momo",
+      "enemyCount": 72,
+      "mode": "explore",
+      "obstacles": 37,
+      "trees": 30,
+      "rocks": 7,
+      "defeated": 28,
+      "progress": 100,
+      "houses": 0,
+      "reward": {
+        "id": "heart3",
+        "label": "하트 3개",
+        "hearts": 3,
+        "tier": {
+          "id": "S"
+        },
+        "stardust": 60
+      }
+    }
+  ]
+}
