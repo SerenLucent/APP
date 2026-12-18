@@ -28,6 +28,23 @@
         },
         "stardust": 60
       }
+    },
+    {
+      "runId": "85780c188f604a48a5a4e67a082dbb1c",
+      "mineNo": 25,
+      "at": 1797582696377,
+      "startedAt": 1797582503860,
+      "durationMs": 180000,
+      "role": "owner",
+      "character": "kuki",
+      "mode": "mine",
+      "obstacles": 27,
+      "reward": {
+        "id": "mine-stardust",
+        "label": "광산 채굴",
+        "stardust": 157,
+        "hearts": 0
+      }
     }
   ]
 }
