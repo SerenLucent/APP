@@ -863,6 +863,18 @@
       "endTime": "",
       "authorRole": "partner",
       "workType": "shift"
+    },
+    {
+      "id": "79a6b95314016cb783b3041293affed8",
+      "date": "2026-12-22",
+      "title": "반차데이트",
+      "kind": "date",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "",
+      "endTime": "",
+      "authorRole": "partner"
     }
   ],
   "rewards": {
@@ -926,7 +938,8 @@
       "2026-12-17": true,
       "2026-12-18": true,
       "2026-12-19": true,
-      "2026-12-21": true
+      "2026-12-21": true,
+      "2026-12-22": true
     },
     "reads": {
       "2026-10-24": true,
