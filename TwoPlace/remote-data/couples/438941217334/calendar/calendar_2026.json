@@ -850,6 +850,19 @@
       "endTime": "",
       "authorRole": "partner",
       "workType": "shift"
+    },
+    {
+      "id": "eabb17435970c4852aaaaca650cab955",
+      "date": "2026-12-21",
+      "title": "근무",
+      "kind": "work",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "09:00",
+      "endTime": "",
+      "authorRole": "partner",
+      "workType": "shift"
     }
   ],
   "rewards": {
@@ -912,7 +925,8 @@
       "2026-12-16": true,
       "2026-12-17": true,
       "2026-12-18": true,
-      "2026-12-19": true
+      "2026-12-19": true,
+      "2026-12-21": true
     },
     "reads": {
       "2026-10-24": true,
