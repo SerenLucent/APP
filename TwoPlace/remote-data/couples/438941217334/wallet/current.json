@@ -1,5 +1,5 @@
 {
-  "version": 3086,
+  "version": 3087,
   "hearts": 258,
   "snacks": 25,
   "lastClaim": 1797719088663,
@@ -16,7 +16,7 @@
       "hunger": 98,
       "updatedAt": 1797694997940,
       "affinityAt": 1797719934020,
-      "energyAt": 1797719940833,
+      "energyAt": 1797719947155,
       "affinity": 100,
       "energy": 100
     }
