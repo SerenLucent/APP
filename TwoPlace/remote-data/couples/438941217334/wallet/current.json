@@ -1,6 +1,6 @@
 {
-  "version": 3092,
-  "hearts": 271,
+  "version": 3093,
+  "hearts": 272,
   "snacks": 25,
   "lastClaim": 1797738158840,
   "pets": {
@@ -16,7 +16,7 @@
       "hunger": 98,
       "updatedAt": 1797694997940,
       "affinityAt": 1797738184965,
-      "energyAt": 1797719947155,
+      "energyAt": 1797738191238,
       "affinity": 100,
       "energy": 100
     }
@@ -54,8 +54,8 @@
       },
       "sleep": {
         "day": "2026-12-20",
-        "count": 3,
-        "lastAt": 1797719940833
+        "count": 4,
+        "lastAt": 1797738191238
       }
     }
   },
