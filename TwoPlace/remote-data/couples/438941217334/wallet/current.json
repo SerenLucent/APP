@@ -1,7 +1,7 @@
 {
-  "version": 3138,
+  "version": 3139,
   "hearts": 385,
-  "snacks": 12,
+  "snacks": 11,
   "lastClaim": 1797842642631,
   "pets": {
     "mochi": {
@@ -13,8 +13,8 @@
       "energyAt": 1797819877868
     },
     "kuki": {
-      "hunger": 81,
-      "updatedAt": 1797842663424,
+      "hunger": 100,
+      "updatedAt": 1797842668774,
       "affinityAt": 1797819886542,
       "energyAt": 1797819893837,
       "affinity": 100,
