@@ -5,8 +5,9 @@ export {DEFENSE_WAVES,DEFENSE_TOTAL};
 export const DEFENSE_HOME={x:1300,y:1175,radius:44,halfWidth:40,halfDepth:26,collisionY:0,max:1000};
 export const DEFENSE_START={x:1300,y:1250};
 
-export function createDefense(){
- return {house:{...DEFENSE_HOME,hp:DEFENSE_HOME.max,flash:0},wave:0,nextWave:2,spawned:0,aggroByWave:{}};
+export function createDefense(level=1){
+ const max=DEFENSE_HOME.max+500*Math.floor(Math.max(0,level-1)/10);
+ return {house:{...DEFENSE_HOME,max,hp:max,flash:0},wave:0,nextWave:2,spawned:0,aggroByWave:{}};
 }
 
 export function stepDefense(defense,enemies,dt,random=Math.random){
