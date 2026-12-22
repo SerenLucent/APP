@@ -1,12 +1,12 @@
 {
-  "version": 3158,
+  "version": 3159,
   "hearts": 445,
-  "snacks": 7,
+  "snacks": 6,
   "lastClaim": 1797919923340,
   "pets": {
     "mochi": {
-      "hunger": 81,
-      "updatedAt": 1797907075013,
+      "hunger": 94,
+      "updatedAt": 1797919949343,
       "affinity": 100,
       "affinityAt": 1797919934494,
       "energy": 100,
