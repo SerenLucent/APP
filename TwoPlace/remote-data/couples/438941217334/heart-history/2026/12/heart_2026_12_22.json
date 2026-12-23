@@ -402,6 +402,15 @@
       "character": "momo",
       "product": "snack",
       "quantity": 11
+    },
+    {
+      "at": 1798058523694,
+      "amount": 10,
+      "balance": 485,
+      "kind": "earn",
+      "label": "시간 하트",
+      "role": "partner",
+      "character": "momo"
     }
   ]
 }
