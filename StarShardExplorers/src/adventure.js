@@ -195,7 +195,7 @@ function update(dt){state.practice?.tick();if(state.offense?.ready>0){state.offe
    attack.t+=dt;
    if(!attack.hit&&attack.t>=.24){
     attack.hit=true;combatAudio.play('cookie_charge');
-    hitChargedTargets(attack,target=>target.hitHalfWidth!==undefined?targetContact(p,target).distance<78:Math.hypot(target.x-p.x,target.y-p.y)<78+target.radius);
+    hitChargedTargets(attack,target=>target.hitHalfWidth!==undefined?targetContact(p,target).distance<104:Math.hypot(target.x-p.x,target.y-p.y)<104+target.radius);
     shake=7;
     starBurst(p.x+p.fx*45,p.y-25+p.fy*30,attack.power);
    }
