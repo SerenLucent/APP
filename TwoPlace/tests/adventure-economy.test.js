@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {changePetHome,initialPetHome} from '../server/pets.js';
 import {adventureState,statPointCost,investAdventurePoints} from '../shared/adventure-progression.js';
 
-test('legacy wallets gain empty economy fields while existing currency, points and skills survive',()=>{
+test('previous upgrades settle together without consuming legacy points or potions',()=>{
  const saved={points:7,hpPotions:3,stats:{momo:{strength:10}},skills:{kuki:{charge:5}}};
  const profile=adventureState(saved);
- assert.equal(profile.stardust,0);
+ assert.equal(profile.stardust,1505);
  assert.equal(profile.skillPoints,0);
  assert.equal(profile.points,7);
  assert.equal(profile.hpPotions,3);

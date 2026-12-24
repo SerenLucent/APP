@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {initialPetHome,changePetHome} from '../server/pets.js';
 import {initialAdventure,statStardustCost,investAdventureStardust} from '../shared/adventure-progression.js';
-test('direct stats use per-stat 200/300 tiers and atomic shared currency across both characters',()=>{
- assert.equal(statStardustCost(0,10),2000);assert.equal(statStardustCost(9,2),500);
- const p=initialAdventure();p.stardust=600;const next=investAdventureStardust(p,{momo:{strength:2},kuki:{stamina:1}});assert.equal(next.stardust,0);assert.equal(next.stats.momo.strength,2);assert.equal(next.stats.kuki.stamina,1);assert.equal(p.stats.momo.strength,0);
+test('direct stats use smooth per-stat costs and atomic shared currency across both characters',()=>{
+ assert.equal(statStardustCost(0,10),2409);assert.equal(statStardustCost(9,2),573);
+ const p=initialAdventure();p.stardust=609;const next=investAdventureStardust(p,{momo:{strength:2},kuki:{stamina:1}});assert.equal(next.stardust,0);assert.equal(next.stats.momo.strength,2);assert.equal(next.stats.kuki.stamina,1);assert.equal(p.stats.momo.strength,0);
  assert.throws(()=>investAdventureStardust(p,{momo:{strength:4}}),/별조각/);assert.throws(()=>investAdventureStardust(p,{momo:{unknown:1}}));
 });
 test('legacy points convert once, and stat and skill batches debit shards without duplicate charges',()=>{
@@ -13,5 +13,5 @@ test('legacy points convert once, and stat and skill batches debit shards withou
  act('adventureConvertPoints',{},'repeat-conversion-00001');assert.equal(h.adventure.stardust,1200);
  act('adventureInvestStardustBatch',{allocations:{momo:{strength:1}}});assert.equal(h.adventure.stardust,1000);
  act('adventureInvestStardustBatch',{allocations:{momo:{strength:1}}});assert.equal(h.adventure.stardust,1000);
- act('adventureSkillInvestStardustBatch',{allocations:{momo:{charge:1}}});assert.equal(h.adventure.stardust,520);assert.equal(h.adventure.skills.momo.charge,2);
+ act('adventureSkillInvestStardustBatch',{allocations:{momo:{charge:1}}});assert.equal(h.adventure.stardust,896);assert.equal(h.adventure.skills.momo.charge,2);
 });

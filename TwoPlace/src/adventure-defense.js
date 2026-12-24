@@ -6,7 +6,7 @@ export const DEFENSE_HOME={x:1300,y:1175,radius:44,halfWidth:40,halfDepth:26,col
 export const DEFENSE_START={x:1300,y:1250};
 
 export function createDefense(level=1){
- const max=DEFENSE_HOME.max+500*Math.floor(Math.max(0,level-1)/10);
+ const max=DEFENSE_HOME.max+50*Math.max(0,level-1);
  return {house:{...DEFENSE_HOME,max,hp:max,flash:0},wave:0,nextWave:2,spawned:0,aggroByWave:{}};
 }
 

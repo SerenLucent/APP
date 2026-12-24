@@ -51,5 +51,6 @@ function createMixedField(initialSeed,compact=false,spacious=false){
 
 export const EXPLORATION_WEIGHTS={tree:1,rock:2,enemy:2};
 export function explorationPercent(counts){return Math.min(100,(counts.tree||0)*EXPLORATION_WEIGHTS.tree+(counts.rock||0)*EXPLORATION_WEIGHTS.rock+(counts.enemy||0)*EXPLORATION_WEIGHTS.enemy);}
-export function explorationEnemyCount(clears=0){return Math.round((24+Math.floor(clears/20)*4)*1.5);}
+export const EXPLORATION_ENEMY_LIMIT=60;
+export function explorationEnemyCount(clears=0){return Math.min(EXPLORATION_ENEMY_LIMIT,36+6*Math.floor(Math.max(0,clears)/20));}
 export function explorationProof(objects,enemies=[],version=EXPLORATION_FIELD_VERSION){if(version>=3)return [...objects,...enemies].filter(o=>o.hp<=0&&['tree','rock','enemy'].includes(o.type)).map(o=>o.id);return Object.entries(EXPLORATION_GOALS).flatMap(([type,count])=>objects.filter(item=>item.type===type&&item.hp<=0).slice(0,count).map(item=>item.id));}

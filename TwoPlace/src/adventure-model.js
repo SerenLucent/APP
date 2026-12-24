@@ -22,7 +22,8 @@ export function advanceSpin(attack,pet,dt){
 }
 export function recoverPet(pet,dt,reserve){
  if(pet.hp<=0)return;
- pet.hp=Math.min(pet.maxHp??100,pet.hp+(reserve?.5:0)*dt);
+ const maxHp=pet.maxHp??100;
+ if(reserve)pet.hp=Math.min(maxHp,pet.hp+maxHp*.01*dt);
  pet.sp=Math.min(pet.maxSp??100,pet.sp+(reserve?.02:.0025)*(pet.maxSp??100)*dt);
 }
 export function skillHits(player,target,id){

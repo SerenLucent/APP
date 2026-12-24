@@ -1,6 +1,7 @@
+import {levelReadout} from './adventure-level-view.js';
 import {confirmCharacterReset} from './adventure-reset-menu.js';
 import {lockDialogScroll} from './dialog-scroll-lock.js';
-import {adventureLevel,investmentLevel,skillInvestmentTotal} from '../shared/adventure-progression.js';
+import {adventureLevel,investmentLevel,skillInvestmentTotal,skillStardustCost} from '../shared/adventure-progression.js';
 import {skillBalance} from '../shared/adventure-skills.js';
 import './adventure-battle-shop.css';
 
@@ -21,17 +22,17 @@ export function openSkillMenu({wallet,pet,onClose}){
  document.body.append(dialog);
  const body=dialog.querySelector('[data-body]'),draft={};
  let busy=false,message='';
- const cost=()=>Object.entries(draft).reduce((total,[key,amount])=>total+240*amount*(2*wallet.profile.skills[pet][key]+amount+1)/2,0);
+ const cost=()=>Object.entries(draft).reduce((total,[key,amount])=>total+skillStardustCost(key,wallet.profile.skills[pet][key],amount),0);
  function render(){
   const profile=wallet.profile,spent=cost(),savedLevel=adventureLevel(profile.stats[pet],profile.statInvestment?.[pet]),nextLevel=investmentLevel(savedLevel.invested+spent);
   dialog.querySelector('[data-close]').disabled=busy;
   body.innerHTML='<div class="battle-wallet"><strong class="battle-wallet-balance">'+skillShardAmount(profile.stardust)+'<span>별조각</span></strong><span class="skill-wallet-after">적용 후 '+skillShardAmount(profile.stardust-spent)+' 별조각</span></div>'+
    '<img class="skill-portrait" src="'+import.meta.env.BASE_URL+'pets/'+(pet==='momo'?'mochi':'kuki')+'-standing-v2.png" alt="'+names[pet]+'">'+
-   '<div class="skill-character-level"><strong>'+names[pet]+' Lv.'+savedLevel.level+(nextLevel.level>savedLevel.level?' → Lv.'+nextLevel.level:'')+'</strong><small>다음 레벨 '+skillShardAmount(nextLevel.progress)+' / '+nextLevel.required.toLocaleString()+'</small><progress value="'+nextLevel.progress+'" max="'+nextLevel.required+'" aria-label="다음 레벨까지 투자한 별조각"></progress></div>'+
+   '<div class="skill-character-level">'+levelReadout(names[pet],savedLevel,nextLevel)+'</div>'+
    '<section class="battle-skills">'+['charge','ultimate'].map(key=>{
-    const current=profile.skills[pet][key],pending=draft[key]||0,next=current+pending;
+    const current=profile.skills[pet][key],pending=draft[key]||0,next=current+pending,price=skillStardustCost(key,next);
     return '<article class="skill-upgrade-row"><div class="skill-description"><b>'+skillNames[pet][key]+' · Lv. '+current+(pending?' → '+next:'')+'</b><small>'+effect(pet,key,current)+(pending?' → '+effect(pet,key,next):'')+'</small></div>'+
-     '<div class="skill-controls"><span class="skill-cost">'+(next===10?'최고 레벨':'필요 별조각 : '+skillShardAmount((next+1)*240))+'</span><button data-key="'+key+'" data-step="-1" aria-label="'+skillNames[pet][key]+' 강화 취소" '+(busy||!pending?'disabled':'')+'>−</button><button data-key="'+key+'" data-step="1" aria-label="'+skillNames[pet][key]+' 강화" '+(busy||next>=10||spent+(next+1)*240>profile.stardust?'disabled':'')+'>+</button></div></article>';
+     '<div class="skill-controls"><span class="skill-cost">'+(next===10?'최고 레벨':'필요 별조각 : '+skillShardAmount(price))+'</span><button data-key="'+key+'" data-step="-1" aria-label="'+skillNames[pet][key]+' 강화 취소" '+(busy||!pending?'disabled':'')+'>−</button><button data-key="'+key+'" data-step="1" aria-label="'+skillNames[pet][key]+' 강화" '+(busy||next>=10||spent+price>profile.stardust?'disabled':'')+'>+</button></div></article>';
    }).join('')+'</section><button class="battle-primary" data-apply '+(busy||!spent?'disabled':'')+'>'+(busy?'적용 중…':'강화 적용 · '+skillShardAmount(spent)+' 별조각')+'</button>';
   const feedback=document.createElement('p');
   feedback.className='battle-feedback';feedback.setAttribute('role','status');feedback.textContent=message;

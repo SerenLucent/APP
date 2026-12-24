@@ -83,7 +83,8 @@ function createMixedField(initialSeed,compact=false,spacious=false){
 
 const EXPLORATION_WEIGHTS={tree:1,rock:2,enemy:2};
 function explorationPercent(counts){return Math.min(100,(counts.tree||0)*EXPLORATION_WEIGHTS.tree+(counts.rock||0)*EXPLORATION_WEIGHTS.rock+(counts.enemy||0)*EXPLORATION_WEIGHTS.enemy);}
-function explorationEnemyCount(clears=0){return Math.round((24+Math.floor(clears/20)*4)*1.5);}
+const EXPLORATION_ENEMY_LIMIT=60;
+function explorationEnemyCount(clears=0){return Math.min(EXPLORATION_ENEMY_LIMIT,36+6*Math.floor(Math.max(0,clears)/20));}
 function explorationProof(objects,enemies=[],version=EXPLORATION_FIELD_VERSION){if(version>=3)return [...objects,...enemies].filter(o=>o.hp<=0&&['tree','rock','enemy'].includes(o.type)).map(o=>o.id);return Object.entries(EXPLORATION_GOALS).flatMap(([type,count])=>objects.filter(item=>item.type===type&&item.hp<=0).slice(0,count).map(item=>item.id));}
 
 function skillBalance(level=1){
@@ -133,8 +134,48 @@ function prepareMineLevel(mine,level=1){for(const cave of mine.caves)for(const o
 function mineOreLimits(seed,level=1){return new Map(createSeededMine(seed).caves.flatMap(c=>c.ores.map(o=>[o.id,mineOreBudget(o,level).deposit])));}
 
 const ADVENTURE_STATS={strength:{name:'힘',description:'공격력 최소 +1 · 최대 +2'},vitality:{name:'체력',description:'최대 HP +10'},stamina:{name:'기력',description:'최대 SP +5'},dexterity:{name:'재주',description:'최대 피해 확률·스킬 충전량·차지 속도 증가'},luck:{name:'운',description:'치명타 확률 +0.7%'}};
-function initialAdventure(){const stat=()=>Object.fromEntries(Object.keys(ADVENTURE_STATS).map(k=>[k,0]));return {stardust:0,skillPoints:0,skills:{momo:{charge:1,ultimate:1},kuki:{charge:1,ultimate:1}},hpPotions:0,staminaPotions:0,points:0,totalClears:0,history:[],stats:{momo:stat(),kuki:stat()},runs:{}};}
-function adventureState(saved){const fresh=initialAdventure();if(!saved)return fresh;return {...fresh,...saved,investmentIncludesSkills:true,statInvestment:{momo:(saved.statInvestment?.momo??statInvestmentTotal(saved.stats?.momo))+(saved.investmentIncludesSkills?0:skillInvestmentTotal(saved.skills?.momo)),kuki:(saved.statInvestment?.kuki??statInvestmentTotal(saved.stats?.kuki))+(saved.investmentIncludesSkills?0:skillInvestmentTotal(saved.skills?.kuki))},history:[...(saved.history||[])],skills:{momo:{charge:skillBalance(saved.skills?.momo?.charge).level,ultimate:skillBalance(saved.skills?.momo?.ultimate).level},kuki:{charge:skillBalance(saved.skills?.kuki?.charge).level,ultimate:skillBalance(saved.skills?.kuki?.ultimate).level}},stats:{momo:{...fresh.stats.momo,...saved.stats?.momo},kuki:{...fresh.stats.kuki,...saved.stats?.kuki}},runs:{...saved.runs}};}
+const ADVENTURE_GROWTH_VERSION=2;
+const ADVENTURE_LEVEL_CAP=100;
+
+function initialAdventure(){
+ const stat=()=>Object.fromEntries(Object.keys(ADVENTURE_STATS).map(k=>[k,0]));
+ return {growthVersion:ADVENTURE_GROWTH_VERSION,stardust:0,skillPoints:0,skills:{momo:{charge:1,ultimate:1},kuki:{charge:1,ultimate:1}},hpPotions:0,staminaPotions:0,points:0,totalClears:0,history:[],stats:{momo:stat(),kuki:stat()},runs:{}};
+}
+
+// The preview and the first successful save use the same settlement. Never
+// charge a pet separately: its partner's refund can cover the difference.
+function settleAdventureGrowth(data){
+ let statSurcharge=0,skillRefund=0;
+ for(const pet of ['momo','kuki']){
+  const stats=data.stats[pet],skills=data.skills[pet];
+  const oldStats=Object.keys(ADVENTURE_STATS).reduce((sum,key)=>sum+statPointCost(0,stats[key])*100,0);
+  const oldSkills=['charge','ultimate'].reduce((sum,key)=>sum+(skills[key]*(skills[key]+1)/2-1)*240,0);
+  const newStats=statInvestmentTotal(stats),newSkills=skillInvestmentTotal(skills);
+  data.statInvestment[pet]=newStats+newSkills;
+  statSurcharge+=newStats-oldStats;
+  skillRefund+=oldSkills-newSkills;
+ }
+ const balance=data.stardust+skillRefund-statSurcharge;
+ if(!Number.isSafeInteger(balance))adventureFail('별조각 수량을 확인해 주세요.');
+ data.growthSettlement={statSurcharge,skillRefund,waived:Math.max(0,-balance)};
+ data.stardust=Math.max(0,balance);
+ data.growthVersion=ADVENTURE_GROWTH_VERSION;
+}
+
+function adventureState(saved){
+ const fresh=initialAdventure();
+ if(!saved)return fresh;
+ const data={...fresh,...saved,investmentIncludesSkills:true,statInvestment:{},history:[...(saved.history||[])],runs:{...saved.runs},skills:{},stats:{}};
+ const migrate=(saved.growthVersion??1)<ADVENTURE_GROWTH_VERSION;
+ for(const pet of ['momo','kuki']){
+  const skills=saved.skills?.[pet];
+  data.skills[pet]={charge:skillBalance(skills?.charge).level,ultimate:skillBalance(skills?.ultimate).level};
+  data.stats[pet]={...fresh.stats[pet],...saved.stats?.[pet]};
+  if(!migrate)data.statInvestment[pet]=saved.statInvestment?.[pet]??(statInvestmentTotal(data.stats[pet])+skillInvestmentTotal(data.skills[pet]));
+ }
+ if(migrate)settleAdventureGrowth(data);
+ return data;
+}
 function characterStats(id,points={}){const strength=points.strength||0,vitality=points.vitality||0,stamina=points.stamina||0,luck=points.luck||0,dexterity=points.dexterity||0;return {maxHp:100+vitality*10,maxSp:100+stamina*5,minAttack:(id==='momo'?8:10)+strength,maxAttack:(id==='momo'?15:20)+strength*2,critical:(id==='momo'?.1:.05)+luck*.007,dexterity};}
 function rollAttack(id,points={},random=Math.random){const stats=characterStats(id,points),bias=stats.dexterity/100,roll=Math.max(0,Math.min(.999999999,random())),raw=stats.minAttack+Math.floor((stats.maxAttack-stats.minAttack+1)*(bias+(1-bias)*roll)),damage=Math.min(stats.maxAttack,raw),critical=random()<stats.critical;return {damage:damage*(critical?2:1),base:damage,critical};}
 function statPointCost(current,amount=1){
@@ -142,7 +183,7 @@ function statPointCost(current,amount=1){
  for(let i=0;i<amount;i++)cost+=2+Math.floor((current+i)/10);
  return cost;
 }
-function statStardustCost(current,amount=1){let cost=0;for(let i=0;i<amount;i++)cost+=200+100*Math.floor((current+i)/10);return cost;}
+function statStardustCost(current,amount=1){let cost=0;for(let i=0;i<amount;i++)cost+=200+Math.round(900*(current+i)/99);return cost;}
 function availableStatStardust(profile){return (profile.stardust||0)+((profile.points||0)+(profile.skillPoints||0))*240;}
 function convertAdventurePoints(current){const data=adventureState(current),total=availableStatStardust(data);if(!Number.isSafeInteger(total))adventureFail('별조각 수량을 확인해 주세요.');data.stardust=total;data.points=0;data.skillPoints=0;return data;}
 function investAdventureStardust(current,allocations){
@@ -164,9 +205,29 @@ function investAdventurePoint(current,id,key){
  return investAdventurePoints(current,{[id]:{[key]:1}});
 }
 
-function skillInvestmentTotal(skills){return ['charge','ultimate'].reduce((sum,key)=>{const level=skillBalance(skills?.[key]).level;return sum+(level*(level+1)/2-1)*240;},0);}
+function skillStardustTotal(key,level){
+ const charge=key==='charge';
+ const progress=(skillBalance(level).level-1)/9;
+ return Math.round((charge?6750:9800)*progress**(charge?1.9:1.75));
+}
+function skillStardustCost(key,current,amount=1){
+ return skillStardustTotal(key,current+amount)-skillStardustTotal(key,current);
+}
+function skillInvestmentTotal(skills){
+ return ['charge','ultimate'].reduce((sum,key)=>sum+skillStardustTotal(key,skills?.[key]),0);
+}
 function statInvestmentTotal(stats){return Object.keys(ADVENTURE_STATS).reduce((sum,key)=>sum+statStardustCost(0,stats?.[key]??0),0);}
-function investmentLevel(total=0){let level=1,progress=Math.max(0,Math.floor(total)),required=1000;while(progress>=required){progress-=required;level++;required=1000+500*Math.floor((level-1)/10);}return {level,progress,required,invested:Math.max(0,Math.floor(total))};}
+function investmentLevel(total=0){
+ const invested=Math.max(0,Math.floor(total));
+ let level=1,progress=invested,required=1000;
+ while(level<ADVENTURE_LEVEL_CAP&&progress>=required){
+  progress-=required;
+  level++;
+  required+=50;
+ }
+ if(level===ADVENTURE_LEVEL_CAP)return {level,progress:0,required:0,invested};
+ return {level,progress,required,invested};
+}
 function adventureLevel(stats,investment){return investmentLevel(investment??statInvestmentTotal(stats));}
 
 function recommendedMapLevel(profile){return Math.max(1,Math.floor((adventureLevel(profile?.stats?.momo,profile?.statInvestment?.momo).level+adventureLevel(profile?.stats?.kuki,profile?.statInvestment?.kuki).level)/2));}
@@ -222,11 +283,12 @@ function applyAdventureAction(home,action,now,idFactory,role,random=Math.random)
  if(action.type==='adventureStart'){
   const mode=action.mode??'explore';if(!['explore','offense','defense','mine'].includes(mode))adventureFail('모험 종류를 확인해 주세요.');
   const fieldVersion=mode==='mine'?MINE_FIELD_VERSION:mode==='explore'&&[2,EXPLORATION_FIELD_VERSION].includes(action.fieldVersion)?action.fieldVersion:1;
-  const recommendedLevel=recommendedMapLevel(data),level=action.level??1;if(!Number.isInteger(level)||level<minimumMapLevel(recommendedLevel)||level>recommendedLevel)adventureFail('선택 가능한 맵 레벨을 확인해 주세요.');
+  const recommendedLevel=recommendedMapLevel(data),level=action.level??1;
   const previous=data.runs[role];
   if(previous?.requestId===action.actionId||previous&&!previous.finishedAt&&!action.restart&&(previous.mode||'explore')===mode&&(previous.fieldVersion??1)===fieldVersion&&(previous.level??1)===level){home.adventure=data;return;}
+  if(!Number.isInteger(level)||level<minimumMapLevel(recommendedLevel)||level>recommendedLevel)adventureFail('선택 가능한 맵 레벨을 확인해 주세요.');
   const id=idFactory(),seed=Number.parseInt(id.replace(/-/g,'').slice(0,8),16)>>>0;
-  const enemyCount=mode==='defense'?DEFENSE_TOTAL:['offense','mine'].includes(mode)?0:fieldVersion>=3?explorationEnemyCount(data.totalClears||0):24+Math.floor((data.totalClears||0)/20)*4;
+  const enemyCount=mode==='defense'?DEFENSE_TOTAL:['offense','mine'].includes(mode)?0:fieldVersion>=3?explorationEnemyCount(data.totalClears||0):Math.min(EXPLORATION_ENEMY_LIMIT,24+Math.floor((data.totalClears||0)/20)*4);
   data.runs[role]={id,seed,mode,fieldVersion,level:action.level===undefined?undefined:level,recommendedLevel,requestId:action.actionId,startedAt:now,enemyCount,finishedAt:null,reward:null};
  }else if(action.type==='adventureFinish'){
   const run=data.runs[role];if(!run||run.id!==action.runId)adventureFail('현재 탐험 기록이 아니에요. 새 탐험을 시작해 주세요.',409);
@@ -291,16 +353,20 @@ function applyAdventureAction(home,action,now,idFactory,role,random=Math.random)
  }else if(action.type==='adventureSkillInvestBatch'||action.type==='adventureSkillInvestStardustBatch'){
   const allocations=action.allocations;
   if(!allocations||typeof allocations!=='object'||Array.isArray(allocations))adventureFail('강화할 스킬을 확인해 주세요.');
+  const payShards=action.type==='adventureSkillInvestStardustBatch';
+  if(payShards)data=convertAdventurePoints(data);
   let cost=0;
   for(const [pet,skills] of Object.entries(allocations)){
    if(!['momo','kuki'].includes(pet)||!skills||typeof skills!=='object'||Array.isArray(skills))adventureFail('강화할 친구를 확인해 주세요.');
    for(const [key,amount] of Object.entries(skills)){
     if(!['charge','ultimate'].includes(key)||!Number.isInteger(amount)||amount<1||data.skills[pet][key]+amount>10)adventureFail('스킬은 10레벨까지 강화할 수 있어요.');
-    let paid=0;for(let i=1;i<=amount;i++)paid+=data.skills[pet][key]+i;cost+=paid;data.statInvestment = data.statInvestment || {momo:0,kuki:0};data.statInvestment[pet]+=paid*240;
+    const current=data.skills[pet][key],paid=skillStardustCost(key,current,amount);
+    cost+=payShards?paid:amount*(2*current+amount+1)/2;
+    data.statInvestment[pet]+=paid;
     data.skills[pet][key]+=amount;
    }
   }
-  if(action.type==='adventureSkillInvestStardustBatch'){data=convertAdventurePoints(data);if(!cost||cost*240>data.stardust)adventureFail('별조각이 부족해요.');data.stardust-=cost*240;}else{if(!cost||cost>data.skillPoints)adventureFail('스킬 포인트가 부족해요.');data.skillPoints-=cost;}
+  if(payShards){if(!cost||cost>data.stardust)adventureFail('별조각이 부족해요.');data.stardust-=cost;}else{if(!cost||cost>data.skillPoints)adventureFail('스킬 포인트가 부족해요.');data.skillPoints-=cost;}
  }else if(action.type==='adventurePotion'){
   if(!['momo','kuki'].includes(action.pet)||!['hp','stamina'].includes(action.potion))adventureFail('회복할 친구와 물약을 확인해 주세요.');
   const field=action.potion==='hp'?'hpPotions':'staminaPotions';if(data[field]<1)adventureFail('보유한 회복약이 없어요.');data[field]--;
@@ -989,7 +1055,7 @@ function admin_(token){
   if(!expected||typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token)||digest_(token)!==expected)fail_(403,'관리자 토큰을 확인해 주세요.');
 }
 function json_(data){return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);}
-function doGet(){return json_({service:'TwoPlace',storage:'github-json',repository:'SerenLucent/APP',prefix:ROOM_PREFIX,version:5});}
+function doGet(){return json_({service:'TwoPlace',storage:'github-json',repository:'SerenLucent/APP',prefix:ROOM_PREFIX,version:5,growthVersion:ADVENTURE_GROWTH_VERSION});}
 function doPost(e){
   const lock=LockService.getScriptLock();let locked=false;
   try {

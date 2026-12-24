@@ -8,14 +8,14 @@ test('stat and skill resets refund only their own investment and charge 500 each
  f.act('adventureSkillInvestStardustBatch',{allocations:{momo:{ultimate:2}}});
  const before=f.home.adventure.stardust;
  f.act('adventureReset',{pet:'momo',kind:'stats'},'reset-stat-operation-00001');
- assert.equal(f.home.adventure.stardust,before+2000-500);assert.equal(f.home.adventure.stats.momo.strength,0);assert.equal(f.home.adventure.skills.momo.ultimate,3);assert.equal(f.home.adventure.stats.kuki.vitality,1);assert.equal(f.home.adventure.statInvestment.momo,1200);
+ assert.equal(f.home.adventure.stardust,before+2409-500);assert.equal(f.home.adventure.stats.momo.strength,0);assert.equal(f.home.adventure.skills.momo.ultimate,3);assert.equal(f.home.adventure.stats.kuki.vitality,1);assert.equal(f.home.adventure.statInvestment.momo,705);
  const saved=f.home.adventure.stardust;f.act('adventureReset',{pet:'momo',kind:'stats'},'reset-stat-operation-00001');assert.equal(f.home.adventure.stardust,saved);
- f.act('adventureReset',{pet:'momo',kind:'skills'});assert.equal(f.home.adventure.stardust,saved+1200-500);assert.equal(f.home.adventure.skills.momo.ultimate,1);assert.equal(adventureLevel(f.home.adventure.stats.momo,f.home.adventure.statInvestment.momo).level,1);
+ f.act('adventureReset',{pet:'momo',kind:'skills'});assert.equal(f.home.adventure.stardust,saved+705-500);assert.equal(f.home.adventure.skills.momo.ultimate,1);assert.equal(adventureLevel(f.home.adventure.stats.momo,f.home.adventure.statInvestment.momo).level,1);
 });
 test('reset requires the fee before refund and rejects invalid or empty resets without charging',()=>{
  const f=fixture();assert.throws(()=>f.act('adventureReset',{pet:'momo',kind:'stats'}),/초기화할/);assert.equal(f.home.adventure.stardust,10000);
  assert.throws(()=>f.act('adventureReset',{pet:'momo',kind:'both'}),/항목/);
- f.act('adventureInvestStardustBatch',{allocations:{momo:{strength:30}}});assert.equal(f.home.adventure.stardust,1000);
- f.act('adventurePurchase',{product:'hpPotion',quantity:120});assert.equal(f.home.adventure.stardust,400);
- assert.throws(()=>f.act('adventureReset',{pet:'momo',kind:'stats'}),/500/);assert.equal(f.home.adventure.stats.momo.strength,30);assert.equal(f.home.adventure.stardust,400);
+ f.act('adventureInvestStardustBatch',{allocations:{momo:{strength:28}}});assert.equal(f.home.adventure.stardust,965);
+ f.act('adventurePurchase',{product:'hpPotion',quantity:113});assert.equal(f.home.adventure.stardust,400);
+ assert.throws(()=>f.act('adventureReset',{pet:'momo',kind:'stats'}),/500/);assert.equal(f.home.adventure.stats.momo.strength,28);assert.equal(f.home.adventure.stardust,400);
 });

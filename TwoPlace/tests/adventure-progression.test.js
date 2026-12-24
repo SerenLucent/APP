@@ -18,8 +18,8 @@ test('batch applies both friends in one version, rejects the whole invalid batch
  const updated=apply(home,action);
  assert.equal(updated.version,home.version+1);
  assert.equal(updated.adventure.points,0);
- assert.deepEqual(adventureLevel(updated.adventure.stats.momo),{level:3,progress:0,required:1000,invested:2000});
- assert.deepEqual(adventureLevel(updated.adventure.stats.kuki),{level:1,progress:400,required:1000,invested:400});
+ assert.deepEqual(adventureLevel(updated.adventure.stats.momo),{level:3,progress:359,required:1100,invested:2409});
+ assert.deepEqual(adventureLevel(updated.adventure.stats.kuki),{level:1,progress:409,required:1000,invested:409});
  assert.deepEqual(apply(updated,{...action,version:updated.version}).adventure,updated.adventure);
 });
 import {createObstacles,EXPLORATION_FIELD_VERSION,explorationProof} from '../shared/adventure-field.js';

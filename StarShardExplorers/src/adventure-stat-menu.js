@@ -1,7 +1,8 @@
+import {levelReadout} from './adventure-level-view.js';
 import {openCharacterMenu} from './adventure-character-menu.js';
 import {confirmCharacterReset} from './adventure-reset-menu.js';
 import {lockDialogScroll} from './dialog-scroll-lock.js';
-import {ADVENTURE_STATS, adventureLevel, characterStats, statStardustCost, availableStatStardust,statInvestmentTotal} from '../shared/adventure-progression.js';
+import {ADVENTURE_STATS, adventureLevel, characterStats, statStardustCost, skillStardustCost, availableStatStardust,statInvestmentTotal} from '../shared/adventure-progression.js';
 import {createAdventureWallet} from './adventure-wallet.js';
 import {openSkillMenu} from './adventure-skill-menu.js';
 import './adventure-stat-menu.css';
@@ -21,7 +22,13 @@ const statValues = stats => ({
 
 export function mountAdventureStatMenu(button){
  const wallet=createAdventureWallet();
- const updateHighlight=()=>button.classList.toggle('has-points',availableStatStardust(wallet.profile)>=200||wallet.profile.skillPoints>0);
+ const updateHighlight=()=>{
+  const profile=wallet.profile,available=availableStatStardust(profile);
+  const affordable=Object.keys(pets).some(id=>
+   Object.values(profile.stats[id]).some(n=>n<100&&statStardustCost(n)<=available)||
+   Object.entries(profile.skills[id]).some(([key,level])=>level<10&&skillStardustCost(key,level)<=available));
+  button.classList.toggle('has-points',affordable);
+ };
  let loading;
  function load(){
   loading ||= wallet.init().then(updateHighlight).finally(()=>{loading=null;});
@@ -65,9 +72,7 @@ export async function openStatUpgrade({wallet,pet,onClose}){
    content.insertAdjacentHTML('beforeend',`
     <div class="stats-hero">
      <img src="${portrait(selected)}" alt="">
-     <strong>${pets[selected].name} Lv.${savedLevel.level}${nextLevel.level>savedLevel.level?' → Lv.'+nextLevel.level:''}</strong>
-     <small class="stats-next-level">다음 레벨 <img src="${import.meta.env.BASE_URL}adventure/star-shard-v1.png" alt="별조각"> ${nextLevel.progress.toLocaleString()} / ${nextLevel.required.toLocaleString()}</small>
-     <progress value="${nextLevel.progress}" max="${nextLevel.required}" aria-label="다음 레벨까지 투자한 별조각"></progress>
+     ${levelReadout(pets[selected].name,savedLevel,nextLevel)}
     </div>
     <dl class="stats-current" aria-label="현재 적용된 능력치">${Object.values(current).map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')}</dl>
     <div class="stats-stardust-summary" aria-label="별조각 사용 미리보기">
@@ -85,7 +90,7 @@ export async function openStatUpgrade({wallet,pet,onClose}){
     <button type="button" class="stats-apply" data-apply ${saving||!spent?'disabled':''}>${saving?'적용 중…':spent?'적용 · '+spent.toLocaleString()+' 별조각':'적용'}</button>
     <p class="stats-hint" role="status"></p>`);
    content.insertAdjacentHTML('beforeend','<button type="button" class="character-reset" data-reset-stats '+(saving||available<500||!statInvestmentTotal(saved)?'disabled':'')+'>스탯 초기화 · 별조각 500</button>');
-   content.querySelector('[role="status"]').textContent=message||'각 능력치의 첫 10회는 200개, 다음 10회는 300개 · 적용할 때 별조각이 차감돼요.';
+   content.querySelector('[role="status"]').textContent=message||'각 능력치는 200개부터 시작해 1회마다 9~10개씩 비싸져요. 적용할 때 별조각이 차감돼요.';
    dialog.querySelector('[data-close]').disabled=saving;
   }
 

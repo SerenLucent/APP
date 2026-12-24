@@ -65,7 +65,7 @@ function explorerRoute_(request){
  if(events.length)entry.record.historySince=entry.record.historySince===null?events[0].at:Math.min(entry.record.historySince,events[0].at);
  state.adventure.history=[];state.version++;entry.record.updatedAt=Date.now();explorerWrite_(entry.folder,'profile.json',entry.record,entry.file);explorerFlush_(entry);return state;
 }
-function doGet(){return explorerJson_(200,{game:'StarShardExplorers',storage:'private-drive-json',version:1});}
+function doGet(){return explorerJson_(200,{game:'StarShardExplorers',storage:'private-drive-json',version:1,growthVersion:ADVENTURE_GROWTH_VERSION});}
 function doPost(e){
  const lock=LockService.getScriptLock();let locked=false;
  try{const raw=e&&e.postData&&e.postData.contents;if(!raw||raw.length>262144)explorerFail_(400,'저장 요청을 확인해 주세요.');let request;try{request=JSON.parse(raw);}catch(_){explorerFail_(400,'저장 요청을 확인해 주세요.');}if(!request||typeof request!=='object'||Array.isArray(request))explorerFail_(400,'저장 요청을 확인해 주세요.');const readOnly=(request.method||'GET')==='GET'&&['/api/health','/api/save','/api/account'].includes(request.path);if(!readOnly){if(!lock.tryLock(20000))explorerFail_(503,'다른 저장을 처리하고 있어요. 잠시 후 다시 시도해 주세요.');locked=true;}return explorerJson_(200,explorerRoute_(request));}
