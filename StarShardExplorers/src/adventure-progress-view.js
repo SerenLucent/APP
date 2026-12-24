@@ -1,6 +1,6 @@
 import './adventure-battle-shop.css';
 import {adventureMenuUrl} from './adventure-collision.js';
-import {ADVENTURE_REWARDS,rouletteTier,mapStardustReward} from '../shared/adventure-progression.js';
+import {rouletteRewards,mapStardustReward} from '../shared/adventure-progression.js';
 import {prepareClearReward,CLEAR_MINIMUM_MS} from './adventure-clear-transition.js';
 export function mountAdventureProgress({root,wallet,getState,pause,notify}){
  const top=root.querySelector('.top-actions');const historyButton=document.createElement('button');historyButton.textContent='클리어 이력';historyButton.dataset.clearHistory='';top.prepend(historyButton);
@@ -23,17 +23,19 @@ export function mountAdventureProgress({root,wallet,getState,pause,notify}){
   await loadMore();
  }
  historyButton.onclick=history;
- function roulette(runId,cleared){pause(true);const d=document.createElement('dialog');d.className='progress-dialog roulette-dialog';const state=getState(),playTimeMs=state.playTimeMs||0,pet=state.active,clearStarted=performance.now(),mode=state.defense?'defense':state.offense?'offense':'explore';let working=false,claimed=false,savedReward=null,preparing=false;d.innerHTML='<h2>'+ (state.defense?'방어 성공!':state.offense?'산채 원정 성공!':'개척 성공!') +'</h2><p>클리어 타임 <b>'+timeLabel(playTimeMs)+'</b></p><p class="roulette-grade"></p><div class="wheel-wrap"><div class="wheel-pointer">▼</div><div class="reward-wheel">'+ADVENTURE_REWARDS.map((r,i)=>'<span style="--segment:'+i+'">'+r.label.replace('스테이터스 포인트','스탯 포인트').replace('SP 회복','SP 물약').replace('HP 회복','HP 물약')+'</span>').join('')+'</div></div><p data-result role="status">룰렛을 준비하고 있어요…</p><button class="roulette-spin" disabled>룰렛 로딩 중…</button>';document.body.append(d);d.addEventListener('cancel',e=>e.preventDefault());const clear=document.createElement('dialog');clear.className='progress-dialog stage-clear-dialog';clear.innerHTML='<h2>스테이지 클리어!</h2><p>'+(state.defense?state.defense.wave+'웨이브를 모두 막고 우리 집을 지켰어요.':state.offense?'산채 본체를 파괴했어요.':'개척 목표를 모두 달성했어요.')+'</p><p data-clear-preparing role="status">보상 룰렛을 준비 중입니다.</p><button data-clear-retry hidden>다시 준비하기</button>';clear.setAttribute('aria-label','스테이지 클리어!');clear.addEventListener('cancel',e=>e.preventDefault());document.body.append(clear);clear.showModal();const b=d.querySelector('.roulette-spin');
+ function roulette(runId,cleared){pause(true);const d=document.createElement('dialog');d.className='progress-dialog roulette-dialog';const state=getState(),playTimeMs=state.playTimeMs||0,pet=state.active,clearStarted=performance.now(),mode=state.defense?'defense':state.offense?'offense':'explore';
+ const slots=rouletteRewards(mode),level=wallet.run?.level??1,recommended=wallet.run?.recommendedLevel??1;
+ let working=false,claimed=false,savedReward=null,preparing=false;d.innerHTML='<h2>'+ (state.defense?'방어 성공!':state.offense?'산채 원정 성공!':'개척 성공!') +'</h2><p>클리어 타임 <b>'+timeLabel(playTimeMs)+'</b></p><p class="roulette-grade"></p><div class="wheel-wrap"><div class="wheel-pointer">▼</div><div class="reward-wheel"></div></div><p data-result role="status">룰렛을 준비하고 있어요…</p><button class="roulette-spin" disabled>룰렛 로딩 중…</button>';document.body.append(d);d.addEventListener('cancel',e=>e.preventDefault());const clear=document.createElement('dialog');clear.className='progress-dialog stage-clear-dialog';clear.innerHTML='<h2>스테이지 클리어!</h2><p>'+(state.defense?state.defense.wave+'웨이브를 모두 막고 우리 집을 지켰어요.':state.offense?'산채 본체를 파괴했어요.':'개척 목표를 모두 달성했어요.')+'</p><p data-clear-preparing role="status">보상 룰렛을 준비 중입니다.</p><button data-clear-retry hidden>다시 준비하기</button>';clear.setAttribute('aria-label','스테이지 클리어!');clear.addEventListener('cancel',e=>e.preventDefault());document.body.append(clear);clear.showModal();const b=d.querySelector('.roulette-spin');
 
 
- function drawWheel(segments,tier){const wheel=d.querySelector('.reward-wheel'),colors=['#ffe49a','#ffc68c','#f5b9d1','#acd9ff'];wheel.style.setProperty('--slice',360/segments.length+'deg');wheel.style.setProperty('--half-slice',180/segments.length+'deg');wheel.style.background='conic-gradient('+segments.map((id,i)=>colors[ADVENTURE_REWARDS.findIndex(r=>r.id===id)%4]+' '+(i*360/segments.length)+'deg '+((i+1)*360/segments.length)+'deg').join(',')+')';wheel.innerHTML=segments.map((id,i)=>{const r=ADVENTURE_REWARDS.find(r=>r.id===id),amount=mapStardustReward(r?.stardust||0,wallet.run?.level??1,wallet.run?.recommendedLevel??1);return '<span style="--segment:'+i+'"><img src="'+import.meta.env.BASE_URL+'adventure/star-shard-v1.png" alt="별조각" style="width:20px;height:20px;vertical-align:middle"> '+amount+'</span>';}).join('');d.querySelector('.roulette-grade').textContent='별조각 보상 룰렛';}
+ function drawWheel(segments){const wheel=d.querySelector('.reward-wheel'),colors=['#ffe49a','#ffc68c','#f5b9d1','#acd9ff'];wheel.style.setProperty('--slice',360/segments.length+'deg');wheel.style.setProperty('--half-slice',180/segments.length+'deg');wheel.style.background='conic-gradient('+segments.map((id,i)=>colors[slots.findIndex(r=>r.id===id)%4]+' '+(i*360/segments.length)+'deg '+((i+1)*360/segments.length)+'deg').join(',')+')';wheel.innerHTML=segments.map((id,i)=>{const r=slots.find(r=>r.id===id),amount=mapStardustReward(r?.stardust||0,level,recommended);return '<span style="--segment:'+i+'"><img src="'+import.meta.env.BASE_URL+'adventure/star-shard-v1.png" alt="별조각" style="width:20px;height:20px;vertical-align:middle"> '+amount+'</span>';}).join('');d.querySelector('.roulette-grade').textContent='별조각 보상 룰렛';}
 
  async function save(){
   if(preparing)return;preparing=true;b.disabled=true;b.textContent='룰렛 로딩 중…';
   const retry=clear.querySelector('[data-clear-retry]'),preparation=clear.querySelector('[data-clear-preparing]');retry.hidden=true;preparation.textContent='보상 룰렛을 준비 중입니다.';
   try{
    savedReward=await prepareClearReward(()=>wallet.finish(runId,cleared,pet,playTimeMs),CLEAR_MINIMUM_MS-(performance.now()-clearStarted));
-   drawWheel(savedReward.segments||ADVENTURE_REWARDS.map(r=>r.id),savedReward.tier);
+   drawWheel(savedReward.segments||slots.map(r=>r.id));
    d.querySelector('[data-result]').textContent='룰렛을 돌려 별조각 보상을 확인해요.';b.textContent='룰렛 돌리기';
    refresh();clear.close();clear.remove();d.showModal();b.disabled=false;
   }catch(error){preparation.textContent=error.message;retry.hidden=false;}
@@ -41,7 +43,7 @@ export function mountAdventureProgress({root,wallet,getState,pause,notify}){
  }
  clear.querySelector('[data-clear-retry]').onclick=()=>{void save();};
  void save();
- b.onclick=async()=>{if(working)return;if(claimed){location.assign(adventureMenuUrl(import.meta.env.BASE_URL,wallet.local));return;}working=true;try{if(!savedReward)return;b.disabled=true;const reward=savedReward,wheel=d.querySelector('.reward-wheel');wheel.style.transform='rotate('+(2160+360-(reward.index*360/(reward.segments?.length||ADVENTURE_REWARDS.length)+180/(reward.segments?.length||ADVENTURE_REWARDS.length)))+'deg)';b.textContent='두근두근…';await new Promise(resolve=>setTimeout(resolve,3100));d.querySelector('[data-result]').textContent=reward.label+' 획득!';b.textContent='보상받기';claimed=true;refresh();}finally{working=false;b.disabled=false;}};
+ b.onclick=async()=>{if(working)return;if(claimed){location.assign(adventureMenuUrl(import.meta.env.BASE_URL,wallet.local));return;}working=true;try{if(!savedReward)return;b.disabled=true;const reward=savedReward,wheel=d.querySelector('.reward-wheel');wheel.style.transform='rotate('+(2160+360-(reward.index*360/(reward.segments?.length||slots.length)+180/(reward.segments?.length||slots.length)))+'deg)';b.textContent='두근두근…';await new Promise(resolve=>setTimeout(resolve,3100));d.querySelector('[data-result]').textContent=reward.label+' 획득!';b.textContent='보상받기';claimed=true;refresh();}finally{working=false;b.disabled=false;}};
  }
 
  refresh();return {refresh,roulette};

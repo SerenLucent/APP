@@ -1,8 +1,10 @@
+import {scaledStardust} from '../shared/adventure-rewards.js';
+import {MINE_REWARD_MULTIPLIER} from '../shared/adventure-mine-field.js';
 import {createMapEntryGate,adventureLoadReason} from './adventure-entry-gate.js';
 import {mountTutorialPreference} from './adventure-tutorial.js';
 import {confirmAdventureExit,installAdventureEntries} from './adventure-navigation.js';
 import {mountSaveMenu} from './save-menu.js';
-import {recommendedMapLevel,mapScaling,adventureLevel,minimumMapLevel,mapRewardFactor,ADVENTURE_COOLDOWNS} from '../shared/adventure-progression.js';
+import {recommendedMapLevel,mapScaling,adventureLevel,minimumMapLevel,mapRewardFactor,mapStardustReward,rouletteRewards,ADVENTURE_COOLDOWNS} from '../shared/adventure-progression.js';
 import {mountBattleShop} from './adventure-battle-shop.js';
 import {createAdventureWallet} from './adventure-wallet.js';
 import {DEFENSE_WAVES} from './adventure-defense.js';
@@ -35,6 +37,16 @@ root.querySelector('.mode-list').insertAdjacentHTML('beforeend','<a class="mode-
 installAdventureEntries(root.querySelector('.mode-list'));
 const homeLink=root.querySelector('[data-title-home]');homeLink.addEventListener('click',event=>{event.preventDefault();confirmAdventureExit({fromMenu:true,leave:()=>location.replace(base+'index.html')});});
 const chosenLevels=new Map();
+function mapRewardLabel(mode,level,recommended){
+ const discount=mapRewardFactor(level,recommended);
+ const prefix=discount<1?'하위 레벨 ('+discount*100+'%)':'적정 레벨';
+ if(mode==='mine'){
+  const rate=scaledStardust(MINE_REWARD_MULTIPLIER,level,discount);
+  return prefix+' · 채굴 보상 '+Number(rate.toFixed(2))+'배';
+ }
+ const amounts=rouletteRewards(mode).map(slot=>mapStardustReward(slot.stardust,level,recommended));
+ return prefix+' · 별조각 '+amounts.join('·')+'개';
+}
 function updateLevelChoices(){
  const max=recommendedMapLevel(battleWallet.profile),previous=Number(balance.dataset.recommendedLevel||0),test=new URLSearchParams(location.search).get('mapTest')==='1';
  if(max>previous)chosenLevels.clear();
@@ -42,8 +54,8 @@ function updateLevelChoices(){
   const mode=['explore','offense','defense','mine'].find(id=>card.classList.contains(id));
   let picker=card.querySelector('.map-level-picker');
   if(!picker){picker=document.createElement('div');picker.className='map-level-picker';card.querySelector('h2').after(picker);}
-  const min=minimumMapLevel(max),level=Math.max(min,Math.min(max,chosenLevels.get(mode)??max));chosenLevels.set(mode,level);const factors=mapScaling(level),low=level<max;
-  picker.innerHTML='<button type="button" data-level-step="-1" aria-label="맵 레벨 낮추기" '+(level===min?'disabled':'')+'>‹</button><strong>Lv '+level+'</strong><button type="button" data-level-step="1" aria-label="맵 레벨 높이기" '+(level===max?'disabled':'')+'>›</button><small>HP '+Math.round(factors.hp*100)+'% · 적 피해 '+Math.round(factors.damage*100)+'%<br>'+(low?'하위 레벨 · 별조각 '+(mapRewardFactor(level,max)*100)+'%':mode==='mine'?'적정 레벨 · 매장량 '+Math.round((1+.5*Math.floor((level-1)/10))*100)+'%':'적정 레벨 · 별조각 '+Math.round((1+.5*Math.floor((level-1)/10))*100)+'% · 별조각 룰렛')+'</small>';
+  const min=minimumMapLevel(max),level=Math.max(min,Math.min(max,chosenLevels.get(mode)??max));chosenLevels.set(mode,level);const factors=mapScaling(level);
+  picker.innerHTML='<button type="button" data-level-step="-1" aria-label="맵 레벨 낮추기" '+(level===min?'disabled':'')+'>‹</button><strong>Lv '+level+'</strong><button type="button" data-level-step="1" aria-label="맵 레벨 높이기" '+(level===max?'disabled':'')+'>›</button><small>HP '+Math.round(factors.hp*100)+'% · 적 피해 '+Math.round(factors.damage*100)+'%<br>'+mapRewardLabel(mode,level,max)+'</small>';
   for(const button of picker.querySelectorAll('button'))button.onclick=event=>{event.preventDefault();event.stopPropagation();chosenLevels.set(mode,Math.max(min,Math.min(max,level+Number(button.dataset.levelStep))));updateLevelChoices();};
   const url=new URL('adventure.html',location.href);url.searchParams.set('mode',mode);url.searchParams.set('level',level);if(demo)url.searchParams.set('demo','1');if(test)url.searchParams.set('mapTest','1');card.querySelector('[data-enter]').dataset.destination=url.href;
  }

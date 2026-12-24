@@ -13,7 +13,7 @@ class Element{
 }
 function screen(run){
  const dialogs=[],timers=[],requests=[];let now=0;
- const context=vm.createContext({document:{createElement(){const e=new Element();dialogs.push(e);return e;},body:{append(){}}},pause(){},getState:()=>({active:'momo',playTimeMs:120000}),performance:{now:()=>now},wallet:{local:false,run,finish(){return new Promise((resolve,reject)=>requests.push({resolve,reject}));}},ADVENTURE_REWARDS,rouletteTier,mapStardustReward,CLEAR_MINIMUM_MS,prepareClearReward:(fn,ms)=>prepareClearReward(fn,ms,delay=>new Promise(resolve=>timers.push({delay,resolve}))),refresh(){},timeLabel:()=> '2분 00초',});
+ const context=vm.createContext({document:{createElement(){const e=new Element();dialogs.push(e);return e;},body:{append(){}}},pause(){},getState:()=>({active:'momo',playTimeMs:120000,defense:run?.mode==='defense'?{wave:5}:null}),performance:{now:()=>now},wallet:{local:false,run,finish(){return new Promise((resolve,reject)=>requests.push({resolve,reject}));}},ADVENTURE_REWARDS,rouletteTier,mapStardustReward,CLEAR_MINIMUM_MS,prepareClearReward:(fn,ms)=>prepareClearReward(fn,ms,delay=>new Promise(resolve=>timers.push({delay,resolve}))),refresh(){},timeLabel:()=> '2분 00초',});
  vm.runInContext(source.slice(start,end).replaceAll('import.meta.env.BASE_URL',"'/'"),context);context.roulette('run',[]);
  return {clear:dialogs[1],roulette:dialogs[0],timers,requests,time:value=>{now=value;}};
 }
@@ -45,4 +45,12 @@ test('fixed lower-level hearts skip the wheel and immediately offer confirmation
   assert.equal(h.roulette.querySelector('h2').textContent,'하트 '+hearts+'개 획득!');
   assert.equal(h.roulette.querySelector('.roulette-spin').textContent,'확인');
  }
+});
+
+test('defense previews the fixed scaled reward without promising a speed bonus',async()=>{
+ const h=screen({mode:'defense',level:12,recommendedLevel:12});
+ assert.match(h.clear.innerHTML,/별조각 \+112 획득/);
+ assert.doesNotMatch(h.roulette.innerHTML,/빠른 기록/);
+ h.requests[0].resolve({...reward,stardust:112});h.timers[0].resolve();await tick();
+ assert.equal(h.roulette.open,true);
 });

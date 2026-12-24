@@ -1,4 +1,5 @@
-import {MINE_SECONDS,MINE_FIELD_VERSION,mineOreLimits} from './adventure-mine-field.js';
+import {scaledStardust} from './adventure-rewards.js';
+import {MINE_SECONDS,MINE_FIELD_VERSION,mineOreLimits,mineCollectedReward} from './adventure-mine-field.js';
 import {skillBalance} from './adventure-skills.js';
 export const ADVENTURE_STATS={strength:{name:'힘',description:'공격력 최소 +1 · 최대 +2'},vitality:{name:'체력',description:'최대 HP +10'},stamina:{name:'기력',description:'최대 SP +5'},dexterity:{name:'재주',description:'최대 피해 확률·스킬 충전량·차지 속도 증가'},luck:{name:'운',description:'치명타 확률 +0.7%'}};
 export const ADVENTURE_GROWTH_VERSION=2;
@@ -101,7 +102,9 @@ export function recommendedMapLevel(profile){return Math.max(1,Math.floor((adven
 export function mapScaling(level=1){const n=Math.max(0,level-1);return {hp:1+n*.25,damage:1+n*.2};}
 export const minimumMapLevel=recommended=>Math.max(1,recommended-2);
 export const mapRewardFactor=(level,recommended)=>.5**Math.max(0,recommended-level);
-export function mapStardustReward(base,level=1,recommended=1){return Math.floor(base*(1+.5*Math.floor(Math.max(0,level-1)/10))*mapRewardFactor(level,recommended));}
+export function mapStardustReward(base,level=1,recommended=1){
+ return Math.floor(scaledStardust(base,level,mapRewardFactor(level,recommended)));
+}
 export function scaleMapTarget(target,level=1){if(target.mapScaled)return target;const factor=mapScaling(level).hp;target.hp=Math.round(target.hp*factor);target.max=Math.round(target.max*factor);target.mapScaled=true;return target;}
 export function investAdventurePoints(current,allocations){
  if(!allocations||typeof allocations!=='object'||Array.isArray(allocations))adventureFail('배분할 능력치를 확인해 주세요.');
@@ -131,7 +134,8 @@ export const BATTLE_PRODUCTS=[
 ];
 export const ADVENTURE_REWARDS=[2,3,4,5].map(hearts=>({id:'heart'+hearts,label:'하트 '+hearts+'개',hearts}));
 export function rouletteTier(durationMs,mode='explore'){
- const baseline=mode==='defense'?150000:120000;
+ if(mode==='defense')return {id:'defense',label:'방어',stardust:75};
+ const baseline=120000;
  return durationMs<=baseline*.85?{id:'S',label:'S',stardust:60}
   :durationMs<=baseline?{id:'A',label:'A',stardust:50}
   :durationMs<=baseline*1.25?{id:'B',label:'B',stardust:45}
@@ -243,14 +247,14 @@ export function applyAdventureAction(home,action,now,idFactory,role,random=Math.
 }
 
 function finishMineAdventure(home,data,run,action,now,role){
- if(run.fieldVersion!==MINE_FIELD_VERSION)adventureFail('광산이 업데이트됐어요. 새 채굴을 시작해 주세요.',409);
+ if(run.fieldVersion!==1&&run.fieldVersion!==MINE_FIELD_VERSION)adventureFail('광산이 업데이트됐어요. 새 채굴을 시작해 주세요.',409);
  if(!Number.isFinite(action.playTimeMs)||action.playTimeMs<MINE_SECONDS*1000||now-run.startedAt<MINE_SECONDS*1000)adventureFail('3분 채굴이 끝난 뒤 저장할 수 있어요.');
  const proof=action.mineProof;if(!proof||typeof proof!=='object'||Array.isArray(proof)||Object.keys(proof).length>200)adventureFail('별조각 수집 기록을 확인해 주세요.');
- const limits=mineOreLimits(run.seed,run.level??1);let amount=0;
- for(const [id,count] of Object.entries(proof)){if(!limits.has(id)||!Number.isSafeInteger(count)||count<1||count>limits.get(id))adventureFail('원석별 별조각 수집 기록을 확인해 주세요.');amount+=count;}
+ const level=run.level??1,limits=mineOreLimits(run.seed,level,run.fieldVersion);let collected=0;
+ for(const [id,count] of Object.entries(proof)){if(!limits.has(id)||!Number.isSafeInteger(count)||count<1||count>limits.get(id))adventureFail('원석별 별조각 수집 기록을 확인해 주세요.');collected+=count;}
  const broken=action.brokenOres;if(!Array.isArray(broken)||new Set(broken).size!==broken.length||broken.some(id=>!limits.has(id)))adventureFail('광산 원석 기록을 확인해 주세요.');
+ const amount=mineCollectedReward(collected,mapRewardFactor(level,run.recommendedLevel??1),level,run.fieldVersion);
  if(!Number.isSafeInteger(data.stardust+amount))adventureFail('별조각 수량을 확인해 주세요.');
- amount=Math.floor(amount*mapRewardFactor(run.level??1,run.recommendedLevel??1));
  const reward={id:'mine-stardust',label:'광산 채굴',stardust:amount,hearts:0};data.stardust+=amount;data.totalMines=(data.totalMines||0)+1;
  data.history=[...(data.history||[]),{runId:run.id,mineNo:data.totalMines,at:now,startedAt:run.startedAt,durationMs:MINE_SECONDS*1000,role,character:action.pet==='kuki'?'kuki':'momo',mode:'mine',obstacles:broken.length,reward}];
  data.runs[role]={...run,finishedAt:now,reward,cleared:broken};

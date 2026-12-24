@@ -69,8 +69,15 @@ function skillBalance(level=1){
  };
 }
 
+// Lv.1 = 1×, Lv.100 = 5.5×. Multiply first so whole rewards stay exact.
+// Callers round down once, after the collection total and map discount.
+function scaledStardust(base,level=1,rewardFactor=1){
+ return base*(22+Math.max(0,level-1))*rewardFactor/22;
+}
+
 const MINE_SECONDS=180;
-const MINE_FIELD_VERSION=1;
+const MINE_FIELD_VERSION=2;
+const MINE_REWARD_MULTIPLIER=3;
 const MINE_CAVE_NAMES=['반짝 동굴','푸른 동굴','깊은 동굴','비밀 동굴'];
 const MINE_DAMAGE_PER_SHARD=50;
 const MINE_BREAK_SHARDS=2;
@@ -96,14 +103,23 @@ function createMine(random=Math.random){
 
 function createSeededMine(seed){let value=seed>>>0;return createMine(()=>((value=(Math.imul(value,1664525)+1013904223)>>>0)/4294967296));}
 function mineOreBudget(ore,level=1){
- const baseHp=ore.baseHp??ore.max??ore.hp,factor=1+.25*Math.max(0,level-1),baseDeposit=Math.floor(baseHp/100)+1,depositFactor=1+.5*Math.floor(Math.max(0,level-1)/10);
- return {baseHp,hp:Math.round(baseHp*factor),deposit:Math.floor(baseDeposit*depositFactor)};
+ const baseHp=ore.baseHp??ore.max??ore.hp, factor=1+.25*Math.max(0,level-1);
+ return {baseHp,hp:Math.round(baseHp*factor),deposit:Math.floor(baseHp/100)+1};
 }
-function prepareMineLevel(mine,level=1){for(const cave of mine.caves)for(const ore of cave.ores){const b=mineOreBudget(ore,level);Object.assign(ore,{baseHp:b.baseHp,hp:b.hp,max:b.hp,deposit:b.deposit,emitted:0,harvest:0});}return mine;}
-function mineOreLimits(seed,level=1){return new Map(createSeededMine(seed).caves.flatMap(c=>c.ores.map(o=>[o.id,mineOreBudget(o,level).deposit])));}
-
-const MINE_REWARD_MULTIPLIER=2.5;
-function mineCollectedReward(count,rewardFactor=1){return Math.floor(count*MINE_REWARD_MULTIPLIER*rewardFactor);}
+function prepareMineLevel(mine,level=1){
+ mine.level=level;
+ for(const cave of mine.caves)for(const ore of cave.ores){const b=mineOreBudget(ore,level);Object.assign(ore,{baseHp:b.baseHp,hp:b.hp,max:b.hp,deposit:b.deposit,emitted:0,harvest:0});}
+ return mine;
+}
+function mineOreLimits(seed,level=1,fieldVersion=MINE_FIELD_VERSION){
+ // Only runs issued before v2 included the level bonus in each ore.
+ const oldFactor=fieldVersion===1?1+.5*Math.floor(Math.max(0,level-1)/10):1;
+ return new Map(createSeededMine(seed).caves.flatMap(c=>c.ores.map(o=>[o.id,Math.floor(mineOreBudget(o).deposit*oldFactor)])));
+}
+function mineCollectedReward(count,rewardFactor=1,level=1,fieldVersion=MINE_FIELD_VERSION){
+ if(fieldVersion===1)return Math.floor(count*2.5*rewardFactor);
+ return Math.floor(scaledStardust(count*MINE_REWARD_MULTIPLIER,level,rewardFactor));
+}
 
 const ADVENTURE_STATS={strength:{name:'힘',description:'공격력 최소 +1 · 최대 +2'},vitality:{name:'체력',description:'최대 HP +10'},stamina:{name:'기력',description:'최대 SP +5'},dexterity:{name:'재주',description:'최대 피해 확률·스킬 충전량·차지 속도 증가'},luck:{name:'운',description:'치명타 확률 +0.7%'}};
 const ADVENTURE_GROWTH_VERSION=2;
@@ -206,7 +222,9 @@ function recommendedMapLevel(profile){return Math.max(1,Math.floor((adventureLev
 function mapScaling(level=1){const n=Math.max(0,level-1);return {hp:1+n*.25,damage:1+n*.2};}
 const minimumMapLevel=recommended=>Math.max(1,recommended-2);
 const mapRewardFactor=(level,recommended)=>.5**Math.max(0,recommended-level);
-function mapStardustReward(base,level=1,recommended=1){return Math.floor(base*(1+.5*Math.floor(Math.max(0,level-1)/10))*mapRewardFactor(level,recommended));}
+function mapStardustReward(base,level=1,recommended=1){
+ return Math.floor(scaledStardust(base,level,mapRewardFactor(level,recommended)));
+}
 function scaleMapTarget(target,level=1){if(target.mapScaled)return target;const factor=mapScaling(level).hp;target.hp=Math.round(target.hp*factor);target.max=Math.round(target.max*factor);target.mapScaled=true;return target;}
 function investAdventurePoints(current,allocations){
  if(!allocations||typeof allocations!=='object'||Array.isArray(allocations))adventureFail('배분할 능력치를 확인해 주세요.');
@@ -234,16 +252,21 @@ const BATTLE_PRODUCTS=[
  {id:'spPotion',name:'SP 회복약',price:8,field:'staminaPotions',description:'현재 캐릭터의 SP를 20 회복해요.'},
 ];
 const ADVENTURE_COOLDOWNS={explore:600000,offense:600000,defense:600000,mine:300000};
-const ADVENTURE_REWARDS=[180,200,220,240].map(stardust=>({id:'shard'+stardust,label:'별조각 '+stardust+'개',stardust,hearts:0}));
+const shardSlots=amounts=>amounts.map(stardust=>({id:'shard'+stardust,label:'별조각 '+stardust+'개',stardust,hearts:0}));
+const ADVENTURE_REWARDS=shardSlots([180,200,220,240]);
+const DEFENSE_REWARDS=shardSlots([270,290,310,330]);
+function rouletteRewards(mode){return mode==='defense'?DEFENSE_REWARDS:ADVENTURE_REWARDS;}
 function rouletteTier(durationMs,mode='explore'){
- const baseline=mode==='defense'?150000:120000;
+ if(mode==='defense')return {id:'defense',label:'방어'};
+ const baseline=120000;
  return durationMs<=baseline*.85?{id:'S',label:'S',stardust:60}
   :durationMs<=baseline?{id:'A',label:'A',stardust:50}
   :durationMs<=baseline*1.25?{id:'B',label:'B',stardust:45}
   :{id:'C',label:'C',stardust:40};
 }
-function rouletteTable(durationMs,level=null,recommended=1){
- return Array.from({length:12},(_,i)=>ADVENTURE_REWARDS[i%4].id);
+function rouletteTable(durationMs,level=null,recommended=1,mode='explore'){
+ const slots=rouletteRewards(mode);
+ return Array.from({length:12},(_,i)=>slots[i%slots.length].id);
 }
 
 function adventureFail(message,status=400){const error=new Error(message);error.status=status;throw error;}
@@ -292,7 +315,13 @@ function applyAdventureAction(home,action,now,idFactory,role,random=Math.random)
    if(mixed&&ids.filter(id=>valid.get(id)==='tree').length!==EXPLORATION_GOALS.tree)adventureFail('나무 50개와 바위 30개를 정리해야 해요.');
    }
   }
-  const elapsed=Math.max(0,now-run.startedAt),durationMs=Number.isFinite(action.playTimeMs)&&action.playTimeMs>=0?Math.min(Math.round(action.playTimeMs),elapsed):elapsed,segments=rouletteTable(durationMs,run.level??null,run.recommendedLevel??1),tier=rouletteTier(durationMs,mode),index=Math.min(segments.length-1,Math.floor(Math.max(0,random())*segments.length)),selected=ADVENTURE_REWARDS.find(r=>r.id===segments[index]),amount=mapStardustReward(selected.stardust,run.level??1,run.recommendedLevel??1),reward={...selected,label:'별조각 '+amount+'개',index,segments,tier,stardust:amount};data.stardust+=reward.stardust;
+  const elapsed=Math.max(0,now-run.startedAt),durationMs=Number.isFinite(action.playTimeMs)&&action.playTimeMs>=0?Math.min(Math.round(action.playTimeMs),elapsed):elapsed;
+  const segments=rouletteTable(durationMs,run.level??null,run.recommendedLevel??1,mode),tier=rouletteTier(durationMs,mode);
+  const index=Math.min(segments.length-1,Math.floor(Math.max(0,random())*segments.length));
+  const selected=rouletteRewards(mode).find(r=>r.id===segments[index]);
+  const amount=mapStardustReward(selected.stardust,run.level??1,run.recommendedLevel??1);
+  const reward={...selected,label:'별조각 '+amount+'개',index,segments,tier,stardust:amount};
+  data.stardust+=amount;
   const mixed=run.fieldVersion===2;
   data.totalClears=(data.totalClears||0)+1;data.history=[...(data.history||[]),{runId:run.id,clearNo:data.totalClears,at:now,startedAt:run.startedAt,durationMs,role,character:['momo','kuki'].includes(action.pet)?action.pet:'momo',enemyCount:run.enemyCount??24,mode,obstacles:mode==='explore'?ids.filter(id=>!String(id).startsWith('enemy-')).length:0,...(mode==='explore'&&run.fieldVersion>=3?{trees:explorationCounts.tree,rocks:explorationCounts.rock,defeated:explorationCounts.enemy,progress:100}:{}),...(mixed?{trees:EXPLORATION_GOALS.tree,rocks:EXPLORATION_GOALS.rock}:{}),houses:mode==='offense'?1:0,reward:{...reward,index}}];
   data.cooldowns={...data.cooldowns,[mode]:now+ADVENTURE_COOLDOWNS[mode]};
@@ -349,14 +378,14 @@ function applyAdventureAction(home,action,now,idFactory,role,random=Math.random)
 }
 
 function finishMineAdventure(home,data,run,action,now,role){
- if(run.fieldVersion!==MINE_FIELD_VERSION)adventureFail('광산이 업데이트됐어요. 새 채굴을 시작해 주세요.',409);
+ if(run.fieldVersion!==1&&run.fieldVersion!==MINE_FIELD_VERSION)adventureFail('광산이 업데이트됐어요. 새 채굴을 시작해 주세요.',409);
  if(!Number.isFinite(action.playTimeMs)||action.playTimeMs<MINE_SECONDS*1000||now-run.startedAt<MINE_SECONDS*1000)adventureFail('3분 채굴이 끝난 뒤 저장할 수 있어요.');
  const proof=action.mineProof;if(!proof||typeof proof!=='object'||Array.isArray(proof)||Object.keys(proof).length>200)adventureFail('별조각 수집 기록을 확인해 주세요.');
- const limits=mineOreLimits(run.seed,run.level??1);let amount=0;
- for(const [id,count] of Object.entries(proof)){if(!limits.has(id)||!Number.isSafeInteger(count)||count<1||count>limits.get(id))adventureFail('원석별 별조각 수집 기록을 확인해 주세요.');amount+=count;}
+ const level=run.level??1,limits=mineOreLimits(run.seed,level,run.fieldVersion);let collected=0;
+ for(const [id,count] of Object.entries(proof)){if(!limits.has(id)||!Number.isSafeInteger(count)||count<1||count>limits.get(id))adventureFail('원석별 별조각 수집 기록을 확인해 주세요.');collected+=count;}
  const broken=action.brokenOres;if(!Array.isArray(broken)||new Set(broken).size!==broken.length||broken.some(id=>!limits.has(id)))adventureFail('광산 원석 기록을 확인해 주세요.');
+ const amount=mineCollectedReward(collected,mapRewardFactor(level,run.recommendedLevel??1),level,run.fieldVersion);
  if(!Number.isSafeInteger(data.stardust+amount))adventureFail('별조각 수량을 확인해 주세요.');
- amount=mineCollectedReward(amount,mapRewardFactor(run.level??1,run.recommendedLevel??1));
  const reward={id:'mine-stardust',label:'광산 채굴',stardust:amount,hearts:0};data.stardust+=amount;data.totalMines=(data.totalMines||0)+1;
  data.history=[...(data.history||[]),{runId:run.id,mineNo:data.totalMines,at:now,startedAt:run.startedAt,durationMs:MINE_SECONDS*1000,role,character:action.pet==='kuki'?'kuki':'momo',mode:'mine',obstacles:broken.length,reward}];
  data.cooldowns={...data.cooldowns,mine:now+ADVENTURE_COOLDOWNS.mine};
@@ -430,7 +459,7 @@ function explorerRoute_(request){
  if(events.length)entry.record.historySince=entry.record.historySince===null?events[0].at:Math.min(entry.record.historySince,events[0].at);
  state.adventure.history=[];state.version++;entry.record.updatedAt=Date.now();explorerWrite_(entry.folder,'profile.json',entry.record,entry.file);explorerFlush_(entry);return state;
 }
-function doGet(){return explorerJson_(200,{game:'StarShardExplorers',storage:'private-drive-json',version:1,growthVersion:ADVENTURE_GROWTH_VERSION});}
+function doGet(){return explorerJson_(200,{game:'StarShardExplorers',storage:'private-drive-json',version:1,growthVersion:ADVENTURE_GROWTH_VERSION,mineFieldVersion:MINE_FIELD_VERSION});}
 function doPost(e){
  const lock=LockService.getScriptLock();let locked=false;
  try{const raw=e&&e.postData&&e.postData.contents;if(!raw||raw.length>262144)explorerFail_(400,'저장 요청을 확인해 주세요.');let request;try{request=JSON.parse(raw);}catch(_){explorerFail_(400,'저장 요청을 확인해 주세요.');}if(!request||typeof request!=='object'||Array.isArray(request))explorerFail_(400,'저장 요청을 확인해 주세요.');const readOnly=(request.method||'GET')==='GET'&&['/api/health','/api/save','/api/account'].includes(request.path);if(!readOnly){if(!lock.tryLock(20000))explorerFail_(503,'다른 저장을 처리하고 있어요. 잠시 후 다시 시도해 주세요.');locked=true;}return explorerJson_(200,explorerRoute_(request));}

@@ -90,7 +90,7 @@ function admin_(token){
   if(!expected||typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token)||digest_(token)!==expected)fail_(403,'관리자 토큰을 확인해 주세요.');
 }
 function json_(data){return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);}
-function doGet(){return json_({service:'TwoPlace',storage:'github-json',repository:'SerenLucent/APP',prefix:ROOM_PREFIX,version:5,growthVersion:ADVENTURE_GROWTH_VERSION});}
+function doGet(){return json_({service:'TwoPlace',storage:'github-json',repository:'SerenLucent/APP',prefix:ROOM_PREFIX,version:5,growthVersion:ADVENTURE_GROWTH_VERSION,mineFieldVersion:MINE_FIELD_VERSION});}
 function doPost(e){
   const lock=LockService.getScriptLock();let locked=false;
   try {

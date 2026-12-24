@@ -1,5 +1,7 @@
+import {scaledStardust} from './adventure-rewards.js';
 export const MINE_SECONDS=180;
-export const MINE_FIELD_VERSION=1;
+export const MINE_FIELD_VERSION=2;
+export const MINE_REWARD_MULTIPLIER=1;
 export const MINE_CAVE_NAMES=['반짝 동굴','푸른 동굴','깊은 동굴','비밀 동굴'];
 export const MINE_DAMAGE_PER_SHARD=50;
 export const MINE_BREAK_SHARDS=2;
@@ -25,8 +27,20 @@ export function createMine(random=Math.random){
 
 export function createSeededMine(seed){let value=seed>>>0;return createMine(()=>((value=(Math.imul(value,1664525)+1013904223)>>>0)/4294967296));}
 export function mineOreBudget(ore,level=1){
- const baseHp=ore.baseHp??ore.max??ore.hp,factor=1+.25*Math.max(0,level-1),baseDeposit=Math.floor(baseHp/100)+1,depositFactor=1+.5*Math.floor(Math.max(0,level-1)/10);
- return {baseHp,hp:Math.round(baseHp*factor),deposit:Math.floor(baseDeposit*depositFactor)};
+ const baseHp=ore.baseHp??ore.max??ore.hp, factor=1+.25*Math.max(0,level-1);
+ return {baseHp,hp:Math.round(baseHp*factor),deposit:Math.floor(baseHp/100)+1};
 }
-export function prepareMineLevel(mine,level=1){for(const cave of mine.caves)for(const ore of cave.ores){const b=mineOreBudget(ore,level);Object.assign(ore,{baseHp:b.baseHp,hp:b.hp,max:b.hp,deposit:b.deposit,emitted:0,harvest:0});}return mine;}
-export function mineOreLimits(seed,level=1){return new Map(createSeededMine(seed).caves.flatMap(c=>c.ores.map(o=>[o.id,mineOreBudget(o,level).deposit])));}
+export function prepareMineLevel(mine,level=1){
+ mine.level=level;
+ for(const cave of mine.caves)for(const ore of cave.ores){const b=mineOreBudget(ore,level);Object.assign(ore,{baseHp:b.baseHp,hp:b.hp,max:b.hp,deposit:b.deposit,emitted:0,harvest:0});}
+ return mine;
+}
+export function mineOreLimits(seed,level=1,fieldVersion=MINE_FIELD_VERSION){
+ // Only runs issued before v2 included the level bonus in each ore.
+ const oldFactor=fieldVersion===1?1+.5*Math.floor(Math.max(0,level-1)/10):1;
+ return new Map(createSeededMine(seed).caves.flatMap(c=>c.ores.map(o=>[o.id,Math.floor(mineOreBudget(o).deposit*oldFactor)])));
+}
+export function mineCollectedReward(count,rewardFactor=1,level=1,fieldVersion=MINE_FIELD_VERSION){
+ if(fieldVersion===1)return Math.floor(count*rewardFactor);
+ return Math.floor(scaledStardust(count*MINE_REWARD_MULTIPLIER,level,rewardFactor));
+}
