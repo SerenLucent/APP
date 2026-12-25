@@ -31,6 +31,15 @@
       "character": "momo",
       "product": "snack",
       "quantity": 10
+    },
+    {
+      "at": 1798195666560,
+      "amount": 1,
+      "balance": 512,
+      "kind": "earn",
+      "label": "애정 보너스",
+      "role": "partner",
+      "character": "momo"
     }
   ]
 }
