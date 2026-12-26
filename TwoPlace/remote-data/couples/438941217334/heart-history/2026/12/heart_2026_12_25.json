@@ -94,6 +94,17 @@
       "label": "휴식 보너스",
       "role": "owner",
       "character": "kuki"
+    },
+    {
+      "at": 1798250046457,
+      "amount": -64,
+      "balance": 463,
+      "kind": "purchase",
+      "label": "별사탕 먹이 16개 구매",
+      "role": "owner",
+      "character": "kuki",
+      "product": "snack",
+      "quantity": 16
     }
   ]
 }
