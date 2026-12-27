@@ -22,7 +22,7 @@ test('each meteor rolls damage and critical per target and per landing, preservi
  const h=setup('impactHeartMeteor',[0,.99,.99,0,.5,.99,.25,.99],[...near,far,dead]);
  h.context.impactHeartMeteor({x:0,y:0},1,false);h.context.impactHeartMeteor({x:0,y:0},2,false);
  assert.equal(h.rolls,4);assert.deepEqual(h.hits.map(v=>v.critical),[false,true,false,false]);
- const expected=[8,30,12,10];h.hits.forEach((hit,i)=>{assert.ok(Math.abs(hit.damage-expected[i]*1.2*1.5*1.9)<1e-9);assert.equal(hit.owner,'momo');});
+ const expected=[8,30,12,10];h.hits.forEach((hit,i)=>{assert.ok(Math.abs(hit.damage-expected[i]*1.2*1.5*2.9)<1e-9);assert.equal(hit.owner,'momo');});
  assert.equal(far.hp,1000);assert.equal(dead.hp,0);
 });
 test('Kuki slam rolls separately for each living in-range target, preserves five-hit multiplier and survivor stun',()=>{

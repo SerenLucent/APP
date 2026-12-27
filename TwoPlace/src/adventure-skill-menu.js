@@ -3,6 +3,7 @@ import {confirmCharacterReset} from './adventure-reset-menu.js';
 import {lockDialogScroll} from './dialog-scroll-lock.js';
 import {adventureLevel,investmentLevel,skillInvestmentTotal,skillStardustCost} from '../shared/adventure-progression.js';
 import {skillBalance} from '../shared/adventure-skills.js';
+import {heartMeteorSummary} from './adventure-heart-meteor.js';
 import './adventure-battle-shop.css';
 
 const skillShardAmount=value=>'<span class="battle-shard-price"><img src="'+import.meta.env.BASE_URL+'adventure/star-shard-v1.png" alt="별조각"><b>'+value.toLocaleString()+'</b></span>';
@@ -10,7 +11,7 @@ const names={momo:'모모',kuki:'쿠키'};
 const skillNames={momo:{charge:'귀 회오리',ultimate:'하트 운석'},kuki:{charge:'꼬리 강타',ultimate:'별똥별 쿵'}};
 function effect(pet,key,level){
  const balance=skillBalance(level);
- if(key==='ultimate')return '피해 +'+Math.round((balance.ultimateMultiplier-1)*100)+'% · '+(pet==='momo'?balance.meteorCount+'발':'화면 범위 '+Math.round(balance.slamCoverage*100)+'%');
+ if(key==='ultimate')return pet==='momo'?heartMeteorSummary(balance):'피해 +'+Math.round((balance.ultimateMultiplier-1)*100)+'% · 화면 범위 '+Math.round(balance.slamCoverage*100)+'%';
  return pet==='momo'?'풀차지 '+balance.spinDuration.toFixed(1)+'초':'풀차지 '+Math.round(balance.tailMultiplier*100)+'% · 기절 '+Math.round(balance.tailStunChance*100)+'%';
 }
 

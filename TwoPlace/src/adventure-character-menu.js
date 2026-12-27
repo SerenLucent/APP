@@ -2,6 +2,7 @@ import {levelReadout} from './adventure-level-view.js';
 import {lockDialogScroll} from './dialog-scroll-lock.js';
 import {adventureLevel,characterStats} from '../shared/adventure-progression.js';
 import {skillBalance} from '../shared/adventure-skills.js';
+import {heartMeteorSummary} from './adventure-heart-meteor.js';
 import {openStatUpgrade} from './adventure-stat-menu.js';
 import {openSkillMenu} from './adventure-skill-menu.js';
 
@@ -18,7 +19,7 @@ export async function openCharacterMenu({wallet,load,updateHighlight,button}){
   body.innerHTML='<div class="stats-characters">'+Object.keys(names).map(id=>'<button data-pet="'+id+'" aria-pressed="'+(id===selected)+'"><img src="'+image(id)+'" alt=""><b>'+names[id]+'</b><small>Lv. '+adventureLevel(p.stats[id],p.statInvestment?.[id]).level+'</small></button>').join('')+'</div>'+ 
    '<div class="stats-hero"><img src="'+image(selected)+'" alt="'+names[selected]+'">'+levelReadout(names[selected],level)+'</div>'+
    '<dl class="stats-current">'+[['공격력',stats.minAttack+'–'+stats.maxAttack],['최대 HP',stats.maxHp],['최대 SP',stats.maxSp],['재주',stats.dexterity+'%'],['치명타',(stats.critical*100).toFixed(1)+'%']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'+ 
-   '<section class="character-skill-summary"><article><b>'+(selected==='momo'?'귀 회오리':'꼬리 강타')+' · Lv.'+skills.charge+'</b><p>'+(selected==='momo'?'풀차지 회전 '+charge.spinDuration.toFixed(1)+'초':'풀차지 '+Math.round(charge.tailMultiplier*100)+'% · 3초 기절 확률 '+Math.round(charge.tailStunChance*100)+'%')+'</p></article><article><b>'+(selected==='momo'?'하트 운석':'별똥별 쿵')+' · Lv.'+skills.ultimate+'</b><p>피해 +'+Math.round((ultimate.ultimateMultiplier-1)*100)+'% · '+(selected==='momo'?'운석 '+ultimate.meteorCount+'발':'화면 범위 '+Math.round(ultimate.slamCoverage*100)+'% · 3초 기절')+'</p></article></section>'+ 
+   '<section class="character-skill-summary"><article><b>'+(selected==='momo'?'귀 회오리':'꼬리 강타')+' · Lv.'+skills.charge+'</b><p>'+(selected==='momo'?'풀차지 회전 '+charge.spinDuration.toFixed(1)+'초':'풀차지 '+Math.round(charge.tailMultiplier*100)+'% · 3초 기절 확률 '+Math.round(charge.tailStunChance*100)+'%')+'</p></article><article><b>'+(selected==='momo'?'하트 운석':'별똥별 쿵')+' · Lv.'+skills.ultimate+'</b><p>'+(selected==='momo'?heartMeteorSummary(ultimate):'피해 +'+Math.round((ultimate.ultimateMultiplier-1)*100)+'% · 화면 범위 '+Math.round(ultimate.slamCoverage*100)+'% · 3초 기절')+'</p></article></section>'+
    '<div class="character-upgrade-actions"><button class="stats-skill-button" data-stats>스탯 강화</button><button class="stats-skill-button" data-skills>스킬 강화</button></div>';
  }
  body.onclick=e=>{const control=e.target.closest('button');if(!control)return;if(control.dataset.pet){selected=control.dataset.pet;render();}else if(control.hasAttribute('data-stats'))openStatUpgrade({wallet,pet:selected,onClose:refresh});else if(control.hasAttribute('data-skills'))openSkillMenu({wallet,pet:selected,onClose:refresh});};
