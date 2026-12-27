@@ -1,6 +1,6 @@
 {
-  "version": 3290,
-  "hearts": 545,
+  "version": 3291,
+  "hearts": 546,
   "snacks": 8,
   "lastClaim": 1798377382021,
   "pets": {
@@ -15,7 +15,7 @@
     "kuki": {
       "hunger": 90,
       "updatedAt": 1798356079313,
-      "affinityAt": 1798369852682,
+      "affinityAt": 1798377405461,
       "energyAt": 1798369858921,
       "affinity": 100,
       "energy": 100
@@ -49,8 +49,8 @@
     "kuki": {
       "pat": {
         "day": "2026-12-27",
-        "count": 4,
-        "lastAt": 1798369852682
+        "count": 5,
+        "lastAt": 1798377405461
       },
       "sleep": {
         "day": "2026-12-27",
