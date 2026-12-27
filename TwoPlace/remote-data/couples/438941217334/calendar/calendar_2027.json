@@ -108,6 +108,19 @@
       "endTime": "",
       "authorRole": "partner",
       "workType": "off"
+    },
+    {
+      "id": "aed1d0a55884f5c46e4604de026bffe5",
+      "date": "2027-01-02",
+      "title": "근무",
+      "kind": "work",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "14:00",
+      "endTime": "23:00",
+      "authorRole": "partner",
+      "workType": "shift"
     }
   ],
   "rewards": {
@@ -120,7 +133,8 @@
       "2027-03-14": true,
       "2027-03-15": true,
       "2027-03-16": true,
-      "2027-01-01": true
+      "2027-01-01": true,
+      "2027-01-02": true
     },
     "reads": {},
     "seen": [],
