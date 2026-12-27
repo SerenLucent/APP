@@ -95,6 +95,19 @@
       "startTime": "",
       "endTime": "",
       "authorRole": "partner"
+    },
+    {
+      "id": "b9ed2fb36145bcb14063e18f71e7014d",
+      "date": "2027-01-01",
+      "title": "휴무",
+      "kind": "work",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "",
+      "endTime": "",
+      "authorRole": "partner",
+      "workType": "off"
     }
   ],
   "rewards": {
@@ -106,7 +119,8 @@
       "2027-03-13": true,
       "2027-03-14": true,
       "2027-03-15": true,
-      "2027-03-16": true
+      "2027-03-16": true,
+      "2027-01-01": true
     },
     "reads": {},
     "seen": [],
