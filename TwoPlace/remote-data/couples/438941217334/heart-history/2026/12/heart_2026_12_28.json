@@ -74,6 +74,17 @@
       "label": "애정 보너스",
       "role": "partner",
       "character": "momo"
+    },
+    {
+      "at": 1798473834341,
+      "amount": -100,
+      "balance": 508,
+      "kind": "purchase",
+      "label": "별사탕 먹이 25개 구매",
+      "role": "partner",
+      "character": "momo",
+      "product": "snack",
+      "quantity": 25
     }
   ]
 }
