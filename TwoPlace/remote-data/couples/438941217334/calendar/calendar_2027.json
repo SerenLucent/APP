@@ -152,11 +152,13 @@
     },
     "reads": {
       "2027-01-01": true,
-      "2027-01-02": true
+      "2027-01-02": true,
+      "2027-01-03": true
     },
     "seen": [
       "owner:2027-01-01:b9ed2fb36145bcb14063e18f71e7014d",
-      "owner:2027-01-02:aed1d0a55884f5c46e4604de026bffe5"
+      "owner:2027-01-02:aed1d0a55884f5c46e4604de026bffe5",
+      "owner:2027-01-03:de96b3e65956f1d17f31d29a63f99126"
     ],
     "backfilled": true
   }
