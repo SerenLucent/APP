@@ -1,5 +1,6 @@
 {
-  "stardust": 448,
+  "growthVersion": 2,
+  "stardust": 0,
   "skillPoints": 0,
   "skills": {
     "momo": {
@@ -33,51 +34,17 @@
   },
   "runs": {
     "owner": {
-      "id": "85780c188f604a48a5a4e67a082dbb1c",
-      "seed": 2239237144,
-      "mode": "mine",
+      "id": "7ec6aecbad164f13924bfa246ede9ae4",
+      "seed": 2126950091,
+      "mode": "offense",
       "fieldVersion": 1,
-      "level": 9,
-      "recommendedLevel": 9,
-      "requestId": "51e07631-9efb-4df0-9197-e0301569d05a",
-      "startedAt": 1797582503860,
+      "level": 8,
+      "recommendedLevel": 8,
+      "requestId": "071fdb21-8997-48d8-8840-1d27cf33425f",
+      "startedAt": 1798633130797,
       "enemyCount": 0,
-      "finishedAt": 1797582696377,
-      "reward": {
-        "id": "mine-stardust",
-        "label": "광산 채굴",
-        "stardust": 157,
-        "hearts": 0
-      },
-      "cleared": [
-        "ore-0-1",
-        "ore-0-2",
-        "ore-0-3",
-        "ore-0-4",
-        "ore-0-5",
-        "ore-0-6",
-        "ore-0-7",
-        "ore-0-8",
-        "ore-0-9",
-        "ore-0-10",
-        "ore-0-11",
-        "ore-0-13",
-        "ore-0-14",
-        "ore-0-15",
-        "ore-0-16",
-        "ore-0-17",
-        "ore-0-18",
-        "ore-0-19",
-        "ore-0-20",
-        "ore-1-1",
-        "ore-1-2",
-        "ore-1-3",
-        "ore-1-4",
-        "ore-1-5",
-        "ore-1-9",
-        "ore-1-10",
-        "ore-1-11"
-      ]
+      "finishedAt": null,
+      "reward": null
     },
     "partner": {
       "id": "b9392d38206d4b7c8b8d44169727c8b0",
@@ -123,7 +90,6 @@
     }
   },
   "operations": [
-    "368467d3-bae5-46e6-ac1f-822c232127cd",
     "ee18bc4d-fc9c-443e-9656-3d9c882efb80",
     "f91175f8-d88d-489c-8fb3-a1683e281b7d",
     "18bec456-e7dc-4863-8c72-98bef2f1ffff",
@@ -250,13 +216,19 @@
     "d8139157-1998-4461-b849-68e4a5dc0642",
     "822710e2-4c63-4525-ab8b-40fbe335446c",
     "51e07631-9efb-4df0-9197-e0301569d05a",
-    "19a4bf05-1c0c-4547-9c7f-3967ddb15b07"
+    "19a4bf05-1c0c-4547-9c7f-3967ddb15b07",
+    "071fdb21-8997-48d8-8840-1d27cf33425f"
   ],
   "bestDurationMs": 30385,
   "totalMines": 25,
   "investmentIncludesSkills": true,
   "statInvestment": {
-    "momo": 8060,
-    "kuki": 8000
+    "momo": 8394,
+    "kuki": 8212
+  },
+  "growthSettlement": {
+    "statSurcharge": 2005,
+    "skillRefund": 1459,
+    "waived": 98
   }
 }
