@@ -427,6 +427,15 @@
       "label": "일정 확인 보너스",
       "role": "owner",
       "character": "kuki"
+    },
+    {
+      "at": 1798631051145,
+      "amount": 1,
+      "balance": 592,
+      "kind": "earn",
+      "label": "일정 확인 보너스",
+      "role": "owner",
+      "character": "kuki"
     }
   ]
 }
