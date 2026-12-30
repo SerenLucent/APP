@@ -150,8 +150,12 @@
       "2027-01-02": true,
       "2027-01-03": true
     },
-    "reads": {},
-    "seen": [],
+    "reads": {
+      "2027-01-01": true
+    },
+    "seen": [
+      "owner:2027-01-01:b9ed2fb36145bcb14063e18f71e7014d"
+    ],
     "backfilled": true
   }
 }
