@@ -689,9 +689,10 @@
     {
       "id": "97e32dd49cb24c86a9a588fecc79c69c",
       "product": "premiumTV",
-      "space": null,
-      "x": 50,
-      "y": 65
+      "space": "upperFloor",
+      "x": 36,
+      "y": 82.625,
+      "rotation": 270
     }
   ],
   "layoutVersion": 2,
