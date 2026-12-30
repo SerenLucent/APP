@@ -1114,7 +1114,8 @@
       "2026-12-04": true,
       "2026-12-05": true,
       "2026-12-06": true,
-      "2026-12-07": true
+      "2026-12-07": true,
+      "2026-12-08": true
     },
     "seen": [
       "owner:2026-10-24:a87c5469eaa8cd2cf6e81b2df43036d5",
@@ -1163,7 +1164,8 @@
       "owner:2026-12-04:9b76fcabf8c44e6ab686421dc2f3373c",
       "owner:2026-12-05:463edad07c62172300b45196dfc61ffb",
       "owner:2026-12-06:da026eeed254de70161a1c4923bdd8a5",
-      "owner:2026-12-07:001b5c919a89c5d7ca59f471fd5b9570"
+      "owner:2026-12-07:001b5c919a89c5d7ca59f471fd5b9570",
+      "owner:2026-12-08:889dbb9e7474e7566304dbb12ef809db"
     ],
     "backfilled": true
   }
