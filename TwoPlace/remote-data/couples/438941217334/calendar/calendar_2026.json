@@ -968,19 +968,6 @@
       "workType": "off"
     },
     {
-      "id": "892ec4199e196a0dfef5fe6aa81256be",
-      "date": "2026-12-31",
-      "title": "근무",
-      "kind": "work",
-      "time": "",
-      "place": "",
-      "details": "",
-      "startTime": "09:00",
-      "endTime": "",
-      "authorRole": "partner",
-      "workType": "shift"
-    },
-    {
       "id": "cabd2c10d4c39ee391cd183fd979344e",
       "date": "2026-12-30",
       "title": "근무",
@@ -990,6 +977,19 @@
       "details": "",
       "startTime": "09:00",
       "endTime": "19:30",
+      "authorRole": "partner",
+      "workType": "shift"
+    },
+    {
+      "id": "892ec4199e196a0dfef5fe6aa81256be",
+      "date": "2026-12-31",
+      "title": "근무",
+      "kind": "work",
+      "time": "",
+      "place": "",
+      "details": "",
+      "startTime": "09:00",
+      "endTime": "20:00",
       "authorRole": "partner",
       "workType": "shift"
     }
