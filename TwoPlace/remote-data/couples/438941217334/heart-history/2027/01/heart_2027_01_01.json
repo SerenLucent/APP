@@ -157,6 +157,15 @@
       "label": "일정 등록 보너스",
       "role": "partner",
       "character": "momo"
+    },
+    {
+      "at": 1798816759815,
+      "amount": 1,
+      "balance": 71,
+      "kind": "earn",
+      "label": "애정 보너스",
+      "role": "partner",
+      "character": "momo"
     }
   ]
 }
