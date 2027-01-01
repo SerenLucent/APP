@@ -34,46 +34,17 @@
   },
   "runs": {
     "owner": {
-      "id": "7ec6aecbad164f13924bfa246ede9ae4",
-      "seed": 2126950091,
+      "id": "74ae2ce4f4b442a78af82621726896e7",
+      "seed": 1957571812,
       "mode": "offense",
       "fieldVersion": 1,
       "level": 8,
       "recommendedLevel": 8,
-      "requestId": "071fdb21-8997-48d8-8840-1d27cf33425f",
-      "startedAt": 1798633130797,
+      "requestId": "66e384a7-f4a6-48e6-8585-d9a8a26fe0d1",
+      "startedAt": 1798808278676,
       "enemyCount": 0,
-      "finishedAt": 1798633242769,
-      "reward": {
-        "id": "heart6",
-        "label": "하트 6개",
-        "hearts": 6,
-        "index": 11,
-        "segments": [
-          "heart3",
-          "heart4",
-          "heart5",
-          "heart6",
-          "heart3",
-          "heart4",
-          "heart5",
-          "heart6",
-          "heart3",
-          "heart4",
-          "heart5",
-          "heart6"
-        ],
-        "tier": {
-          "id": "S",
-          "label": "S",
-          "stardust": 60
-        },
-        "stardust": 79
-      },
-      "clearNo": 139,
-      "cleared": [
-        "outpost-house"
-      ]
+      "finishedAt": null,
+      "reward": null
     },
     "partner": {
       "id": "b9392d38206d4b7c8b8d44169727c8b0",
@@ -119,7 +90,6 @@
     }
   },
   "operations": [
-    "f91175f8-d88d-489c-8fb3-a1683e281b7d",
     "18bec456-e7dc-4863-8c72-98bef2f1ffff",
     "11451281-437f-4470-bd67-5077c8073a96",
     "9c42b73b-1cc8-4c48-9e46-5f86d21a2351",
@@ -246,7 +216,8 @@
     "51e07631-9efb-4df0-9197-e0301569d05a",
     "19a4bf05-1c0c-4547-9c7f-3967ddb15b07",
     "071fdb21-8997-48d8-8840-1d27cf33425f",
-    "e3fc3bf9-0f62-4ae0-910b-466870fc1386"
+    "e3fc3bf9-0f62-4ae0-910b-466870fc1386",
+    "66e384a7-f4a6-48e6-8585-d9a8a26fe0d1"
   ],
   "bestDurationMs": 30385,
   "totalMines": 25,
