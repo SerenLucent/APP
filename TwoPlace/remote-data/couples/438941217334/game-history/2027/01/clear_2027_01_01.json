@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "kind": "clear",
+  "timezone": "Asia/Seoul",
+  "entries": [
+    {
+      "runId": "74ae2ce4f4b442a78af82621726896e7",
+      "clearNo": 140,
+      "at": 1798808905384,
+      "startedAt": 1798808278676,
+      "durationMs": 85700,
+      "role": "owner",
+      "character": "momo",
+      "enemyCount": 0,
+      "mode": "offense",
+      "obstacles": 0,
+      "houses": 1,
+      "reward": {
+        "id": "heart3",
+        "label": "하트 3개",
+        "hearts": 3,
+        "tier": {
+          "id": "S"
+        },
+        "stardust": 79
+      }
+    }
+  ]
+}
