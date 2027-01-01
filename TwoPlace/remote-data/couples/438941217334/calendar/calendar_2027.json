@@ -134,6 +134,19 @@
       "endTime": "",
       "authorRole": "partner",
       "workType": "shift"
+    },
+    {
+      "id": "325381687ad82b0a9781f56809aebe8b",
+      "date": "2027-01-04",
+      "title": "휴무",
+      "kind": "work",
+      "time": "",
+      "place": "",
+      "details": "홍대나들이",
+      "startTime": "",
+      "endTime": "",
+      "authorRole": "partner",
+      "workType": "off"
     }
   ],
   "rewards": {
@@ -148,7 +161,8 @@
       "2027-03-16": true,
       "2027-01-01": true,
       "2027-01-02": true,
-      "2027-01-03": true
+      "2027-01-03": true,
+      "2027-01-04": true
     },
     "reads": {
       "2027-01-01": true,
